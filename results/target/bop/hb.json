@@ -1,0 +1,420 @@
+{
+  "dataset": "hb",
+  "meta": {
+    "dataset": "hb",
+    "regions": 6769,
+    "version": "bop-visible-100-224-v1",
+    "model": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "archive": "8dd87de6eed1067063081bd4aed3d32a9f0bb6e00887bde78b941eaefc6fec0f",
+    "opencv": "4.11.0",
+    "torch": "2.16.0",
+    "sha256": "8c301cc1f508ab478137eebe971a2f818e704afb3f2cfac1fe43ad4abaf50180"
+  },
+  "sha256": "c98c18499e7e6c902f1eaceb2990a97d99e1f509c002530467fde0e05d118c6e",
+  "selected": {
+    "method": "ensemble",
+    "rule": "affinity",
+    "cut": 0.05
+  },
+  "scores": {
+    "box_hsv": {
+      "n": 3054,
+      "correct": 2300,
+      "accuracy": 0.7531106745252129,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "hsv": {
+      "n": 3054,
+      "correct": 2708,
+      "accuracy": 0.8867059593975115,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "box_cls": {
+      "n": 3054,
+      "correct": 2465,
+      "accuracy": 0.8071381794368042,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "cls": {
+      "n": 3054,
+      "correct": 2795,
+      "accuracy": 0.9151931892599869,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "patch": {
+      "n": 3054,
+      "correct": 2763,
+      "accuracy": 0.9047151277013753,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "ensemble": {
+      "n": 3054,
+      "correct": 2865,
+      "accuracy": 0.9381139489194499,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "always": {
+      "n": 3054,
+      "correct": 2945,
+      "accuracy": 0.964309102815979,
+      "reads": 3054,
+      "swaps": 1291,
+      "rescued": 100,
+      "regressed": 20
+    },
+    "active": {
+      "n": 3054,
+      "correct": 2903,
+      "accuracy": 0.9505566470203013,
+      "reads": 214,
+      "swaps": 157,
+      "rescued": 47,
+      "regressed": 9
+    }
+  },
+  "queries": 3054,
+  "no_reference": 0,
+  "by_visibility": {
+    "heavy": {
+      "single": {
+        "n": 147,
+        "correct": 96,
+        "accuracy": 0.6530612244897959,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 147,
+        "correct": 105,
+        "accuracy": 0.7142857142857143,
+        "reads": 36,
+        "swaps": 31,
+        "rescued": 11,
+        "regressed": 2
+      }
+    },
+    "partial": {
+      "single": {
+        "n": 454,
+        "correct": 405,
+        "accuracy": 0.8920704845814978,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 454,
+        "correct": 417,
+        "accuracy": 0.9185022026431718,
+        "reads": 55,
+        "swaps": 43,
+        "rescued": 13,
+        "regressed": 1
+      }
+    },
+    "clear": {
+      "single": {
+        "n": 2453,
+        "correct": 2364,
+        "accuracy": 0.9637178964533225,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 2453,
+        "correct": 2381,
+        "accuracy": 0.9706481858948227,
+        "reads": 123,
+        "swaps": 83,
+        "rescued": 23,
+        "regressed": 6
+      }
+    }
+  },
+  "missing_second": 25,
+  "by_scene": {
+    "1": {
+      "single": {
+        "n": 135,
+        "correct": 135,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 135,
+        "correct": 135,
+        "accuracy": 1.0,
+        "reads": 4,
+        "swaps": 4,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "2": {
+      "single": {
+        "n": 135,
+        "correct": 135,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 135,
+        "correct": 135,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "3": {
+      "single": {
+        "n": 180,
+        "correct": 180,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 180,
+        "correct": 180,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "4": {
+      "single": {
+        "n": 225,
+        "correct": 207,
+        "accuracy": 0.92,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 225,
+        "correct": 209,
+        "accuracy": 0.9288888888888889,
+        "reads": 15,
+        "swaps": 11,
+        "rescued": 3,
+        "regressed": 1
+      }
+    },
+    "5": {
+      "single": {
+        "n": 223,
+        "correct": 212,
+        "accuracy": 0.9506726457399103,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 223,
+        "correct": 211,
+        "accuracy": 0.9461883408071748,
+        "reads": 7,
+        "swaps": 4,
+        "rescued": 1,
+        "regressed": 2
+      }
+    },
+    "6": {
+      "single": {
+        "n": 225,
+        "correct": 224,
+        "accuracy": 0.9955555555555555,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 225,
+        "correct": 225,
+        "accuracy": 1.0,
+        "reads": 2,
+        "swaps": 2,
+        "rescued": 1,
+        "regressed": 0
+      }
+    },
+    "7": {
+      "single": {
+        "n": 225,
+        "correct": 225,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 225,
+        "correct": 225,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "8": {
+      "single": {
+        "n": 270,
+        "correct": 252,
+        "accuracy": 0.9333333333333333,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 270,
+        "correct": 259,
+        "accuracy": 0.9592592592592593,
+        "reads": 33,
+        "swaps": 19,
+        "rescued": 7,
+        "regressed": 0
+      }
+    },
+    "9": {
+      "single": {
+        "n": 269,
+        "correct": 235,
+        "accuracy": 0.8736059479553904,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 269,
+        "correct": 241,
+        "accuracy": 0.895910780669145,
+        "reads": 47,
+        "swaps": 33,
+        "rescued": 8,
+        "regressed": 2
+      }
+    },
+    "10": {
+      "single": {
+        "n": 223,
+        "correct": 203,
+        "accuracy": 0.9103139013452914,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 223,
+        "correct": 204,
+        "accuracy": 0.9147982062780269,
+        "reads": 6,
+        "swaps": 4,
+        "rescued": 1,
+        "regressed": 0
+      }
+    },
+    "11": {
+      "single": {
+        "n": 225,
+        "correct": 216,
+        "accuracy": 0.96,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 225,
+        "correct": 217,
+        "accuracy": 0.9644444444444444,
+        "reads": 2,
+        "swaps": 2,
+        "rescued": 1,
+        "regressed": 0
+      }
+    },
+    "12": {
+      "single": {
+        "n": 360,
+        "correct": 312,
+        "accuracy": 0.8666666666666667,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 360,
+        "correct": 322,
+        "accuracy": 0.8944444444444445,
+        "reads": 56,
+        "swaps": 45,
+        "rescued": 13,
+        "regressed": 3
+      }
+    },
+    "13": {
+      "single": {
+        "n": 359,
+        "correct": 329,
+        "accuracy": 0.9164345403899722,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 359,
+        "correct": 340,
+        "accuracy": 0.947075208913649,
+        "reads": 42,
+        "swaps": 33,
+        "rescued": 12,
+        "regressed": 1
+      }
+    }
+  }
+}
