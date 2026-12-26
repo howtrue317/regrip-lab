@@ -1,0 +1,102 @@
+{
+  "seed": 8060028,
+  "query": null,
+  "steps": 212,
+  "fps": 15,
+  "series": [
+    {
+      "method": "active",
+      "success": false,
+      "stages": [
+        {
+          "stage": 1,
+          "target": 0,
+          "chip": "30ae58",
+          "selected": 0,
+          "miss": 4.20591,
+          "reason": "ok",
+          "sensors": [
+            {
+              "view": 0,
+              "index": 0,
+              "pixels": 138
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "target": 2,
+          "chip": "3649da",
+          "selected": 1,
+          "miss": 25.80532,
+          "reason": "miss",
+          "sensors": [
+            {
+              "view": 0,
+              "index": 0,
+              "pixels": 40
+            },
+            {
+              "view": 180,
+              "index": 1,
+              "pixels": 36
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "escalate",
+      "success": true,
+      "stages": [
+        {
+          "stage": 1,
+          "target": 0,
+          "chip": "30ae58",
+          "selected": 0,
+          "miss": 4.20591,
+          "reason": "ok",
+          "sensors": [
+            {
+              "view": 0,
+              "index": 0,
+              "pixels": 138
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "target": 2,
+          "chip": "3649da",
+          "selected": 2,
+          "miss": 3.53715,
+          "reason": "ok",
+          "sensors": [
+            {
+              "view": 0,
+              "index": 0,
+              "pixels": 40
+            },
+            {
+              "view": 180,
+              "index": 1,
+              "pixels": 36
+            },
+            {
+              "view": -90,
+              "index": 2,
+              "pixels": 198
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "observer": "Baffle translucent in spectator view only. Camera chips show original RGB.",
+  "frames": 306,
+  "artifacts": {
+    ".png": "b50829c460d7cf615f11d7a6d5373219209c1c628f1eccbe98e2d5417e3a94a9",
+    ".mp4": "c5b7024d663bd7b0a0a098bce0d6e7efe3f15a96c4fffb03385dfce3be4c98f9",
+    ".npz": "72a989e263362960736c30be633df15257306e17a4f88b26def4a90d5d7eb165"
+  }
+}

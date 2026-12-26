@@ -1,0 +1,25 @@
+{
+  "source": "1ec93e45b16bab74bcaced69db35f90968bdf3824718b45ed54e02f339dba200",
+  "branches": "d74f97c3b07f4cf9b8216041f057fa58540a23ff2f2166a71124aa31ba8ab04f",
+  "sha256": "18df1b66c3fb37e757af620a526c3345fcd09c769b6ec85fd10fe83bdcd82d38",
+  "traces": 4096,
+  "steps": 106,
+  "unit_mm": 0.5,
+  "queries": 3600,
+  "origin": "probe proposal at resting cube center height",
+  "columns": [
+    "grip_x",
+    "grip_y",
+    "grip_z",
+    "gap",
+    "obj0_x",
+    "obj0_y",
+    "obj0_z",
+    "obj1_x",
+    "obj1_y",
+    "obj1_z",
+    "obj2_x",
+    "obj2_y",
+    "obj2_z"
+  ]
+}

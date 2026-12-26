@@ -1,0 +1,92 @@
+{
+  "seed": 8060056,
+  "query": null,
+  "steps": 212,
+  "fps": 15,
+  "series": [
+    {
+      "method": "front",
+      "success": false,
+      "stages": [
+        {
+          "stage": 1,
+          "target": 1,
+          "chip": "276baf",
+          "selected": 0,
+          "miss": 5.10404,
+          "reason": "ok",
+          "sensors": [
+            {
+              "view": 0,
+              "index": 0,
+              "pixels": 207
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "target": 0,
+          "chip": "6ebe2c",
+          "selected": 0,
+          "miss": 280.73425,
+          "reason": "disturbed",
+          "sensors": [
+            {
+              "view": 0,
+              "index": 0,
+              "pixels": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "active",
+      "success": true,
+      "stages": [
+        {
+          "stage": 1,
+          "target": 1,
+          "chip": "276baf",
+          "selected": 0,
+          "miss": 5.10404,
+          "reason": "ok",
+          "sensors": [
+            {
+              "view": 0,
+              "index": 0,
+              "pixels": 207
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "target": 0,
+          "chip": "6ebe2c",
+          "selected": 1,
+          "miss": 2.32824,
+          "reason": "ok",
+          "sensors": [
+            {
+              "view": 0,
+              "index": 0,
+              "pixels": 0
+            },
+            {
+              "view": 180,
+              "index": 1,
+              "pixels": 138
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "observer": "Baffle translucent in spectator view only. Camera chips show original RGB.",
+  "frames": 306,
+  "artifacts": {
+    ".png": "65a06c405b317ecb9af97c4338a1956e0137ed64a91b5d89de0b646a78a98d19",
+    ".mp4": "c6a263d99c4ee5df3a12d4cebd84717f8e857f15371e35282a5bad0bb3e57fbb",
+    ".npz": "d33e7ce3cd722492c3936ba2c728fdcef680217092b9403107f110f6eb66bacc"
+  }
+}
