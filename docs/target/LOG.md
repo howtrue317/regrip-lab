@@ -76,3 +76,14 @@ The BOP pilot isolated retrieval using annotated candidate masks. Add a **pointi
 ## 15 · Dense pointing refinement and freeze
 
 First results are preserved at `22cbf0d`. Replace global background subtraction with a per-patch comparison against reference target tokens, 64 difficult negatives and up to 64 uniformly spaced negatives from the same reference frame. The resulting local contrast score hits 417/661 LM-O requests. Combine local score, prototype contrast and HSV in a 45/40/15 mixture. This gets **473** on one frame and **541** with 401 extra frames. The earlier pilot got 500 at 514 reads. Freeze a 0.05 gap from the strongest peak outside a 2-patch radius. When queried, prefer the stronger peak. These are observed gains on one development sequence.
+## 16 · Full-frame transfer after `946270e`
+
+* [HB](../../results/target/point/hb.json). 1,693 queries. Copy reference 259, HSV 211, DINOv2 prototype 1,207, pure local rejection 1,351, frozen hybrid 1,330. The hybrid improves to 1,432 after 1,172 extra frames, including 139 rescues and 37 regressions. Always checking scores 1,440. Report the stronger local-only control even though it did not win on LM-O.
+* [YCB-V](../../results/target/point/ycbv.json) 1,713 → 1,706/1,760 with 1,674 reads. [HOPE validation](../../results/target/point/hope_val.json) 132 → 126/310 with 283 reads. The absolute peak and gap are poorly calibrated across scene types and lighting. Automatic second reads do not generalize uniformly. Do not deploy this threshold as a real grasp policy.
+* The 4,424 requests consist of 661 development, 1,760 YCB-V, 310 HOPE and 1,693 HB. These counts cannot be added to proposal retrieval or simulation as independent trials.
+
+## 17 · Playback audit
+
+* Run the live callback once per held-out instruction. All 3,600 actions and 497 requests match the comparison log. 496 second frames replace the first estimate. [Camera receipts](../media/targets/atlas.json).
+* Re-simulate every front and active trajectory. Reuse identical predictions for the same instruction only. 4,096 records × 106 control steps each. The score is checked **before** half-millimeter display quantization. [Trace metadata](../../results/target/walk.json). The full numeric traces for the five featured videos use native precision.
+* Cases were chosen for illustration after scoring. The paired overview makes the optical baffle translucent for the spectator only. Policy sensor inputs retain the original occlusion. Both branches in a video start with the same physical probe.

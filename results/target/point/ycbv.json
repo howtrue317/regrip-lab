@@ -1,0 +1,309 @@
+{
+  "dataset": "ycbv",
+  "features": "50fff62636ae0ad396f545d63e29c45b8d08b185a17afb6b01873e89df8d521b",
+  "sha256": "881805499430e492aed5c0732d8d2f18d5ea4d66124c04b52f9d6ae1638d35ba",
+  "selected": {
+    "method": "hybrid",
+    "cut": 0.05
+  },
+  "scores": {
+    "copy": {
+      "hits": 792,
+      "n": 1760,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "hsv": {
+      "hits": 453,
+      "n": 1760,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "prototype": {
+      "hits": 1682,
+      "n": 1760,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "contrast": {
+      "hits": 1690,
+      "n": 1760,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "mix": {
+      "hits": 1681,
+      "n": 1760,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "local": {
+      "hits": 1598,
+      "n": 1760,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "reject": {
+      "hits": 1667,
+      "n": 1760,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "hybrid": {
+      "hits": 1713,
+      "n": 1760,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "always": {
+      "hits": 1707,
+      "n": 1760,
+      "reads": 1760,
+      "changed": 339,
+      "wins": 6,
+      "losses": 12
+    },
+    "active": {
+      "hits": 1706,
+      "n": 1760,
+      "reads": 1674,
+      "changed": 315,
+      "wins": 4,
+      "losses": 11
+    }
+  },
+  "by_scene": {
+    "48": {
+      "single": {
+        "hits": 159,
+        "n": 160,
+        "reads": 0,
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "active": {
+        "hits": 159,
+        "n": 160,
+        "reads": 144,
+        "changed": 45,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "49": {
+      "single": {
+        "hits": 124,
+        "n": 128,
+        "reads": 0,
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "active": {
+        "hits": 126,
+        "n": 128,
+        "reads": 124,
+        "changed": 25,
+        "wins": 2,
+        "losses": 0
+      }
+    },
+    "50": {
+      "single": {
+        "hits": 145,
+        "n": 160,
+        "reads": 0,
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "active": {
+        "hits": 147,
+        "n": 160,
+        "reads": 151,
+        "changed": 4,
+        "wins": 2,
+        "losses": 0
+      }
+    },
+    "51": {
+      "single": {
+        "hits": 156,
+        "n": 160,
+        "reads": 0,
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "active": {
+        "hits": 148,
+        "n": 160,
+        "reads": 147,
+        "changed": 39,
+        "wins": 0,
+        "losses": 8
+      }
+    },
+    "52": {
+      "single": {
+        "hits": 96,
+        "n": 96,
+        "reads": 0,
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "active": {
+        "hits": 96,
+        "n": 96,
+        "reads": 96,
+        "changed": 23,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "53": {
+      "single": {
+        "hits": 96,
+        "n": 96,
+        "reads": 0,
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "active": {
+        "hits": 96,
+        "n": 96,
+        "reads": 91,
+        "changed": 4,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "54": {
+      "single": {
+        "hits": 159,
+        "n": 160,
+        "reads": 0,
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "active": {
+        "hits": 159,
+        "n": 160,
+        "reads": 159,
+        "changed": 66,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "55": {
+      "single": {
+        "hits": 192,
+        "n": 192,
+        "reads": 0,
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "active": {
+        "hits": 192,
+        "n": 192,
+        "reads": 186,
+        "changed": 21,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "56": {
+      "single": {
+        "hits": 128,
+        "n": 128,
+        "reads": 0,
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "active": {
+        "hits": 128,
+        "n": 128,
+        "reads": 128,
+        "changed": 9,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "57": {
+      "single": {
+        "hits": 159,
+        "n": 160,
+        "reads": 0,
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "active": {
+        "hits": 157,
+        "n": 160,
+        "reads": 141,
+        "changed": 32,
+        "wins": 0,
+        "losses": 2
+      }
+    },
+    "58": {
+      "single": {
+        "hits": 128,
+        "n": 128,
+        "reads": 0,
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "active": {
+        "hits": 128,
+        "n": 128,
+        "reads": 128,
+        "changed": 25,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "59": {
+      "single": {
+        "hits": 171,
+        "n": 192,
+        "reads": 0,
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "active": {
+        "hits": 170,
+        "n": 192,
+        "reads": 179,
+        "changed": 22,
+        "wins": 0,
+        "losses": 1
+      }
+    }
+  }
+}
