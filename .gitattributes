@@ -5,3 +5,4 @@
 *.png binary
 docs/index.html -diff
 *.csv -text
+docs/experiments.html -diff

@@ -110,3 +110,4 @@ def verify(root, existing=()):
         if test:
             total += report["decisions"]
     print(f"Verified factorial interventions and control trials for {total:,} held-out decisions.")
+    return seen

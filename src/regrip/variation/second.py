@@ -222,3 +222,71 @@ def evaluate(root, data, split, out, lockfile=None):
     write_json(p.with_suffix(".json"), report)
     print({k: (v["placed"], v["extra_reads"], v["replaced"]) for k, v in report["scores"].items()})
     return report
+
+
+def verify(root, existing):
+    from .controller import hold
+    from .verify import read_json
+
+    root = Path(root)
+    results = root / "results/second"
+    folder = root / "examples/second"
+    lock = read_json(results / "frozen.json")
+    policy_id = digest(root / "results/factor/frozen.json")
+    if (
+        lock["development_sha256"] != digest(results / "dev.json")
+        or lock["policy_sha256"] != policy_id
+    ):
+        raise ValueError("Stale second-view selection")
+    seen = set(existing)
+    for split in SPLITS:
+        d = load(folder, split)
+        trials = list(cases(split))
+        ids = set(d["seed"])
+        if len(ids) != len(trials) or not seen.isdisjoint(ids):
+            raise ValueError("Repeated second-view poses")
+        seen.update(ids)
+        report = read_json(results / f"{split}.json")
+        path = results / f"{split}.csv"
+        with path.open(encoding="utf8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        if (
+            report["split"] != split
+            or report["policy_sha256"] != policy_id
+            or report["records_sha256"] != digest(path)
+            or report["sensor_sha256"] != digest(folder / f"{split}.npz")
+            or summarize(rows) != report["scores"]
+        ):
+            raise ValueError("Invalid second-view results")
+        for i, (t, r) in enumerate(zip(trials, rows, strict=True)):
+            carry = hold(d["trace"][i], "relaxed")
+            if (
+                t.case.seed != int(r["seed"])
+                or t.hand != r["hand"]
+                or t.width != int(r["width"])
+                or t.case.group != r["group"]
+                or carry != int(r["carry"])
+            ):
+                raise ValueError("Inconsistent routing metadata")
+            for k in POLICIES:
+                ask = request(k, carry, int(r["primary"]))
+                use = ask and replace(k, int(r["primary"]), int(r["opposite"]))
+                if (
+                    int(r[k + "_request"]) != ask
+                    or int(r[k + "_replace"]) != use
+                    or (
+                        not use
+                        and any(r[k + s] != r["single" + s] for s in ("_ok", "_mm", "_failure"))
+                    )
+                    or (r[k + "_failure"] == "ok") != int(r[k + "_ok"])
+                ):
+                    raise ValueError("Routing receipt mismatch")
+        if split == "dev":
+            key = max(CUTS, key=lambda i: (report["scores"][f"sparse{i}"]["placed"], i))
+            if lock["selected"] != f"sparse{key}":
+                raise ValueError("Incorrect selective threshold")
+        elif report["selected"] != lock["selected"] or report["lock_sha256"] != digest(
+            results / "frozen.json"
+        ):
+            raise ValueError("Mutable secondary criterion")
+    print("Verified optional camera routing and 1,200 independent held-out probes.")

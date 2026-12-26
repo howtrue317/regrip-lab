@@ -213,8 +213,10 @@ def verify(root):
     )
     from .field.verify import verify as verify_field
     from .variation.factor_verify import verify as verify_factor
+    from .variation.second import verify as verify_second
     from .variation.verify import verify as verify_variation
 
     verify_field(res / "field")
     verify_variation(root, ids)
-    verify_factor(root, ids)
+    seen = verify_factor(root, ids)
+    verify_second(root, seen)

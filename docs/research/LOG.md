@@ -134,3 +134,9 @@ The improvement and both control checks meet the predeclared release rule. Under
 ## 10 · One optional opposite camera, separate budget
 
 [Protocol adcf656](SECOND_VIEW.md) · [Development](../../results/second/dev.json). The original one-camera model placed 232/240 blocks in this new cohort. Always reading both views for a retry placed 236 with 216 extra reads. The selective policy requested 15 opposite views. Requiring 7, 20 and 40 supporting pixels in the requested image respectively placed 236, 235 and 234. Freeze the 7-pixel rule. This uses camera geometry in a new way. Both views share the same pitch, distance, aim and local calibration. The second camera has a 180° azimuth rotation, so both predicted local XY components change sign. The original control budget stays fixed.
+
+## 11 · Second-view results after lock 355ee5b
+
+[Full comparison](../../results/second/test.json) · [Per-scene reads, switches, failures and distances](../../results/second/test.csv). With 1,200 new probes, the frozen camera rule placed 1,187 blocks (98.92%) versus 1,169 (97.42%) using only the main camera. It queried the opposite sensor 72 times, adopted its correction 68 times, rescued 18 episodes and lost none. The paired gain was +1.50 points [0.83, 2.17]. The unconditional dual-view comparator took 1,080 additional reads for 1,185 placements. The selective policy used 93.33% fewer *additional* reads in this test. This count does not measure total inference cost, elapsed time or energy. No real robot or active camera motion was tested. The two-placement difference between dual and selective sensing is small.
+
+The first camera alone is still useful because it avoids hardware assumptions. The second-camera option is a sensor-budget prototype. All three stages preserve their own frozen test population. No earlier result is re-labeled with a later policy.
