@@ -1,0 +1,92 @@
+{
+  "queries": 960,
+  "sparse_reads": 206,
+  "scores": {
+    "legacy": {
+      "clean": 32,
+      "placed": 33,
+      "wrong": 78,
+      "disturbed": 324
+    },
+    "color": {
+      "clean": 803,
+      "placed": 810,
+      "wrong": 13,
+      "disturbed": 50,
+      "median_mm": 16.2403,
+      "p95_mm": 78.5498,
+      "above_18mm": 407
+    },
+    "visible": {
+      "clean": 900,
+      "placed": 906,
+      "wrong": 0,
+      "disturbed": 23,
+      "median_mm": 11.6698,
+      "p95_mm": 51.5901,
+      "above_18mm": 231
+    },
+    "front": {
+      "clean": 886,
+      "placed": 892,
+      "wrong": 0,
+      "disturbed": 24,
+      "median_mm": 11.7426,
+      "p95_mm": 56.1522,
+      "above_18mm": 238
+    },
+    "back": {
+      "clean": 958,
+      "placed": 958,
+      "wrong": 0,
+      "disturbed": 1,
+      "median_mm": 10.0053,
+      "p95_mm": 19.7752,
+      "above_18mm": 86
+    },
+    "right": {
+      "clean": 959,
+      "placed": 959,
+      "wrong": 0,
+      "disturbed": 0,
+      "median_mm": 10.2271,
+      "p95_mm": 20.4707,
+      "above_18mm": 79
+    },
+    "left": {
+      "clean": 959,
+      "placed": 959,
+      "wrong": 0,
+      "disturbed": 0,
+      "median_mm": 10.2988,
+      "p95_mm": 19.7924,
+      "above_18mm": 83
+    },
+    "sparse": {
+      "clean": 946,
+      "placed": 948,
+      "wrong": 0,
+      "disturbed": 4,
+      "median_mm": 10.5334,
+      "p95_mm": 24.6091,
+      "above_18mm": 154
+    },
+    "larger": {
+      "clean": 954,
+      "placed": 954,
+      "wrong": 0,
+      "disturbed": 0,
+      "median_mm": 9.6113,
+      "p95_mm": 18.3449,
+      "above_18mm": 54
+    },
+    "oracle": {
+      "clean": 960,
+      "placed": 960,
+      "wrong": 0,
+      "disturbed": 0
+    }
+  },
+  "sha256": "98e15e86960208be3a2572076fb042e1bb0e9c5d7a1f1eaf1fab9e0eeaef85b6",
+  "diagnostics": "0a57681128e99f90acfc41ec98f38fced56a3461f88ffe599e17019b127f6d2f"
+}
