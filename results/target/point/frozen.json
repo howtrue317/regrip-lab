@@ -1,0 +1,363 @@
+{
+  "dev": "dfda5d724db823123637f0ef404c6d7015db6b673b9e41ce8ca7142bbcb1deb7",
+  "source": "bc039a336617b2cdb92ece06787f176465e4e2a1804919e76385b1859ab60cd4",
+  "tokens": "2df9e2d8e0b67eb0e0d202dda3c8e9f28704954208b965d40ea237e096bd4da6",
+  "selected": {
+    "method": "mix",
+    "cut": 0.075
+  },
+  "grid": [
+    {
+      "method": "hsv",
+      "cut": 0.005,
+      "hits": 165,
+      "n": 661,
+      "reads": 292,
+      "changed": 113,
+      "wins": 10,
+      "losses": 19,
+      "utility": 153.32
+    },
+    {
+      "method": "hsv",
+      "cut": 0.01,
+      "hits": 166,
+      "n": 661,
+      "reads": 364,
+      "changed": 149,
+      "wins": 13,
+      "losses": 21,
+      "utility": 151.44
+    },
+    {
+      "method": "hsv",
+      "cut": 0.02,
+      "hits": 171,
+      "n": 661,
+      "reads": 456,
+      "changed": 189,
+      "wins": 23,
+      "losses": 26,
+      "utility": 152.76
+    },
+    {
+      "method": "hsv",
+      "cut": 0.035,
+      "hits": 173,
+      "n": 661,
+      "reads": 554,
+      "changed": 233,
+      "wins": 30,
+      "losses": 31,
+      "utility": 150.84
+    },
+    {
+      "method": "hsv",
+      "cut": 0.05,
+      "hits": 176,
+      "n": 661,
+      "reads": 599,
+      "changed": 256,
+      "wins": 35,
+      "losses": 33,
+      "utility": 152.04
+    },
+    {
+      "method": "hsv",
+      "cut": 0.075,
+      "hits": 175,
+      "n": 661,
+      "reads": 621,
+      "changed": 263,
+      "wins": 35,
+      "losses": 34,
+      "utility": 150.16
+    },
+    {
+      "method": "hsv",
+      "cut": 0.1,
+      "hits": 175,
+      "n": 661,
+      "reads": 634,
+      "changed": 267,
+      "wins": 36,
+      "losses": 35,
+      "utility": 149.64
+    },
+    {
+      "method": "hsv",
+      "cut": 0.15,
+      "hits": 172,
+      "n": 661,
+      "reads": 651,
+      "changed": 271,
+      "wins": 36,
+      "losses": 38,
+      "utility": 145.96
+    },
+    {
+      "method": "prototype",
+      "cut": 0.005,
+      "hits": 345,
+      "n": 661,
+      "reads": 89,
+      "changed": 56,
+      "wins": 23,
+      "losses": 2,
+      "utility": 341.44
+    },
+    {
+      "method": "prototype",
+      "cut": 0.01,
+      "hits": 355,
+      "n": 661,
+      "reads": 148,
+      "changed": 87,
+      "wins": 34,
+      "losses": 3,
+      "utility": 349.08
+    },
+    {
+      "method": "prototype",
+      "cut": 0.02,
+      "hits": 366,
+      "n": 661,
+      "reads": 261,
+      "changed": 149,
+      "wins": 55,
+      "losses": 13,
+      "utility": 355.56
+    },
+    {
+      "method": "prototype",
+      "cut": 0.035,
+      "hits": 371,
+      "n": 661,
+      "reads": 417,
+      "changed": 212,
+      "wins": 67,
+      "losses": 20,
+      "utility": 354.32
+    },
+    {
+      "method": "prototype",
+      "cut": 0.05,
+      "hits": 374,
+      "n": 661,
+      "reads": 504,
+      "changed": 251,
+      "wins": 78,
+      "losses": 28,
+      "utility": 353.84
+    },
+    {
+      "method": "prototype",
+      "cut": 0.075,
+      "hits": 374,
+      "n": 661,
+      "reads": 589,
+      "changed": 284,
+      "wins": 86,
+      "losses": 36,
+      "utility": 350.44
+    },
+    {
+      "method": "prototype",
+      "cut": 0.1,
+      "hits": 374,
+      "n": 661,
+      "reads": 622,
+      "changed": 293,
+      "wins": 88,
+      "losses": 38,
+      "utility": 349.12
+    },
+    {
+      "method": "prototype",
+      "cut": 0.15,
+      "hits": 377,
+      "n": 661,
+      "reads": 654,
+      "changed": 297,
+      "wins": 91,
+      "losses": 38,
+      "utility": 350.84
+    },
+    {
+      "method": "contrast",
+      "cut": 0.005,
+      "hits": 343,
+      "n": 661,
+      "reads": 56,
+      "changed": 32,
+      "wins": 10,
+      "losses": 3,
+      "utility": 340.76
+    },
+    {
+      "method": "contrast",
+      "cut": 0.01,
+      "hits": 350,
+      "n": 661,
+      "reads": 106,
+      "changed": 55,
+      "wins": 20,
+      "losses": 6,
+      "utility": 345.76
+    },
+    {
+      "method": "contrast",
+      "cut": 0.02,
+      "hits": 371,
+      "n": 661,
+      "reads": 206,
+      "changed": 114,
+      "wins": 45,
+      "losses": 10,
+      "utility": 362.76
+    },
+    {
+      "method": "contrast",
+      "cut": 0.035,
+      "hits": 397,
+      "n": 661,
+      "reads": 324,
+      "changed": 174,
+      "wins": 74,
+      "losses": 13,
+      "utility": 384.04
+    },
+    {
+      "method": "contrast",
+      "cut": 0.05,
+      "hits": 406,
+      "n": 661,
+      "reads": 426,
+      "changed": 221,
+      "wins": 88,
+      "losses": 18,
+      "utility": 388.96
+    },
+    {
+      "method": "contrast",
+      "cut": 0.075,
+      "hits": 416,
+      "n": 661,
+      "reads": 524,
+      "changed": 265,
+      "wins": 101,
+      "losses": 21,
+      "utility": 395.04
+    },
+    {
+      "method": "contrast",
+      "cut": 0.1,
+      "hits": 418,
+      "n": 661,
+      "reads": 587,
+      "changed": 284,
+      "wins": 106,
+      "losses": 24,
+      "utility": 394.52
+    },
+    {
+      "method": "contrast",
+      "cut": 0.15,
+      "hits": 419,
+      "n": 661,
+      "reads": 640,
+      "changed": 299,
+      "wins": 110,
+      "losses": 27,
+      "utility": 393.4
+    },
+    {
+      "method": "mix",
+      "cut": 0.005,
+      "hits": 424,
+      "n": 661,
+      "reads": 58,
+      "changed": 34,
+      "wins": 18,
+      "losses": 2,
+      "utility": 421.68
+    },
+    {
+      "method": "mix",
+      "cut": 0.01,
+      "hits": 447,
+      "n": 661,
+      "reads": 112,
+      "changed": 71,
+      "wins": 42,
+      "losses": 3,
+      "utility": 442.52
+    },
+    {
+      "method": "mix",
+      "cut": 0.02,
+      "hits": 467,
+      "n": 661,
+      "reads": 197,
+      "changed": 126,
+      "wins": 67,
+      "losses": 8,
+      "utility": 459.12
+    },
+    {
+      "method": "mix",
+      "cut": 0.035,
+      "hits": 479,
+      "n": 661,
+      "reads": 313,
+      "changed": 186,
+      "wins": 83,
+      "losses": 12,
+      "utility": 466.48
+    },
+    {
+      "method": "mix",
+      "cut": 0.05,
+      "hits": 488,
+      "n": 661,
+      "reads": 408,
+      "changed": 225,
+      "wins": 95,
+      "losses": 15,
+      "utility": 471.68
+    },
+    {
+      "method": "mix",
+      "cut": 0.075,
+      "hits": 500,
+      "n": 661,
+      "reads": 514,
+      "changed": 274,
+      "wins": 110,
+      "losses": 18,
+      "utility": 479.44
+    },
+    {
+      "method": "mix",
+      "cut": 0.1,
+      "hits": 501,
+      "n": 661,
+      "reads": 590,
+      "changed": 297,
+      "wins": 114,
+      "losses": 21,
+      "utility": 477.4
+    },
+    {
+      "method": "mix",
+      "cut": 0.15,
+      "hits": 502,
+      "n": 661,
+      "reads": 643,
+      "changed": 306,
+      "wins": 116,
+      "losses": 22,
+      "utility": 476.28
+    }
+  ]
+}

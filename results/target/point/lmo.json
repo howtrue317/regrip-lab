@@ -1,0 +1,87 @@
+{
+  "dataset": "lmo",
+  "features": "1ae1158fe2a8de0e702d0ff8d409f1255bb77f2125ecff96696e9b7af4b5f3b0",
+  "sha256": "dfda5d724db823123637f0ef404c6d7015db6b673b9e41ce8ca7142bbcb1deb7",
+  "selected": {
+    "method": "mix",
+    "cut": 0.075
+  },
+  "scores": {
+    "copy": {
+      "hits": 17,
+      "n": 661,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "hsv": {
+      "hits": 174,
+      "n": 661,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "prototype": {
+      "hits": 324,
+      "n": 661,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "contrast": {
+      "hits": 336,
+      "n": 661,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "mix": {
+      "hits": 408,
+      "n": 661,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "always": {
+      "hits": 502,
+      "n": 661,
+      "reads": 661,
+      "changed": 308,
+      "wins": 116,
+      "losses": 22
+    },
+    "active": {
+      "hits": 500,
+      "n": 661,
+      "reads": 514,
+      "changed": 274,
+      "wins": 110,
+      "losses": 18
+    }
+  },
+  "by_scene": {
+    "2": {
+      "single": {
+        "hits": 408,
+        "n": 661,
+        "reads": 0,
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "active": {
+        "hits": 500,
+        "n": 661,
+        "reads": 514,
+        "changed": 274,
+        "wins": 110,
+        "losses": 18
+      }
+    }
+  }
+}
