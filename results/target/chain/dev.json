@@ -1,0 +1,162 @@
+{
+  "split": "dev",
+  "sha256": "f6dfaa782cb290a90ca9ca9786f5b9caa07f934531695d6283f9b899243d7bf9",
+  "scores": {
+    "front": {
+      "n": 120,
+      "ok": 104,
+      "clean1": 112,
+      "clean2": 111,
+      "wrong1": 0,
+      "wrong2": 0,
+      "safe": 118,
+      "retained": 105,
+      "reads": 0,
+      "by_screen": {
+        "0": 19,
+        "180": 28,
+        "-90": 27,
+        "90": 30
+      },
+      "vs_front": {
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "side": {
+      "n": 120,
+      "ok": 106,
+      "clean1": 109,
+      "clean2": 114,
+      "wrong1": 0,
+      "wrong2": 0,
+      "safe": 118,
+      "retained": 106,
+      "reads": 0,
+      "by_screen": {
+        "0": 30,
+        "180": 30,
+        "-90": 16,
+        "90": 30
+      },
+      "vs_front": {
+        "wins": 15,
+        "losses": 13,
+        "delta_pp": 1.6667,
+        "ci_pp": [
+          -5.0,
+          8.3333
+        ]
+      }
+    },
+    "active": {
+      "n": 120,
+      "ok": 119,
+      "clean1": 119,
+      "clean2": 120,
+      "wrong1": 0,
+      "wrong2": 0,
+      "safe": 120,
+      "retained": 119,
+      "reads": 31,
+      "by_screen": {
+        "0": 29,
+        "180": 30,
+        "-90": 30,
+        "90": 30
+      },
+      "vs_front": {
+        "wins": 15,
+        "losses": 0,
+        "delta_pp": 12.5,
+        "ci_pp": [
+          7.5,
+          17.5
+        ]
+      }
+    },
+    "risk": {
+      "n": 120,
+      "ok": 120,
+      "clean1": 120,
+      "clean2": 120,
+      "wrong1": 0,
+      "wrong2": 0,
+      "safe": 120,
+      "retained": 120,
+      "reads": 58,
+      "by_screen": {
+        "0": 30,
+        "180": 30,
+        "-90": 30,
+        "90": 30
+      },
+      "vs_front": {
+        "wins": 16,
+        "losses": 0,
+        "delta_pp": 13.3333,
+        "ci_pp": [
+          8.3333,
+          18.3333
+        ]
+      }
+    },
+    "always": {
+      "n": 120,
+      "ok": 120,
+      "clean1": 120,
+      "clean2": 120,
+      "wrong1": 0,
+      "wrong2": 0,
+      "safe": 120,
+      "retained": 120,
+      "reads": 240,
+      "by_screen": {
+        "0": 30,
+        "180": 30,
+        "-90": 30,
+        "90": 30
+      },
+      "vs_front": {
+        "wins": 16,
+        "losses": 0,
+        "delta_pp": 13.3333,
+        "ci_pp": [
+          8.3333,
+          18.3333
+        ]
+      }
+    },
+    "escalate": {
+      "n": 120,
+      "ok": 120,
+      "clean1": 120,
+      "clean2": 120,
+      "wrong1": 0,
+      "wrong2": 0,
+      "safe": 120,
+      "retained": 120,
+      "reads": 70,
+      "by_screen": {
+        "0": 30,
+        "180": 30,
+        "-90": 30,
+        "90": 30
+      },
+      "vs_front": {
+        "wins": 16,
+        "losses": 0,
+        "delta_pp": 13.3333,
+        "ci_pp": [
+          8.3333,
+          18.3333
+        ]
+      }
+    }
+  }
+}
