@@ -1,0 +1,86 @@
+{
+  "holdout_sha256": "254305fbca9177d8576ee2b27287e18de99edb56f9e69901a4c712f22927915a",
+  "ur10": {
+    "groups": 2,
+    "ranking": {
+      "jaw": {
+        "within": {
+          "pairs": 29163,
+          "auroc": 0.4617323320646024
+        },
+        "across": {
+          "pairs": 86127,
+          "auroc": 0.5199124548631672
+        }
+      },
+      "window": {
+        "within": {
+          "pairs": 29163,
+          "auroc": 0.4629496279532284
+        },
+        "across": {
+          "pairs": 86127,
+          "auroc": 0.77371788173279
+        }
+      }
+    },
+    "terminal": {
+      "training": {
+        "n": 500,
+        "intervention": 161,
+        "failures": 98,
+        "failures_with_intervention": 22
+      },
+      "validation": {
+        "n": 210,
+        "intervention": 103,
+        "failures": 28,
+        "failures_with_intervention": 14
+      },
+      "recovery": {
+        "n": 284,
+        "intervention": 276,
+        "failures": 1,
+        "failures_with_intervention": 0
+      },
+      "tail": {
+        "n": 399,
+        "intervention": 283,
+        "failures": 304,
+        "failures_with_intervention": 208
+      }
+    }
+  },
+  "ur5": {
+    "groups": 23,
+    "ranking": {
+      "end0": {
+        "within": {
+          "pairs": 536,
+          "auroc": 0.667910447761194
+        },
+        "across": {
+          "pairs": 4363,
+          "auroc": 0.5952326380930553
+        }
+      },
+      "change_unit": {
+        "within": {
+          "pairs": 536,
+          "auroc": 0.5597014925373134
+        },
+        "across": {
+          "pairs": 4363,
+          "auroc": 0.5075636030254412
+        }
+      }
+    },
+    "ambiguity": {
+      "n": 140,
+      "distinct": 118,
+      "conflicting": 10,
+      "minimum_errors": 10,
+      "observed_accuracy_ceiling": 0.9285714285714286
+    }
+  }
+}

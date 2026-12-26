@@ -211,3 +211,8 @@ def verify(root):
         f"Verified {len(ids):,} scene IDs, {len(ids) * len(ACTIONS):,} fixed branches, "
         f"{len(plates)} extra mount trials, model and scene checksums and release scores."
     )
+    from .field.verify import verify as verify_field
+    from .variation.verify import verify as verify_variation
+
+    verify_field(res / "field")
+    verify_variation(root, ids)

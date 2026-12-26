@@ -83,3 +83,20 @@ The [wide-camera model](../../results/variation/trial-mount/dev.json) with condi
 - Two 600-case warm controls with the stock 50 mm block and fresh regular and shifted poses. Allow at most a 1 percentage point loss in observed success on each versus legacy before recommending the new option on these tasks. This guard is descriptive.
 - Challenge, 600 shifted states with widths 24/42/56/66 mm, randomized goal marker hue and the probe deliberately commanded open in *every* pose stratum. Score both warm and random continuous HSV. This breaks the correlation between an open command and a well-centered first proposal. Inspect `recovery` versus `gap` for adverse effects of the conditional retry. Keep the challenge separate from the primary comparison.
 - Hold test outcomes for reporting only. Use 4,000 paired scene bootstrap draws within width × pose strata. Never count two renders as independent physics trials. Publish all eight variants and both successful and failed examples. The endpoints are placement success and the number of retries. Pixel IoU is descriptive.
+
+## 07 · Holdouts after lock 6962946
+
+| Split · appearance | Old | Table with new signals | CNN and gap | Frozen recovery |
+|---|---:|---:|---:|---:|
+| [Regular](../../results/variation/regular.json) · warm | 580 | 579 | 579 | 579 / 600 |
+| [Shifted](../../results/variation/shifted.json) · warm | 595 | 588 | 599 | 599 / 600 |
+| [Stress](../../results/variation/stress.json) · warm | 1,132 | 1,157 | 1,180 | 1,180 / 1,200 |
+| Stress · six repaints | 236 | 967 | 1,140 | 1,158 / 1,200 |
+| [Compound](../../results/variation/compound.json) · warm | 528 | 417 | 432 | 418 / 600 |
+| Compound · random HSV | 90 | 411 | 414 | 411 / 600 |
+
+One method decision for each of 4,800 views × 8 policies. Exactly equal actions from a single checkpoint share a continuation. 12,704 distinct continuations. The primary repaints gained 924 and lost 2 versus the red rule. The stronger table control gives a more useful comparison of +15.92 points [13.83, 18.00], 202 wins and 11 losses. Warm variable widths gained 57 and lost 9 against legacy. The v1 red rule remains better at regular seed 46215. A 24.187 mm miss exceeds the 24 mm limit.
+
+**Adverse result.** Although both 50 mm controls stayed within the stated guard, the compound warm challenge lost 18.33 points versus legacy. Switching only the unsupported-mask retry rule also lost 14 placements versus `gap`. In 182 warm failures, the median predicted mask contained 67.5 false positive pixels. At seed 370000 the CNN detects all 63 object pixels and an extra 45. A colored goal marker is often present in these frames. The compound challenge changed both marker and gripper behavior, so it cannot isolate either effect.
+
+**External audit.** [Decomposing the frozen scores](../../results/field/audit.json) shows that 86,127 of 115,290 possible UR10 failure/success pairs cross the two collections. Window AUROC on these cross-collection pairs is 0.7737. Within collections it is only 0.4629. UR5 test inputs include at least ten unavoidable label errors for a deterministic RGB-only predictor on those exact images. This does not set a ceiling for methods that also use task intent.

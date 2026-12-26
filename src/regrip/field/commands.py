@@ -36,7 +36,10 @@ def run(a):
         elif a.cmd == "field-develop":
             study.develop(a.root, a.out or a.root / "study")
         else:
+            from .audit import audit
+
             study.evaluate(a.root, a.development or a.root / "study", a.out or a.root / "study")
+            audit(a.root, a.out or a.root / "study", a.development or a.root / "study")
     except ModuleNotFoundError as exc:
         if exc.name not in ("pyarrow", "transformers", "safetensors"):
             raise

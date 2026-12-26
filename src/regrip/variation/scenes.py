@@ -172,14 +172,21 @@ def load(folder, split):
     f = Path(folder) / f"{split}.npz"
     meta = json.loads(f.with_suffix(".json").read_text(encoding="utf-8"))
     p = PARTITIONS[split]
-    if meta["split"] != split or digest(f) != meta["sha256"]:
+    if meta["split"] != split or meta["n"] != p.n or digest(f) != meta["sha256"]:
         raise ValueError("Capture provenance mismatch")
     with np.load(f, allow_pickle=False) as z:
         d = {k: z[k] for k in z.files}
+    if ("repaint" in d) != (split in (*TRAINING, "dev", "stress", "compound")):
+        raise ValueError("Wrong number of appearances")
+    for view in ("warm", "repaint"):
+        if view in d and (d[view].shape != (p.n, 64, 64, 3) or d[view].dtype != np.uint8):
+            raise ValueError("Expected RGB bytes")
     if (
-        d["warm"].shape != (p.n, 64, 64, 3)
-        or d["trace"].shape != (p.n, 20, 6)
+        d["trace"].shape != (p.n, 20, 6)
+        or not np.isfinite(d["trace"]).all()
         or d["mask"].shape != (p.n, 64, 64)
+        or d["mask"].dtype != np.bool_
+        or not np.array_equal(d["row"], np.arange(p.n))
     ):
         raise ValueError("Incomplete observations")
     for i in range(p.n):

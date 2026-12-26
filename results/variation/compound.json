@@ -1,0 +1,1343 @@
+{
+  "split": "compound",
+  "scenes": 600,
+  "bootstrap_draws": 4000,
+  "branches": 3895,
+  "decisions": 9600,
+  "sensor_sha256": "00b26349b90b19b22bbe23fa52d3ef0700b66c1019a8ffd70201f4c4e41cf53e",
+  "mask_sha256": "79ef228e5a69cc6b806e81609e14a3c6fee778bc1006ae6b91ce5a95bd202de5",
+  "residual_sha256": "270296fe22980c304e01cf3b0008026e044166f83c0f22c0fd156cb4c88342ab",
+  "records_sha256": "ab5241b685105ae8d424ae9cdbc32868612b5be074c415086b0b95c9ff60b1cf",
+  "variants": {
+    "legacy": {
+      "vision": "red",
+      "gate": "legacy"
+    },
+    "gate": {
+      "vision": "red",
+      "gate": "relaxed"
+    },
+    "signal": {
+      "vision": "red",
+      "gate": "relaxed",
+      "open_retry": true
+    },
+    "table": {
+      "vision": "table",
+      "gate": "relaxed",
+      "open_retry": true
+    },
+    "mask": {
+      "vision": "cnn",
+      "gate": "legacy"
+    },
+    "gap": {
+      "vision": "cnn",
+      "gate": "relaxed"
+    },
+    "settled": {
+      "vision": "cnn",
+      "gate": "settled"
+    },
+    "recovery": {
+      "vision": "cnn",
+      "gate": "relaxed",
+      "open_retry": true
+    }
+  },
+  "views": {
+    "repaint": {
+      "legacy": {
+        "n": 600,
+        "placed": 90,
+        "rate": 0.15,
+        "failures": {
+          "not_lifted": 508,
+          "off_target": 2
+        },
+        "retries": 600,
+        "iou": 0.0766743495779926,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 23
+          },
+          "42": {
+            "n": 150,
+            "placed": 20
+          },
+          "56": {
+            "n": 150,
+            "placed": 24
+          },
+          "66": {
+            "n": 150,
+            "placed": 23
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 9
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 7
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 9
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 42
+          },
+          "open": {
+            "n": 100,
+            "placed": 8
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 15
+          }
+        },
+        "paint": {
+          "random": {
+            "n": 600,
+            "placed": 90
+          }
+        },
+        "paired": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        }
+      },
+      "gate": {
+        "n": 600,
+        "placed": 90,
+        "rate": 0.15,
+        "failures": {
+          "not_lifted": 508,
+          "off_target": 2
+        },
+        "retries": 600,
+        "iou": 0.0766743495779926,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 23
+          },
+          "42": {
+            "n": 150,
+            "placed": 20
+          },
+          "56": {
+            "n": 150,
+            "placed": 24
+          },
+          "66": {
+            "n": 150,
+            "placed": 23
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 9
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 7
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 9
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 42
+          },
+          "open": {
+            "n": 100,
+            "placed": 8
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 15
+          }
+        },
+        "paint": {
+          "random": {
+            "n": 600,
+            "placed": 90
+          }
+        },
+        "paired": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        }
+      },
+      "signal": {
+        "n": 600,
+        "placed": 301,
+        "rate": 0.5016666666666667,
+        "failures": {
+          "not_lifted": 297,
+          "off_target": 2
+        },
+        "retries": 600,
+        "iou": 0.0766743495779926,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 75
+          },
+          "42": {
+            "n": 150,
+            "placed": 73
+          },
+          "56": {
+            "n": 150,
+            "placed": 75
+          },
+          "66": {
+            "n": 150,
+            "placed": 78
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 9
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 94
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 9
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 5
+          },
+          "open": {
+            "n": 100,
+            "placed": 89
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 95
+          }
+        },
+        "paint": {
+          "random": {
+            "n": 600,
+            "placed": 301
+          }
+        },
+        "paired": {
+          "delta": 0.3516666666666667,
+          "low": 0.325,
+          "high": 0.37666666666666665,
+          "wins": 248,
+          "losses": 37,
+          "ties": 315
+        }
+      },
+      "table": {
+        "n": 600,
+        "placed": 411,
+        "rate": 0.685,
+        "failures": {
+          "off_target": 43,
+          "not_lifted": 146
+        },
+        "retries": 600,
+        "iou": 0.3824025774777539,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 98
+          },
+          "42": {
+            "n": 150,
+            "placed": 101
+          },
+          "56": {
+            "n": 150,
+            "placed": 116
+          },
+          "66": {
+            "n": 150,
+            "placed": 96
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 72
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 73
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 66
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 45
+          },
+          "open": {
+            "n": 100,
+            "placed": 77
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 78
+          }
+        },
+        "paint": {
+          "random": {
+            "n": 600,
+            "placed": 411
+          }
+        },
+        "paired": {
+          "delta": 0.535,
+          "low": 0.49,
+          "high": 0.5783333333333334,
+          "wins": 358,
+          "losses": 37,
+          "ties": 205
+        }
+      },
+      "mask": {
+        "n": 600,
+        "placed": 414,
+        "rate": 0.69,
+        "failures": {
+          "not_lifted": 178,
+          "off_target": 8
+        },
+        "retries": 600,
+        "iou": 0.6671616830557228,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 97
+          },
+          "42": {
+            "n": 150,
+            "placed": 101
+          },
+          "56": {
+            "n": 150,
+            "placed": 115
+          },
+          "66": {
+            "n": 150,
+            "placed": 101
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 72
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 63
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 73
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 64
+          },
+          "open": {
+            "n": 100,
+            "placed": 64
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 78
+          }
+        },
+        "paint": {
+          "random": {
+            "n": 600,
+            "placed": 414
+          }
+        },
+        "paired": {
+          "delta": 0.54,
+          "low": 0.495,
+          "high": 0.585,
+          "wins": 347,
+          "losses": 23,
+          "ties": 230
+        }
+      },
+      "gap": {
+        "n": 600,
+        "placed": 414,
+        "rate": 0.69,
+        "failures": {
+          "not_lifted": 178,
+          "off_target": 8
+        },
+        "retries": 600,
+        "iou": 0.6671616830557228,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 97
+          },
+          "42": {
+            "n": 150,
+            "placed": 101
+          },
+          "56": {
+            "n": 150,
+            "placed": 115
+          },
+          "66": {
+            "n": 150,
+            "placed": 101
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 72
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 63
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 73
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 64
+          },
+          "open": {
+            "n": 100,
+            "placed": 64
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 78
+          }
+        },
+        "paint": {
+          "random": {
+            "n": 600,
+            "placed": 414
+          }
+        },
+        "paired": {
+          "delta": 0.54,
+          "low": 0.495,
+          "high": 0.585,
+          "wins": 347,
+          "losses": 23,
+          "ties": 230
+        }
+      },
+      "settled": {
+        "n": 600,
+        "placed": 414,
+        "rate": 0.69,
+        "failures": {
+          "not_lifted": 178,
+          "off_target": 8
+        },
+        "retries": 600,
+        "iou": 0.6671616830557228,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 97
+          },
+          "42": {
+            "n": 150,
+            "placed": 101
+          },
+          "56": {
+            "n": 150,
+            "placed": 115
+          },
+          "66": {
+            "n": 150,
+            "placed": 101
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 72
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 63
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 73
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 64
+          },
+          "open": {
+            "n": 100,
+            "placed": 64
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 78
+          }
+        },
+        "paint": {
+          "random": {
+            "n": 600,
+            "placed": 414
+          }
+        },
+        "paired": {
+          "delta": 0.54,
+          "low": 0.495,
+          "high": 0.585,
+          "wins": 347,
+          "losses": 23,
+          "ties": 230
+        }
+      },
+      "recovery": {
+        "n": 600,
+        "placed": 411,
+        "rate": 0.685,
+        "failures": {
+          "not_lifted": 181,
+          "off_target": 8
+        },
+        "retries": 600,
+        "iou": 0.6671616830557228,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 100
+          },
+          "42": {
+            "n": 150,
+            "placed": 99
+          },
+          "56": {
+            "n": 150,
+            "placed": 113
+          },
+          "66": {
+            "n": 150,
+            "placed": 99
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 72
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 68
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 73
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 49
+          },
+          "open": {
+            "n": 100,
+            "placed": 68
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 81
+          }
+        },
+        "paint": {
+          "random": {
+            "n": 600,
+            "placed": 411
+          }
+        },
+        "paired": {
+          "delta": 0.535,
+          "low": 0.48833333333333334,
+          "high": 0.5816666666666667,
+          "wins": 358,
+          "losses": 37,
+          "ties": 205
+        }
+      }
+    },
+    "warm": {
+      "legacy": {
+        "n": 600,
+        "placed": 528,
+        "rate": 0.88,
+        "failures": {
+          "not_lifted": 52,
+          "off_target": 20
+        },
+        "retries": 600,
+        "iou": 0.790189719474623,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 134
+          },
+          "42": {
+            "n": 150,
+            "placed": 137
+          },
+          "56": {
+            "n": 150,
+            "placed": 129
+          },
+          "66": {
+            "n": 150,
+            "placed": 128
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 83
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 95
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 86
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 79
+          },
+          "open": {
+            "n": 100,
+            "placed": 90
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 95
+          }
+        },
+        "paint": {
+          "warm": {
+            "n": 600,
+            "placed": 528
+          }
+        },
+        "paired": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        }
+      },
+      "gate": {
+        "n": 600,
+        "placed": 528,
+        "rate": 0.88,
+        "failures": {
+          "not_lifted": 52,
+          "off_target": 20
+        },
+        "retries": 600,
+        "iou": 0.790189719474623,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 134
+          },
+          "42": {
+            "n": 150,
+            "placed": 137
+          },
+          "56": {
+            "n": 150,
+            "placed": 129
+          },
+          "66": {
+            "n": 150,
+            "placed": 128
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 83
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 95
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 86
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 79
+          },
+          "open": {
+            "n": 100,
+            "placed": 90
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 95
+          }
+        },
+        "paint": {
+          "warm": {
+            "n": 600,
+            "placed": 528
+          }
+        },
+        "paired": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        }
+      },
+      "signal": {
+        "n": 600,
+        "placed": 510,
+        "rate": 0.85,
+        "failures": {
+          "not_lifted": 70,
+          "off_target": 20
+        },
+        "retries": 600,
+        "iou": 0.790189719474623,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 131
+          },
+          "42": {
+            "n": 150,
+            "placed": 129
+          },
+          "56": {
+            "n": 150,
+            "placed": 126
+          },
+          "66": {
+            "n": 150,
+            "placed": 124
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 83
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 95
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 86
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 61
+          },
+          "open": {
+            "n": 100,
+            "placed": 90
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 95
+          }
+        },
+        "paint": {
+          "warm": {
+            "n": 600,
+            "placed": 510
+          }
+        },
+        "paired": {
+          "delta": -0.03,
+          "low": -0.041666666666666664,
+          "high": -0.018333333333333333,
+          "wins": 0,
+          "losses": 18,
+          "ties": 582
+        }
+      },
+      "table": {
+        "n": 600,
+        "placed": 417,
+        "rate": 0.695,
+        "failures": {
+          "off_target": 33,
+          "not_lifted": 150
+        },
+        "retries": 600,
+        "iou": 0.3390750459785583,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 99
+          },
+          "42": {
+            "n": 150,
+            "placed": 104
+          },
+          "56": {
+            "n": 150,
+            "placed": 111
+          },
+          "66": {
+            "n": 150,
+            "placed": 103
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 73
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 72
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 65
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 48
+          },
+          "open": {
+            "n": 100,
+            "placed": 79
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 80
+          }
+        },
+        "paint": {
+          "warm": {
+            "n": 600,
+            "placed": 417
+          }
+        },
+        "paired": {
+          "delta": -0.185,
+          "low": -0.22,
+          "high": -0.15,
+          "wins": 20,
+          "losses": 131,
+          "ties": 449
+        }
+      },
+      "mask": {
+        "n": 600,
+        "placed": 432,
+        "rate": 0.72,
+        "failures": {
+          "not_lifted": 155,
+          "off_target": 13
+        },
+        "retries": 600,
+        "iou": 0.7646804427445839,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 103
+          },
+          "42": {
+            "n": 150,
+            "placed": 108
+          },
+          "56": {
+            "n": 150,
+            "placed": 115
+          },
+          "66": {
+            "n": 150,
+            "placed": 106
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 75
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 70
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 71
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 66
+          },
+          "open": {
+            "n": 100,
+            "placed": 69
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 81
+          }
+        },
+        "paint": {
+          "warm": {
+            "n": 600,
+            "placed": 432
+          }
+        },
+        "paired": {
+          "delta": -0.16,
+          "low": -0.195,
+          "high": -0.12333333333333334,
+          "wins": 22,
+          "losses": 118,
+          "ties": 460
+        }
+      },
+      "gap": {
+        "n": 600,
+        "placed": 432,
+        "rate": 0.72,
+        "failures": {
+          "not_lifted": 155,
+          "off_target": 13
+        },
+        "retries": 600,
+        "iou": 0.7646804427445839,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 103
+          },
+          "42": {
+            "n": 150,
+            "placed": 108
+          },
+          "56": {
+            "n": 150,
+            "placed": 115
+          },
+          "66": {
+            "n": 150,
+            "placed": 106
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 75
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 70
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 71
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 66
+          },
+          "open": {
+            "n": 100,
+            "placed": 69
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 81
+          }
+        },
+        "paint": {
+          "warm": {
+            "n": 600,
+            "placed": 432
+          }
+        },
+        "paired": {
+          "delta": -0.16,
+          "low": -0.195,
+          "high": -0.12333333333333334,
+          "wins": 22,
+          "losses": 118,
+          "ties": 460
+        }
+      },
+      "settled": {
+        "n": 600,
+        "placed": 432,
+        "rate": 0.72,
+        "failures": {
+          "not_lifted": 155,
+          "off_target": 13
+        },
+        "retries": 600,
+        "iou": 0.7646804427445839,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 103
+          },
+          "42": {
+            "n": 150,
+            "placed": 108
+          },
+          "56": {
+            "n": 150,
+            "placed": 115
+          },
+          "66": {
+            "n": 150,
+            "placed": 106
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 75
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 70
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 71
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 66
+          },
+          "open": {
+            "n": 100,
+            "placed": 69
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 81
+          }
+        },
+        "paint": {
+          "warm": {
+            "n": 600,
+            "placed": 432
+          }
+        },
+        "paired": {
+          "delta": -0.16,
+          "low": -0.195,
+          "high": -0.12333333333333334,
+          "wins": 22,
+          "losses": 118,
+          "ties": 460
+        }
+      },
+      "recovery": {
+        "n": 600,
+        "placed": 418,
+        "rate": 0.6966666666666667,
+        "failures": {
+          "not_lifted": 169,
+          "off_target": 13
+        },
+        "retries": 600,
+        "iou": 0.7646804427445839,
+        "width": {
+          "24": {
+            "n": 150,
+            "placed": 100
+          },
+          "42": {
+            "n": 150,
+            "placed": 103
+          },
+          "56": {
+            "n": 150,
+            "placed": 112
+          },
+          "66": {
+            "n": 150,
+            "placed": 103
+          }
+        },
+        "group": {
+          "diagonal": {
+            "n": 100,
+            "placed": 75
+          },
+          "nominal": {
+            "n": 100,
+            "placed": 70
+          },
+          "offset-x": {
+            "n": 100,
+            "placed": 71
+          },
+          "offset-y": {
+            "n": 100,
+            "placed": 52
+          },
+          "open": {
+            "n": 100,
+            "placed": 69
+          },
+          "shallow": {
+            "n": 100,
+            "placed": 81
+          }
+        },
+        "paint": {
+          "warm": {
+            "n": 600,
+            "placed": 418
+          }
+        },
+        "paired": {
+          "delta": -0.18333333333333332,
+          "low": -0.21833333333333332,
+          "high": -0.14833333333333334,
+          "wins": 21,
+          "losses": 131,
+          "ties": 448
+        }
+      }
+    }
+  },
+  "lock_sha256": "88788c682584bffadb78327e398fd3c360c9a32d0c392d1a939ab74a8486f935",
+  "paired_controls": {
+    "repaint": {
+      "legacy": {
+        "delta": 0.535,
+        "low": 0.48833333333333334,
+        "high": 0.5816666666666667,
+        "wins": 358,
+        "losses": 37,
+        "ties": 205
+      },
+      "gate": {
+        "delta": 0.535,
+        "low": 0.48833333333333334,
+        "high": 0.5816666666666667,
+        "wins": 358,
+        "losses": 37,
+        "ties": 205
+      },
+      "signal": {
+        "delta": 0.18333333333333332,
+        "low": 0.14666666666666667,
+        "high": 0.22166666666666668,
+        "wins": 177,
+        "losses": 67,
+        "ties": 356
+      },
+      "table": {
+        "delta": 0.0,
+        "low": -0.03,
+        "high": 0.03,
+        "wins": 45,
+        "losses": 45,
+        "ties": 510
+      },
+      "mask": {
+        "delta": -0.005,
+        "low": -0.02,
+        "high": 0.01,
+        "wins": 12,
+        "losses": 15,
+        "ties": 573
+      },
+      "gap": {
+        "delta": -0.005,
+        "low": -0.02,
+        "high": 0.01,
+        "wins": 12,
+        "losses": 15,
+        "ties": 573
+      },
+      "settled": {
+        "delta": -0.005,
+        "low": -0.02,
+        "high": 0.01,
+        "wins": 12,
+        "losses": 15,
+        "ties": 573
+      }
+    },
+    "warm": {
+      "legacy": {
+        "delta": -0.18333333333333332,
+        "low": -0.21833333333333332,
+        "high": -0.14833333333333334,
+        "wins": 21,
+        "losses": 131,
+        "ties": 448
+      },
+      "gate": {
+        "delta": -0.18333333333333332,
+        "low": -0.21833333333333332,
+        "high": -0.14833333333333334,
+        "wins": 21,
+        "losses": 131,
+        "ties": 448
+      },
+      "signal": {
+        "delta": -0.15333333333333332,
+        "low": -0.18833333333333332,
+        "high": -0.11833333333333333,
+        "wins": 21,
+        "losses": 113,
+        "ties": 466
+      },
+      "table": {
+        "delta": 0.0016666666666666668,
+        "low": -0.02666666666666667,
+        "high": 0.03,
+        "wins": 42,
+        "losses": 41,
+        "ties": 517
+      },
+      "mask": {
+        "delta": -0.023333333333333334,
+        "low": -0.035,
+        "high": -0.013333333333333334,
+        "wins": 0,
+        "losses": 14,
+        "ties": 586
+      },
+      "gap": {
+        "delta": -0.023333333333333334,
+        "low": -0.035,
+        "high": -0.013333333333333334,
+        "wins": 0,
+        "losses": 14,
+        "ties": 586
+      },
+      "settled": {
+        "delta": -0.023333333333333334,
+        "low": -0.035,
+        "high": -0.013333333333333334,
+        "wins": 0,
+        "losses": 14,
+        "ties": 586
+      }
+    },
+    "repaint_minus_warm": {
+      "legacy": {
+        "delta": -0.73,
+        "low": -0.7633333333333333,
+        "high": -0.695,
+        "wins": 4,
+        "losses": 442,
+        "ties": 154
+      },
+      "gate": {
+        "delta": -0.73,
+        "low": -0.7633333333333333,
+        "high": -0.695,
+        "wins": 4,
+        "losses": 442,
+        "ties": 154
+      },
+      "signal": {
+        "delta": -0.34833333333333333,
+        "low": -0.37333333333333335,
+        "high": -0.32166666666666666,
+        "wins": 1,
+        "losses": 210,
+        "ties": 389
+      },
+      "table": {
+        "delta": -0.01,
+        "low": -0.04,
+        "high": 0.018333333333333333,
+        "wins": 38,
+        "losses": 44,
+        "ties": 518
+      },
+      "mask": {
+        "delta": -0.03,
+        "low": -0.045,
+        "high": -0.015,
+        "wins": 3,
+        "losses": 21,
+        "ties": 576
+      },
+      "gap": {
+        "delta": -0.03,
+        "low": -0.045,
+        "high": -0.015,
+        "wins": 3,
+        "losses": 21,
+        "ties": 576
+      },
+      "settled": {
+        "delta": -0.03,
+        "low": -0.045,
+        "high": -0.015,
+        "wins": 3,
+        "losses": 21,
+        "ties": 576
+      },
+      "recovery": {
+        "delta": -0.011666666666666667,
+        "low": -0.023333333333333334,
+        "high": 0.0,
+        "wins": 3,
+        "losses": 10,
+        "ties": 587
+      }
+    }
+  }
+}
