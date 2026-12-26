@@ -1,0 +1,643 @@
+{
+  "dataset": "tless",
+  "source": {
+    "repo": "bop-benchmark/tless",
+    "revision": "5fd309a04476a842d93abfb584fba9ee7caecdf1",
+    "file": "tless_test_primesense_bop19.zip",
+    "bytes": 825276992,
+    "sha256": "1a18f6bbfb5ac4ced8529f7a35225adfed88c0f62ef38067933e2b541ef1d00b",
+    "license_tag": "cc-by-4.0"
+  },
+  "features": "f70847bb6c67f47efbf8b7d5ea81ea0bc1446d75f73757e3f39fc92882d1d2b6",
+  "sha256": "f600c4de82a820c2bc5e6251182d354c69de08dc0d52b8f16ab6cd09c1d3c324",
+  "lock": "c9c4f28f5ae6c56d607f74319a6125d0ff841165a0eaa16260a2276f8201ed79",
+  "selected": {
+    "mode": "hybrid",
+    "cut": 0.5,
+    "margin": 0.1
+  },
+  "queries": 2018,
+  "no_reference": 0,
+  "missing_second": 17,
+  "methods": {
+    "copy": {
+      "hits": 400,
+      "n": 2018,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "hsv": {
+      "hits": 39,
+      "n": 2018,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "prototype": {
+      "hits": 1305,
+      "n": 2018,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "contrast": {
+      "hits": 1328,
+      "n": 2018,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "mix": {
+      "hits": 1323,
+      "n": 2018,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "local": {
+      "hits": 1335,
+      "n": 2018,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "reject": {
+      "hits": 1443,
+      "n": 2018,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "hybrid": {
+      "hits": 1507,
+      "n": 2018,
+      "reads": 0,
+      "changed": 0,
+      "wins": 0,
+      "losses": 0
+    }
+  },
+  "scores": {
+    "original": {
+      "n": 2018,
+      "hits": 1519,
+      "reads": 1722,
+      "switches": 173,
+      "wins": 38,
+      "losses": 26,
+      "utility": 0.71859267
+    },
+    "single": {
+      "n": 2018,
+      "hits": 1507,
+      "reads": 0,
+      "switches": 0,
+      "wins": 0,
+      "losses": 0,
+      "utility": 0.74677899
+    },
+    "random": {
+      "n": 2018,
+      "hits": 1511,
+      "reads": 437,
+      "switches": 47,
+      "wins": 11,
+      "losses": 7,
+      "utility": 0.74009911
+    },
+    "always": {
+      "n": 2018,
+      "hits": 1515,
+      "reads": 2018,
+      "switches": 223,
+      "wins": 57,
+      "losses": 49,
+      "utility": 0.71074331
+    },
+    "active": {
+      "n": 2018,
+      "hits": 1520,
+      "reads": 437,
+      "switches": 131,
+      "wins": 41,
+      "losses": 28,
+      "utility": 0.74455897
+    }
+  },
+  "diagnostics": {
+    "brier": 0.148222,
+    "ece": 0.06251,
+    "bins": [
+      {
+        "index": 0,
+        "n": 1,
+        "hits": 0,
+        "mean_p": 0.057206
+      },
+      {
+        "index": 1,
+        "n": 20,
+        "hits": 2,
+        "mean_p": 0.166355
+      },
+      {
+        "index": 2,
+        "n": 55,
+        "hits": 19,
+        "mean_p": 0.257645
+      },
+      {
+        "index": 3,
+        "n": 148,
+        "hits": 61,
+        "mean_p": 0.35246
+      },
+      {
+        "index": 4,
+        "n": 213,
+        "hits": 93,
+        "mean_p": 0.451476
+      },
+      {
+        "index": 5,
+        "n": 229,
+        "hits": 138,
+        "mean_p": 0.553155
+      },
+      {
+        "index": 6,
+        "n": 278,
+        "hits": 215,
+        "mean_p": 0.65313
+      },
+      {
+        "index": 7,
+        "n": 332,
+        "hits": 281,
+        "mean_p": 0.749606
+      },
+      {
+        "index": 8,
+        "n": 374,
+        "hits": 346,
+        "mean_p": 0.851811
+      },
+      {
+        "index": 9,
+        "n": 368,
+        "hits": 352,
+        "mean_p": 0.946683
+      }
+    ]
+  },
+  "active_minus_original": {
+    "groups": 20,
+    "wins": 38,
+    "losses": 37,
+    "delta_pp": 0.0496,
+    "ci_pp": [
+      -1.1476,
+      1.2624
+    ]
+  },
+  "active_minus_single": {
+    "groups": 20,
+    "wins": 41,
+    "losses": 28,
+    "delta_pp": 0.6442,
+    "ci_pp": [
+      -0.3965,
+      1.7024
+    ]
+  },
+  "by_scene": {
+    "1": {
+      "single": 64,
+      "original": {
+        "n": 80,
+        "hits": 67,
+        "reads": 61,
+        "switches": 5,
+        "wins": 3,
+        "losses": 0,
+        "utility": 0.807
+      },
+      "active": {
+        "n": 80,
+        "hits": 65,
+        "reads": 12,
+        "switches": 5,
+        "wins": 2,
+        "losses": 1,
+        "utility": 0.8065
+      }
+    },
+    "2": {
+      "single": 35,
+      "original": {
+        "n": 60,
+        "hits": 36,
+        "reads": 59,
+        "switches": 2,
+        "wins": 1,
+        "losses": 0,
+        "utility": 0.56066667
+      },
+      "active": {
+        "n": 60,
+        "hits": 40,
+        "reads": 9,
+        "switches": 6,
+        "wins": 5,
+        "losses": 0,
+        "utility": 0.66066667
+      }
+    },
+    "3": {
+      "single": 70,
+      "original": {
+        "n": 98,
+        "hits": 73,
+        "reads": 95,
+        "switches": 11,
+        "wins": 5,
+        "losses": 2,
+        "utility": 0.70612245
+      },
+      "active": {
+        "n": 98,
+        "hits": 73,
+        "reads": 17,
+        "switches": 4,
+        "wins": 3,
+        "losses": 0,
+        "utility": 0.73795918
+      }
+    },
+    "4": {
+      "single": 80,
+      "original": {
+        "n": 80,
+        "hits": 80,
+        "reads": 77,
+        "switches": 6,
+        "wins": 0,
+        "losses": 0,
+        "utility": 0.9615
+      },
+      "active": {
+        "n": 80,
+        "hits": 80,
+        "reads": 0,
+        "switches": 0,
+        "wins": 0,
+        "losses": 0,
+        "utility": 1.0
+      }
+    },
+    "5": {
+      "single": 94,
+      "original": {
+        "n": 100,
+        "hits": 94,
+        "reads": 69,
+        "switches": 5,
+        "wins": 1,
+        "losses": 1,
+        "utility": 0.9124
+      },
+      "active": {
+        "n": 100,
+        "hits": 94,
+        "reads": 8,
+        "switches": 1,
+        "wins": 0,
+        "losses": 0,
+        "utility": 0.9368
+      }
+    },
+    "6": {
+      "single": 63,
+      "original": {
+        "n": 80,
+        "hits": 63,
+        "reads": 76,
+        "switches": 9,
+        "wins": 0,
+        "losses": 0,
+        "utility": 0.7495
+      },
+      "active": {
+        "n": 80,
+        "hits": 59,
+        "reads": 14,
+        "switches": 5,
+        "wins": 0,
+        "losses": 4,
+        "utility": 0.7305
+      }
+    },
+    "7": {
+      "single": 103,
+      "original": {
+        "n": 160,
+        "hits": 106,
+        "reads": 124,
+        "switches": 3,
+        "wins": 3,
+        "losses": 0,
+        "utility": 0.6315
+      },
+      "active": {
+        "n": 160,
+        "hits": 106,
+        "reads": 58,
+        "switches": 7,
+        "wins": 3,
+        "losses": 0,
+        "utility": 0.648
+      }
+    },
+    "8": {
+      "single": 94,
+      "original": {
+        "n": 120,
+        "hits": 93,
+        "reads": 103,
+        "switches": 8,
+        "wins": 0,
+        "losses": 1,
+        "utility": 0.74066667
+      },
+      "active": {
+        "n": 120,
+        "hits": 95,
+        "reads": 24,
+        "switches": 6,
+        "wins": 2,
+        "losses": 1,
+        "utility": 0.78366667
+      }
+    },
+    "9": {
+      "single": 53,
+      "original": {
+        "n": 80,
+        "hits": 54,
+        "reads": 57,
+        "switches": 9,
+        "wins": 1,
+        "losses": 0,
+        "utility": 0.6465
+      },
+      "active": {
+        "n": 80,
+        "hits": 54,
+        "reads": 22,
+        "switches": 7,
+        "wins": 1,
+        "losses": 0,
+        "utility": 0.664
+      }
+    },
+    "10": {
+      "single": 68,
+      "original": {
+        "n": 120,
+        "hits": 68,
+        "reads": 117,
+        "switches": 27,
+        "wins": 5,
+        "losses": 5,
+        "utility": 0.52766667
+      },
+      "active": {
+        "n": 120,
+        "hits": 69,
+        "reads": 55,
+        "switches": 24,
+        "wins": 6,
+        "losses": 5,
+        "utility": 0.55666667
+      }
+    },
+    "11": {
+      "single": 50,
+      "original": {
+        "n": 80,
+        "hits": 53,
+        "reads": 77,
+        "switches": 4,
+        "wins": 3,
+        "losses": 0,
+        "utility": 0.624
+      },
+      "active": {
+        "n": 80,
+        "hits": 51,
+        "reads": 11,
+        "switches": 4,
+        "wins": 1,
+        "losses": 0,
+        "utility": 0.632
+      }
+    },
+    "12": {
+      "single": 73,
+      "original": {
+        "n": 80,
+        "hits": 72,
+        "reads": 59,
+        "switches": 5,
+        "wins": 0,
+        "losses": 1,
+        "utility": 0.8705
+      },
+      "active": {
+        "n": 80,
+        "hits": 71,
+        "reads": 10,
+        "switches": 5,
+        "wins": 0,
+        "losses": 2,
+        "utility": 0.8825
+      }
+    },
+    "13": {
+      "single": 68,
+      "original": {
+        "n": 100,
+        "hits": 63,
+        "reads": 97,
+        "switches": 11,
+        "wins": 2,
+        "losses": 7,
+        "utility": 0.5912
+      },
+      "active": {
+        "n": 100,
+        "hits": 66,
+        "reads": 15,
+        "switches": 4,
+        "wins": 1,
+        "losses": 3,
+        "utility": 0.654
+      }
+    },
+    "14": {
+      "single": 66,
+      "original": {
+        "n": 100,
+        "hits": 69,
+        "reads": 89,
+        "switches": 14,
+        "wins": 3,
+        "losses": 0,
+        "utility": 0.6544
+      },
+      "active": {
+        "n": 100,
+        "hits": 68,
+        "reads": 44,
+        "switches": 9,
+        "wins": 2,
+        "losses": 0,
+        "utility": 0.6624
+      }
+    },
+    "15": {
+      "single": 97,
+      "original": {
+        "n": 120,
+        "hits": 98,
+        "reads": 116,
+        "switches": 13,
+        "wins": 2,
+        "losses": 1,
+        "utility": 0.778
+      },
+      "active": {
+        "n": 120,
+        "hits": 95,
+        "reads": 6,
+        "switches": 2,
+        "wins": 0,
+        "losses": 2,
+        "utility": 0.78966667
+      }
+    },
+    "16": {
+      "single": 111,
+      "original": {
+        "n": 160,
+        "hits": 110,
+        "reads": 138,
+        "switches": 13,
+        "wins": 2,
+        "losses": 3,
+        "utility": 0.653
+      },
+      "active": {
+        "n": 160,
+        "hits": 117,
+        "reads": 39,
+        "switches": 13,
+        "wins": 6,
+        "losses": 0,
+        "utility": 0.7215
+      }
+    },
+    "17": {
+      "single": 66,
+      "original": {
+        "n": 80,
+        "hits": 62,
+        "reads": 61,
+        "switches": 7,
+        "wins": 0,
+        "losses": 4,
+        "utility": 0.7445
+      },
+      "active": {
+        "n": 80,
+        "hits": 65,
+        "reads": 11,
+        "switches": 5,
+        "wins": 1,
+        "losses": 2,
+        "utility": 0.807
+      }
+    },
+    "18": {
+      "single": 71,
+      "original": {
+        "n": 80,
+        "hits": 72,
+        "reads": 49,
+        "switches": 1,
+        "wins": 1,
+        "losses": 0,
+        "utility": 0.8755
+      },
+      "active": {
+        "n": 80,
+        "hits": 73,
+        "reads": 12,
+        "switches": 2,
+        "wins": 2,
+        "losses": 0,
+        "utility": 0.9065
+      }
+    },
+    "19": {
+      "single": 135,
+      "original": {
+        "n": 160,
+        "hits": 136,
+        "reads": 121,
+        "switches": 6,
+        "wins": 1,
+        "losses": 0,
+        "utility": 0.81975
+      },
+      "active": {
+        "n": 160,
+        "hits": 133,
+        "reads": 33,
+        "switches": 5,
+        "wins": 0,
+        "losses": 2,
+        "utility": 0.823
+      }
+    },
+    "20": {
+      "single": 46,
+      "original": {
+        "n": 80,
+        "hits": 50,
+        "reads": 77,
+        "switches": 14,
+        "wins": 5,
+        "losses": 1,
+        "utility": 0.5865
+      },
+      "active": {
+        "n": 80,
+        "hits": 46,
+        "reads": 37,
+        "switches": 17,
+        "wins": 6,
+        "losses": 6,
+        "utility": 0.5565
+      }
+    }
+  }
+}
