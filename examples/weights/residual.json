@@ -1,0 +1,8 @@
+{
+  "seed": 5432,
+  "epochs": 80,
+  "training_frames": 1706,
+  "inputs": 14,
+  "training_sha256": "42b4642407bc284faea0d2b02e7ad2813adc26851f9d608e2d3c1cce3d641777",
+  "sha256": "270296fe22980c304e01cf3b0008026e044166f83c0f22c0fd156cb4c88342ab"
+}

@@ -1,0 +1,94 @@
+{
+  "seed": 510005,
+  "mount": "known",
+  "yaw_deg": 15.94863258735624,
+  "pitch_deg": -7.3870042122263815,
+  "split": "audit_shift",
+  "stratum": "diagonal",
+  "goal_m": [
+    1.2603950835849875,
+    0.8405932727943779,
+    0.4248922232488584
+  ],
+  "decide_at": 31,
+  "color_action": "x-",
+  "fusion_action": "y+",
+  "fusion_scores": [
+    0.000264259782852605,
+    0.0004784235788974911,
+    0.0004530716978479177,
+    0.05325907841324806,
+    0.28719982504844666,
+    0.0007928465493023396
+  ],
+  "plane_mm": [
+    -70.4581727728582,
+    4.604323510152664
+  ],
+  "residual_mm": [
+    -59.41273686740166,
+    22.604323510152664
+  ],
+  "results": {
+    "carry": {
+      "success": false,
+      "distance_mm": 252.5611478077025,
+      "steps": 70,
+      "lifted": false,
+      "stable": true,
+      "released": true,
+      "path_m": 0.8798952834166471,
+      "failure": "not_lifted"
+    },
+    "retry": {
+      "success": false,
+      "distance_mm": 252.5611476989368,
+      "steps": 106,
+      "lifted": false,
+      "stable": true,
+      "released": true,
+      "path_m": 1.1064070833625834,
+      "failure": "not_lifted"
+    },
+    "color": {
+      "success": false,
+      "distance_mm": 304.98002135690217,
+      "steps": 106,
+      "lifted": false,
+      "stable": true,
+      "released": true,
+      "path_m": 1.1186977424111038,
+      "failure": "not_lifted"
+    },
+    "fusion": {
+      "success": false,
+      "distance_mm": 252.5611476989368,
+      "steps": 106,
+      "lifted": false,
+      "stable": true,
+      "released": true,
+      "path_m": 1.090428525687961,
+      "failure": "not_lifted"
+    },
+    "plane": {
+      "success": true,
+      "distance_mm": 3.251759393151786,
+      "steps": 106,
+      "lifted": true,
+      "stable": true,
+      "released": true,
+      "path_m": 1.1263149422743834,
+      "failure": "ok"
+    },
+    "residual": {
+      "success": true,
+      "distance_mm": 7.662125229290709,
+      "steps": 106,
+      "lifted": true,
+      "stable": true,
+      "released": true,
+      "path_m": 1.107067564059281,
+      "failure": "ok"
+    }
+  }
+}

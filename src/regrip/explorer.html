@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReGrip Lab · 机械臂重抓实验</title>
+<style>
+:root{--ink:#122137;--mid:#475d72;--sea:#006f64;--mint:#66e7c7;--line:#d6dfdf;--paper:#f6f8f6;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55;font-size:15px}
+main,header>div{max-width:1160px;margin:auto;padding:0 32px}header{background:#0b1320;color:#fff}
+nav, .line,.item,.row, .flex{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:24px 0;border-bottom:1px solid #2d3949;font-size:18px;font-weight:740;letter-spacing:.065em}
+nav b{color:var(--mint)}small,.sub,.caption{font-size:13px;color:var(--mid)}.mono,.chapter,.n,code{font-family:var(--mono);font-variant-numeric:tabular-nums}
+nav small,.tag{color:#b8c8d5;font-size:12px;font-weight:400}
+.hero{display:grid;grid-template-columns:.83fr 1.32fr;align-items:center;gap:38px;padding:35px 0 44px}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,3.35vw,47px);line-height:1.24;letter-spacing:-.035em;margin:13px 0 19px}
+.hero p{color:#c0cfde;font-size:15px;line-height:1.9;max-width:400px}
+.chapter{font-size:12px;color:var(--sea);letter-spacing:.1em;font-weight:700}
+.hero .chapter{color:var(--mint)}video{display:block;width:100%;border:1px solid #354454;border-radius:10px;background:#0b1320;aspect-ratio:1200/672}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+h2{font-size:25px;margin:5px 0 4px;letter-spacing:-.03em}
+.flex{flex-wrap:wrap} button,select,input{color:var(--ink);background:white;border:1px solid #cbd6da;border-radius:7px;font:inherit;font-size:14px;padding:9px 13px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--sea)}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #ffa857;outline-offset:2px}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.tabs,.tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin:24px 0 15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:23px}
+.row{min-height:43px;display:grid;grid-template-columns:120px 1fr 76px;gap:12px;font-size:14px}
+.track{background:#edf1f2;border-radius:3px;height:13px}
+.fill{height:100%;border-radius:3px;background:#a1afc0}.row:nth-child(4) .fill{background:#607fa5}
+.row:nth-child(5) .fill{background:#52b4a5}.row:last-child .fill{background:var(--sea)}
+.row:last-child{font-weight:700;color:var(--sea)}.n{text-align:right}
+#effect{display:flex;flex-direction:column;justify-content:center;background:#e4f3ed;border-color:#c6e1d5}
+#increment{font-size:43px;font-weight:700;line-height:1.1;color:var(--sea);letter-spacing:-.05em;margin:16px 0 12px}
+#increment span{font-size:15px;letter-spacing:0;margin-left:8px}
+#interval{margin-top:18px}.caption{line-height:1.8}
+#casebody{display:grid;grid-template-columns:204px 1fr;gap:27px;margin-top:21px}
+#frame{width:100%;display:block;image-rendering:pixelated;border-radius:6px;margin-bottom:6px}
+#caseTitle{font-weight:630;font-size:17px}.group{display:inline-block;padding:3px 9px;margin-left:12px;color:var(--sea);background:#e6f6ef;border-radius:4px;font-weight:500;font-size:14px}
+.item{display:grid;grid-template-columns:1fr 1.22fr .83fr;gap:8px;padding:10px 0;font-size:14px;border-bottom:1px solid #edf0f1}
+.item span:last-child{text-align:right}.ok{color:#00735e}.miss{color:#a74b21}
+#cmd{display:block;word-break:break-all;border-radius:6px;background:#f3f5f6;color:#2a4660;padding:9px 11px;margin-top:14px;font-size:13px}
+#paging{font-size:13px;color:var(--mid)}.sub{margin-top:13px}footer{padding:25px 0 38px}
+details{padding:12px 0}details p{padding-top:10px;font-size:14px;color:var(--mid)}summary{cursor:pointer;font-weight:600}#counter{min-width:78px;text-align:center}#empty{margin-top:23px}
+@media(max-width:800px){.hero,.grid{grid-template-columns:1fr;gap:18px}.hero p{max-width:none}main,header>div{padding:0 20px}.hero{padding:23px 0 30px}section{padding:29px 0}.card{padding:15px}#casebody{grid-template-columns:145px 1fr}.row{grid-template-columns:108px 1fr 69px;gap:7px}.tools{gap:6px}h1 br{display:block}}
+@media(max-width:560px){#casebody{grid-template-columns:1fr;gap:11px}#frame{width:128px}nav small{font-size:10px;letter-spacing:0}.item{font-size:12px;grid-template-columns:.95fr 1.35fr .75fr}#increment{font-size:36px}.row{font-size:13px;min-height:37px}h2{font-size:22px}select,button{font-size:13px;padding:8px 10px}.hero p{font-size:14px}.tag{font-size:11px}#cmd{font-size:12px}}
+.linkrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:16px}
+.linkrow button{font-size:12px;border-radius:18px;padding:5px 10px}
+#futureNotes{background:#e7f1f7;display:flex;flex-direction:column;justify-content:center;gap:12px}
+#futureNotes strong{font:700 30px var(--mono);color:#154c6d}
+#coverage table{width:100%;border-collapse:collapse;font-size:14px}
+#coverage td,#coverage th{text-align:right;padding:8px 0;border-bottom:1px solid #edf0f1}
+#coverage td:first-child,#coverage th:first-child{text-align:left}
+#coverage th{font-weight:500;color:var(--mid);font-size:12px}
+#pairNote{display:flex;flex-direction:column;justify-content:center;gap:12px}
+#pairNote strong{font:700 30px var(--mono);color:var(--sea)}
+@media(max-width:560px){#coverage table{font-size:12px}#coverage th{font-size:11px}}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div><nav><div>REGRIP <b>LAB</b></div><small class="mono">MUJOCO &nbsp; / &nbsp; FETCH &nbsp; / &nbsp; 01</small></nav>
+<div class="hero"><div><div class="chapter">GRASP RECOVERY</div><h1>抓偏之后，<br>机械臂该往哪移？</h1>
+<p>同一次试抓，同一个物理状态。左侧按固定步长纠偏，右侧先看相机画面，再按毫米校正。橙色方块要落到青色目标区，并在松爪后保持稳定。</p>
+<div class="tag mono" style="margin-top:21px">SEED 510005 &nbsp; · &nbsp; 双轴偏移 &nbsp; · &nbsp; 0.5×</div></div>
+<video controls playsinline muted preload="none" aria-label="固定步长与连续校正的 MuJoCo 对照视频" poster="data:image/png;base64,@@POSTER@@" src="data:video/mp4;base64,@@VIDEO@@"></video></div></div></header>
+<main>
+<section><div class="flex"><div><div class="chapter">01 / PAIRED EVALUATION</div><h2>同一批任务，六种策略</h2></div>
+<div class="tools"><div class="tabs"><button id="audit" aria-pressed="false">常规</button><button id="audit_shift" aria-pressed="true">分布变化</button></div>
+<select id="group" aria-label="扰动类型"><option value="">全部场景</option></select></div></div>
+<p id="setInfo" class="sub"></p>
+<div class="grid" aria-live="polite"><div id="bars" class="card"></div><div id="effect" class="card">
+<div class="flex"><b>学习残差的增益</b><small>相对纯几何校正</small></div>
+<div id="increment"></div><div id="wins"></div><div id="interval" class="caption"></div></div></div>
+<p class="caption" id="explain"></p>
+</section>
+<section><div class="flex"><div><div class="chapter">02 / EPISODE INSPECTOR</div><h2>逐个查看成功与失败</h2></div>
+<div class="tools"><select id="filter" aria-label="查看案例"><option value="all">所有案例</option><option value="failed">最终失败</option><option value="won">残差挽回</option><option value="lost">残差反而失败</option><option value="beyond">六种固定动作都失败</option></select>
+<button id="prev" aria-label="上一个案例">←</button><span class="mono" id="counter"></span><button id="next" aria-label="下一个案例">→</button></div></div>
+<p class="caption">下图是模型决策前看到的 64 × 64 相机观测。顶部视频固定展示一个示例，切换案例仅更新此处的记录。</p>
+<div class="linkrow" id="picks"><span class="caption">快速查看</span></div>
+<div id="casebody" class="card"><div><img id="frame" alt="决策相机画面" width="192"><small>跟随夹爪的斜视相机</small></div>
+<div><div id="caseTitle"></div><div id="caseRows"></div><code id="cmd"></code></div></div><p id="empty" hidden>当前筛选下没有案例。可以切换场景或筛选条件。</p>
+</section>
+<section><div class="chapter">03 / CAMERA CALIBRATION</div><h2>相机换了角度，分数还可靠吗？</h2>
+<div class="grid" id="calpanel"><div class="card">
+<div class="flex"><b>使用的相机参数</b><select id="angle" aria-label="标定偏差"><option value="known">已知真实角度</option><option value="error_5">两轴各偏 5°</option><option value="error_15">两轴各偏 15°</option><option value="nominal_mount">沿用默认角度</option></select></div>
+<div id="strain"></div><p class="caption">固定分布变化组的 600 张原始观测，仅改变策略以为的相机角度。偏差实验同时扰动两个轴，方向按种子独立取正负。</p></div>
+<div class="card"><b>另取一批场景，用四个点估算角度</b><p id="jig" class="sub"></p></div></div>
+<p id="missingCal" hidden>本次运行未包含标定实验。运行 sensitivity 和 calibrate 后再生成报告。</p></section>
+<section id="predictPanel"><div class="flex"><div><div class="chapter">04 / ACTION-CONDITIONED FORECAST</div><h2>知道具体动作，能更准地预测方块位移吗？</h2></div>
+<div class="tools"><select id="forecastSplit" aria-label="预测分区"><option value="shift">初测 · 分布变化</option><option value="test">初测 · 常规</option></select>
+<select id="horizon" aria-label="预测时域"><option value="all">四个时点平均</option><option value="5">0.20 秒</option><option value="15">0.60 秒</option><option value="30">1.20 秒</option><option value="36">1.44 秒</option></select></div></div>
+<p class="sub">沿用同一冻结的视觉与夹爪编码器，仅改变网络能看到的动作信息。比较 3 个训练种子的平均三维位移误差，单位为毫米，越低越好。</p>
+<div class="grid" aria-live="polite"><div id="forecastBars" class="card"></div><div id="futureNotes" class="card"><b id="motionTitle"></b><strong id="motionError"></strong><div id="motionExplain" class="caption"></div></div></div>
+<p class="caption" id="horizonCaption"></p><div class="card" id="planCard" style="margin-top:18px"><b>预测抬得最高的动作，能把方块送到终点吗？</b><p id="planText" class="sub"></p></div></section>
+<section id="qualityPanel"><div class="chapter">05 / TRAINING DATA</div><h2>哪些失败靠换个固定动作也救不回来？</h2>
+<div class="grid"><div id="coverage" class="card"></div><div class="card" id="pairNote"><b>同一场景，一种做法成功，另一种失败</b><strong id="pairCount"></strong><p class="caption" id="pairExplanation"></p><p class="caption" id="rankNote"></p></div></div>
+<p class="caption">表内只统计训练数据。全失败指六种固定动作都失败，多解指至少两种动作成功。用于排序的一对动作共用相同的决策前观测。</p></section>
+<section><div class="chapter">06 / READING THE RESULTS</div><h2>如何理解分数</h2>
+<details open><summary>成功需要满足哪些条件？</summary><p>机器人需要把方块抬高超过 50 mm，最后连续五个控制步内夹指张开、方块中心距目标不超过 24 mm，且相邻控制步位移小于 2 mm。每条策略最多重抓一次。分数来自改造后的单方块、桌面放置仿真，不能换算为真实工位良率。</p></details>
+<details><summary>为什么要同时看固定动作、纯几何和学习残差？</summary><p>固定方案只能从六个动作中选一个。连续方案还拿到相机标定参数，可以预测任意受限的平面位移。只有连续几何和几何加残差这两组之间的差异，才直接衡量这个学习模块的附加价值。上方区间采用按扰动分层的场景配对重采样，不包含重训波动。</p></details>
+<details><summary>有哪些已知局限？</summary><p>首抓由带偏差的仿真位姿提议启动。连续方案使用已知相机姿态、颜色阈值与固定工作台高度。六类场景等量出现，不能代表工厂发生故障的频率。对新物体、陌生材质、相机遮挡和真机均须重新评估。</p></details>
+</section>
+<footer class="caption">ReGrip Lab · v0.1.0 &nbsp; / &nbsp; Gymnasium-Robotics · MuJoCo · PyTorch &nbsp; / &nbsp; 本地实验记录，无需联网</footer>
+</main><script>
+const data=@@DATA@@;
+const el=id=>document.getElementById(id);
+const names={nominal:"常规抓取",open:"闭爪指令失效","offset-x":"X 方向偏移","offset-y":"Y 方向偏移",shallow:"下探过浅",diagonal:"双轴偏移"};
+const policies={carry:"直接搬运",retry:"原位重抓",color:"固定步长几何",fusion:"六动作融合模型",plane:"连续几何校正",residual:"几何 + 学习残差"};
+const errs={not_lifted:"未抬起",off_target:"未对准",not_released:"未松开",unstable:"不稳定"};
+const pp=x=>(x>0?"+":"")+(100*x).toFixed(2);
+for(const [k,v] of Object.entries(names)) el("group").add(new Option(v,k));
+let split="audit_shift", subset=[], cases=[], index=0;
+function update(){
+ const g=el("group").value;
+ for(const s of Object.keys(data.stats))el(s).setAttribute("aria-pressed",String(split===s));
+ subset=data.rows.filter(r=>r.split===split&&(!g||r.group===g));
+ const n=subset.length;
+ el("setInfo").textContent=n+" 个独立场景 · "+(split==="audit"?"训练分布内的新种子":"视角、摩擦、颜色及定位误差同时变化")+" · 每个场景最多重抓一次";
+ if(!n){el("bars").textContent="此批次缺少该分组";el("effect").hidden=true;el("explain").textContent="";refill();return}
+ el("effect").hidden=false;
+ let wins=0,losses=0;
+ for(const r of subset){if(+r.residual_ok>+r.plane_ok)wins++;if(+r.residual_ok<+r.plane_ok)losses++}
+ el("bars").innerHTML=Object.entries(policies).map(([k,title])=>{
+  const ok=subset.filter(r=>+r[k+"_ok"]).length;
+  return '<div class="row"><div>'+title+'</div><div class="track" title="'+ok+' / '+n+'"><div class="fill" style="width:'+100*ok/n+'%"></div></div><span class="n">'+(100*ok/n).toFixed(2)+'%</span></div>'}).join("");
+ el("increment").innerHTML=pp((wins-losses)/n)+"<span>个百分点</span>";
+ el("wins").textContent="挽回 "+wins+" 次，新增失败 "+losses+" 次，其余 "+(n-wins-losses)+" 次结果一致。";
+ const ci=data.stats[split].paired.residual_minus_plane;
+ el("interval").textContent=g?"分组用于定位问题，不单独推断显著性。":"配对 95% 区间为 "+pp(ci.low)+" 至 "+pp(ci.high)+" 个百分点。";
+ const missed=subset.filter(r=>!Number(r.carry_ok));
+ const solved=missed.filter(r=>+r.residual_ok).length;
+ el("explain").textContent="直接搬运失败的 "+missed.length+" 个场景中，几何加残差挽回 "+solved+" 个。各类故障按实验设计采样，结果仅适用于该仿真协议。";
+ refill();
+}
+function refill(){
+ const f=el("filter").value;
+ cases=subset.filter(r=>({all:true,failed:!+r.residual_ok,won:+r.residual_ok&&!+r.plane_ok,lost:!+r.residual_ok&&+r.plane_ok,beyond:!+r.fixed_oracle_ok})[f]);
+ index=0;show()
+}
+function show(){
+ const n=cases.length;
+ el("casebody").hidden=!n;el("empty").hidden=!!n;
+ el("counter").textContent=(n?index+1:0)+" / "+n;
+ el("prev").disabled=n<2;el("next").disabled=n<2;
+ if(!n)return;
+ const r=cases[index];el("frame").src="data:image/png;base64,"+r.frame;
+ el("caseTitle").textContent="Seed "+Number(r.seed)+" · "+names[r.group];
+ el("caseRows").replaceChildren();
+ for(const k of ["color","fusion","plane","residual"]){
+  const row=document.createElement("div");row.className="item";
+  const ok=Number(r[k+"_ok"]);
+  const desc=r[k+"_action"]||(r[k+"_dx_mm"]===""?"carry":"("+Number(r[k+"_dx_mm"]).toFixed(1)+", "+Number(r[k+"_dy_mm"]).toFixed(1)+") mm");
+  const label=ok?"成功":errs[r[k+"_failure"]]||"失败";
+  for(const [s,c] of [[policies[k],""],[desc,"mono"],[label,ok?"ok":"miss"]]){
+   const cell=document.createElement("span");cell.textContent=s;cell.className=c;row.append(cell)
+  } el("caseRows").append(row)
+ }
+ el("cmd").textContent="regrip replay --seed "+Number(r.seed)+" --video";
+}
+for(const s of Object.keys(data.stats))el(s).onclick=()=>{split=s;update()};
+el("group").onchange=update;el("filter").onchange=refill;
+el("prev").onclick=()=>{index=(index+cases.length-1)%cases.length;show()};
+el("next").onclick=()=>{index=(index+1)%cases.length;show()};
+function calibration(){
+ if(!data.camera||!data.board){el("calpanel").hidden=true;el("missingCal").hidden=false;return}
+ const k=el("angle").value;
+ el("strain").innerHTML=["plane","residual"].map(name=>{
+ const v=data.camera[k+"_"+name].success*100;
+ return '<div class="row"><div>'+policies[name]+'</div><div class="track"><div class="fill" style="width:'+v+'%"></div></div><span class="n">'+v.toFixed(2)+'%</span></div>'}).join("");
+ const b=data.board;
+ el("jig").textContent="在 "+b.n+" 个全新工况中，采用同一个残差模型。默认安装角度成功 "+b.hits.nominal+" 次，使用标定板后成功 "+b.hits.board+" 次，已知真实角度时成功 "+b.hits.known+" 次。标定时画面中只有四个亮点，视场、相机距离和工作台高度已知，估计参数仅有偏航角和俯仰角。";
+}
+el("angle").onchange=calibration;
+for(const [seed,desc] of [[510005,"双轴偏移"],[510129,"残差挽回"],[410200,"残差退步"],[410063,"均未挽回"]]){
+ const rec=data.rows.find(r=>+r.seed===seed);
+ if(!rec)continue;
+ const b=document.createElement("button"); b.textContent=seed+" · "+desc;
+ b.onclick=()=>{split=rec.split;el("group").value="";el("filter").value="all";update();index=cases.indexOf(rec);show()};
+ el("picks").append(b);
+}
+function forecast(){
+ if(!data.forecast){el("predictPanel").hidden=true;return}
+ const t=data.forecast.splits[el("forecastSplit").value],h=el("horizon").value,all=h==="all";
+ const k=all?"36":h;
+ const mean=f=>t.runs.reduce((sum,r)=>sum+f(r),0)/t.runs.length;
+ const fixed=v=>all?v.xyz_mm:v.by_time[h].xyz_mm;
+ const values=[["零位移假设",fixed(t.controls.persistence)],["按技能取均值",fixed(t.controls.action_mean)],["隐藏动作",mean(r=>fixed(r.blind))],["仅搬运或重抓",mean(r=>fixed(r.phase))],["具体技能编号",mean(r=>fixed(r.conditioned))]];
+ const max=Math.max(...values.map(x=>x[1]),0.001);
+ el("forecastBars").innerHTML=values.map(([label,x])=>'<div class="row"><div>'+label+'</div><div class="track"><div class="fill" style="width:'+100*x/max+'%"></div></div><span class="n">'+x.toFixed(2)+' mm</span></div>').join("");
+ el("planCard").hidden=!data.plan;
+ if(data.plan){
+ const p=data.plan.splits[el("forecastSplit").value].policies;
+ const rate=k=>(p[k].success*100).toFixed(2)+"%";
+ el("planText").textContent="另一项离线实验使用决策后 1.44 秒的固定预测。若夹爪已握住物体则直接搬运，否则按三个模型的平均预测抬升量，在五种重抓动作中择优。最终放置成功率为 "+rate("lift")+"，直接预测成败的模型为 "+rate("fusion")+"，固定几何规则为 "+rate("color")+"。这个比较复用初测场景，预测器还额外获得了放置目标。";
+ }
+ const moving=t.runs[0].conditioned.by_time[k].moved_count;
+ el("motionTitle").textContent="移动至少 25 mm · "+(+k*0.04).toFixed(2)+" 秒后";
+ el("motionError").textContent=moving?mean(r=>r.conditioned.by_time[k].moved_xyz_mm).toFixed(2)+" mm":"无样本";
+ el("motionExplain").textContent="该时刻有 "+moving.toLocaleString("zh-CN")+" 条分支满足位移条件。只看这些分支时，具体技能模型的误差如上。短时位移预测与放置成功率分别统计。";
+ el("horizonCaption").textContent="每组 "+t.scenes+" 个初测场景，每个场景有六条固定动作分支。"+(all?"左侧平均 0.20、0.60、1.20 和 1.44 秒四个时点。移动子集单列最后一个时点。":"各时点的移动子集会变化。")+" 预测器只估计数值状态，没有用来决定上方的重抓动作。";
+}
+function quality(){
+ if(!data.quality){el("qualityPanel").hidden=true;return}
+ const q=data.quality;
+ const table=document.createElement("table");
+ table.innerHTML="<thead><tr><th>训练工况</th><th>场景</th><th>全失败</th><th>多解</th><th>胜负对</th></tr></thead><tbody></tbody>";
+ for(const r of [...q.strata].sort((a,b)=>b.unsolved-a.unsolved)){
+ const tr=table.tBodies[0].insertRow();
+ for(const s of [names[r.stratum],r.scenes,r.unsolved,r.multiple_wins,r.preference_pairs])tr.insertCell().textContent=s;
+ }
+ el("coverage").append(table);
+ el("pairCount").textContent=q.pairs.toLocaleString("zh-CN")+" 对";
+ const n=q.strata.reduce((a,b)=>a+b.unsolved,0);
+ el("pairExplanation").textContent="共有 "+q.n.toLocaleString("zh-CN")+" 个训练状态，"+n+" 个没有成功分支。更多胜负对共享了初始状态，不能按独立场景统计。";
+ if(data.ranking){
+  const runs=data.ranking.runs;
+  const score=k=>(100*runs.reduce((s,r)=>s+r.shift[k],0)/runs.length).toFixed(2);
+  const losses=runs.filter(r=>r.shift.bce_rank<r.shift.bce).length;
+  el("rankNote").textContent="分布变化初测中，加入排序损失后，平均成功率由 "+score("bce")+"% 变为 "+score("bce_rank")+"%。"+runs.length+" 个种子中有 "+losses+" 个下降，增益不稳定。";
+ }
+}
+el("forecastSplit").onchange=forecast;el("horizon").onchange=forecast;
+calibration();update();forecast();quality();
+</script></body></html>

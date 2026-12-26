@@ -1,0 +1,793 @@
+{
+  "protocol": 1,
+  "bootstrap_draws": 4000,
+  "splits": {
+    "test": {
+      "scenes": 600,
+      "initial_misses": 475,
+      "recoverable": 428,
+      "policies": {
+        "carry": {
+          "n": 600,
+          "hits": 125,
+          "success": 0.20833333333333334,
+          "recovery": 0.0,
+          "fixable_success": 0.0,
+          "harmed": 0,
+          "retry": 0.0,
+          "mean_steps": 70.0,
+          "mean_path_m": 0.7459415,
+          "failure": {
+            "not_lifted": 475
+          },
+          "choices": {
+            "carry": 600,
+            "retry": 0,
+            "x+": 0,
+            "x-": 0,
+            "y+": 0,
+            "y-": 0
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 0.0,
+            "offset-x": 0.0,
+            "offset-y": 0.03,
+            "shallow": 0.22,
+            "diagonal": 0.0
+          }
+        },
+        "retry": {
+          "n": 600,
+          "hits": 303,
+          "success": 0.505,
+          "recovery": 0.37473684210526315,
+          "fixable_success": 0.4158878504672897,
+          "harmed": 0,
+          "retry": 1.0,
+          "mean_steps": 106.0,
+          "mean_path_m": 0.9728803333333333,
+          "failure": {
+            "not_lifted": 297
+          },
+          "choices": {
+            "carry": 0,
+            "retry": 600,
+            "x+": 0,
+            "x-": 0,
+            "y+": 0,
+            "y-": 0
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.0,
+            "offset-y": 0.03,
+            "shallow": 1.0,
+            "diagonal": 0.0
+          }
+        },
+        "aperture": {
+          "n": 600,
+          "hits": 299,
+          "success": 0.49833333333333335,
+          "recovery": 0.3663157894736842,
+          "fixable_success": 0.40654205607476634,
+          "harmed": 0,
+          "retry": 0.785,
+          "mean_steps": 98.26,
+          "mean_path_m": 0.924074,
+          "failure": {
+            "not_lifted": 301
+          },
+          "choices": {
+            "carry": 129,
+            "retry": 471,
+            "x+": 0,
+            "x-": 0,
+            "y+": 0,
+            "y-": 0
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.0,
+            "offset-y": 0.03,
+            "shallow": 0.96,
+            "diagonal": 0.0
+          }
+        },
+        "color": {
+          "n": 600,
+          "hits": 549,
+          "success": 0.915,
+          "recovery": 0.8926315789473684,
+          "fixable_success": 0.9906542056074766,
+          "harmed": 0,
+          "retry": 0.785,
+          "mean_steps": 98.26,
+          "mean_path_m": 0.9435223333333335,
+          "failure": {
+            "not_lifted": 42,
+            "off_target": 9
+          },
+          "choices": {
+            "carry": 129,
+            "retry": 175,
+            "x+": 94,
+            "x-": 117,
+            "y+": 38,
+            "y-": 47
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.99,
+            "offset-y": 0.61,
+            "shallow": 0.96,
+            "diagonal": 0.93
+          }
+        },
+        "proprio": {
+          "n": 600,
+          "hits": 400,
+          "success": 0.6666666666666666,
+          "recovery": 0.5789473684210527,
+          "fixable_success": 0.6425233644859814,
+          "harmed": 0,
+          "retry": 0.8283333333333334,
+          "mean_steps": 99.82,
+          "mean_path_m": 0.9533591666666666,
+          "failure": {
+            "not_lifted": 199,
+            "off_target": 1
+          },
+          "choices": {
+            "carry": 103,
+            "retry": 202,
+            "x+": 283,
+            "x-": 12,
+            "y+": 0,
+            "y-": 0
+          },
+          "brier": 0.052336516908649156,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.52,
+            "offset-y": 0.04,
+            "shallow": 1.0,
+            "diagonal": 0.44
+          }
+        },
+        "rgb": {
+          "n": 600,
+          "hits": 553,
+          "success": 0.9216666666666666,
+          "recovery": 0.9010526315789473,
+          "fixable_success": 1.0,
+          "harmed": 0,
+          "retry": 0.7866666666666666,
+          "mean_steps": 98.32,
+          "mean_path_m": 0.9434326666666667,
+          "failure": {
+            "not_lifted": 38,
+            "off_target": 9
+          },
+          "choices": {
+            "carry": 128,
+            "retry": 182,
+            "x+": 90,
+            "x-": 113,
+            "y+": 48,
+            "y-": 39
+          },
+          "brier": 0.006006287927989857,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.99,
+            "offset-y": 0.61,
+            "shallow": 1.0,
+            "diagonal": 0.93
+          }
+        },
+        "single": {
+          "n": 600,
+          "hits": 553,
+          "success": 0.9216666666666666,
+          "recovery": 0.9010526315789473,
+          "fixable_success": 1.0,
+          "harmed": 0,
+          "retry": 0.7916666666666666,
+          "mean_steps": 98.5,
+          "mean_path_m": 0.9444581666666668,
+          "failure": {
+            "not_lifted": 39,
+            "off_target": 8
+          },
+          "choices": {
+            "carry": 125,
+            "retry": 184,
+            "x+": 92,
+            "x-": 114,
+            "y+": 46,
+            "y-": 39
+          },
+          "brier": 0.006487801832601695,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.99,
+            "offset-y": 0.61,
+            "shallow": 1.0,
+            "diagonal": 0.93
+          }
+        },
+        "budget": {
+          "n": 600,
+          "hits": 553,
+          "success": 0.9216666666666666,
+          "recovery": 0.9010526315789473,
+          "fixable_success": 1.0,
+          "harmed": 0,
+          "retry": 0.8066666666666666,
+          "mean_steps": 99.04,
+          "mean_path_m": 0.9481380000000001,
+          "failure": {
+            "not_lifted": 38,
+            "off_target": 9
+          },
+          "choices": {
+            "carry": 116,
+            "retry": 194,
+            "x+": 91,
+            "x-": 112,
+            "y+": 49,
+            "y-": 38
+          },
+          "brier": 0.006522120748395789,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.99,
+            "offset-y": 0.61,
+            "shallow": 1.0,
+            "diagonal": 0.93
+          }
+        },
+        "fusion": {
+          "n": 600,
+          "hits": 553,
+          "success": 0.9216666666666666,
+          "recovery": 0.9010526315789473,
+          "fixable_success": 1.0,
+          "harmed": 0,
+          "retry": 0.7933333333333333,
+          "mean_steps": 98.56,
+          "mean_path_m": 0.9448778333333333,
+          "failure": {
+            "not_lifted": 38,
+            "off_target": 9
+          },
+          "choices": {
+            "carry": 124,
+            "retry": 189,
+            "x+": 89,
+            "x-": 115,
+            "y+": 42,
+            "y-": 41
+          },
+          "brier": 0.0051568117362992836,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.99,
+            "offset-y": 0.61,
+            "shallow": 1.0,
+            "diagonal": 0.93
+          }
+        },
+        "oracle": {
+          "n": 600,
+          "hits": 553,
+          "success": 0.9216666666666666,
+          "recovery": 0.9010526315789473,
+          "fixable_success": 1.0,
+          "harmed": 0,
+          "retry": 0.7133333333333334,
+          "mean_steps": 95.68,
+          "mean_path_m": 0.9230814999999999,
+          "failure": {
+            "not_lifted": 47
+          },
+          "choices": {
+            "carry": 172,
+            "retry": 178,
+            "x+": 88,
+            "x-": 107,
+            "y+": 26,
+            "y-": 29
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.99,
+            "offset-y": 0.61,
+            "shallow": 1.0,
+            "diagonal": 0.93
+          }
+        }
+      },
+      "fusion_minus": {
+        "carry": {
+          "delta": 0.7133333333333334,
+          "low": 0.69,
+          "high": 0.7366666666666667,
+          "wins": 428,
+          "losses": 0,
+          "ties": 172
+        },
+        "retry": {
+          "delta": 0.4166666666666667,
+          "low": 0.3983333333333333,
+          "high": 0.435,
+          "wins": 250,
+          "losses": 0,
+          "ties": 350
+        },
+        "aperture": {
+          "delta": 0.42333333333333334,
+          "low": 0.405,
+          "high": 0.44333333333333336,
+          "wins": 254,
+          "losses": 0,
+          "ties": 346
+        },
+        "color": {
+          "delta": 0.006666666666666667,
+          "low": 0.0016666666666666668,
+          "high": 0.013333333333333334,
+          "wins": 4,
+          "losses": 0,
+          "ties": 596
+        },
+        "proprio": {
+          "delta": 0.255,
+          "low": 0.22666666666666666,
+          "high": 0.2817083333333335,
+          "wins": 153,
+          "losses": 0,
+          "ties": 447
+        },
+        "rgb": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        },
+        "single": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        },
+        "budget": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        }
+      },
+      "dataset_sha256": "1adb0355b520f560779aa260eea46d623dc567c4b4938e2f3136e5e7f3d5f996"
+    },
+    "shift": {
+      "scenes": 600,
+      "initial_misses": 500,
+      "recoverable": 454,
+      "policies": {
+        "carry": {
+          "n": 600,
+          "hits": 100,
+          "success": 0.16666666666666666,
+          "recovery": 0.0,
+          "fixable_success": 0.0,
+          "harmed": 0,
+          "retry": 0.0,
+          "mean_steps": 70.0,
+          "mean_path_m": 0.7451185,
+          "failure": {
+            "not_lifted": 500
+          },
+          "choices": {
+            "carry": 600,
+            "retry": 0,
+            "x+": 0,
+            "x-": 0,
+            "y+": 0,
+            "y-": 0
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 0.0,
+            "offset-x": 0.0,
+            "offset-y": 0.0,
+            "shallow": 0.0,
+            "diagonal": 0.0
+          }
+        },
+        "retry": {
+          "n": 600,
+          "hits": 300,
+          "success": 0.5,
+          "recovery": 0.4,
+          "fixable_success": 0.44052863436123346,
+          "harmed": 0,
+          "retry": 1.0,
+          "mean_steps": 106.0,
+          "mean_path_m": 0.9719006666666666,
+          "failure": {
+            "not_lifted": 300
+          },
+          "choices": {
+            "carry": 0,
+            "retry": 600,
+            "x+": 0,
+            "x-": 0,
+            "y+": 0,
+            "y-": 0
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.0,
+            "offset-y": 0.0,
+            "shallow": 1.0,
+            "diagonal": 0.0
+          }
+        },
+        "aperture": {
+          "n": 600,
+          "hits": 300,
+          "success": 0.5,
+          "recovery": 0.4,
+          "fixable_success": 0.44052863436123346,
+          "harmed": 0,
+          "retry": 0.8333333333333334,
+          "mean_steps": 100.0,
+          "mean_path_m": 0.9340791666666667,
+          "failure": {
+            "not_lifted": 300
+          },
+          "choices": {
+            "carry": 100,
+            "retry": 500,
+            "x+": 0,
+            "x-": 0,
+            "y+": 0,
+            "y-": 0
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.0,
+            "offset-y": 0.0,
+            "shallow": 1.0,
+            "diagonal": 0.0
+          }
+        },
+        "color": {
+          "n": 600,
+          "hits": 552,
+          "success": 0.92,
+          "recovery": 0.904,
+          "fixable_success": 0.9955947136563876,
+          "harmed": 0,
+          "retry": 0.8333333333333334,
+          "mean_steps": 100.0,
+          "mean_path_m": 0.9515028333333333,
+          "failure": {
+            "not_lifted": 18,
+            "off_target": 30
+          },
+          "choices": {
+            "carry": 100,
+            "retry": 200,
+            "x+": 109,
+            "x-": 91,
+            "y+": 57,
+            "y-": 43
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.88,
+            "offset-y": 0.98,
+            "shallow": 1.0,
+            "diagonal": 0.66
+          }
+        },
+        "proprio": {
+          "n": 600,
+          "hits": 388,
+          "success": 0.6466666666666666,
+          "recovery": 0.576,
+          "fixable_success": 0.6343612334801763,
+          "harmed": 0,
+          "retry": 0.8333333333333334,
+          "mean_steps": 100.0,
+          "mean_path_m": 0.9521458333333334,
+          "failure": {
+            "not_lifted": 184,
+            "off_target": 28
+          },
+          "choices": {
+            "carry": 100,
+            "retry": 200,
+            "x+": 284,
+            "x-": 16,
+            "y+": 0,
+            "y-": 0
+          },
+          "brier": 0.05646827038092408,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.52,
+            "offset-y": 0.0,
+            "shallow": 1.0,
+            "diagonal": 0.36
+          }
+        },
+        "rgb": {
+          "n": 600,
+          "hits": 486,
+          "success": 0.81,
+          "recovery": 0.772,
+          "fixable_success": 0.8502202643171806,
+          "harmed": 0,
+          "retry": 0.74,
+          "mean_steps": 96.64,
+          "mean_path_m": 0.9272235000000001,
+          "failure": {
+            "not_lifted": 87,
+            "off_target": 27
+          },
+          "choices": {
+            "carry": 156,
+            "retry": 202,
+            "x+": 111,
+            "x-": 81,
+            "y+": 26,
+            "y-": 24
+          },
+          "brier": 0.04182637708608021,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.88,
+            "offset-y": 0.36,
+            "shallow": 1.0,
+            "diagonal": 0.62
+          }
+        },
+        "single": {
+          "n": 600,
+          "hits": 527,
+          "success": 0.8783333333333333,
+          "recovery": 0.854,
+          "fixable_success": 0.9405286343612335,
+          "harmed": 0,
+          "retry": 0.7983333333333333,
+          "mean_steps": 98.74,
+          "mean_path_m": 0.9438044999999999,
+          "failure": {
+            "not_lifted": 55,
+            "off_target": 18
+          },
+          "choices": {
+            "carry": 121,
+            "retry": 200,
+            "x+": 92,
+            "x-": 86,
+            "y+": 71,
+            "y-": 30
+          },
+          "brier": 0.019590766837131044,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.86,
+            "offset-y": 0.85,
+            "shallow": 1.0,
+            "diagonal": 0.56
+          }
+        },
+        "budget": {
+          "n": 600,
+          "hits": 531,
+          "success": 0.885,
+          "recovery": 0.862,
+          "fixable_success": 0.9493392070484582,
+          "harmed": 0,
+          "retry": 0.8066666666666666,
+          "mean_steps": 99.04,
+          "mean_path_m": 0.9444985,
+          "failure": {
+            "not_lifted": 39,
+            "off_target": 30
+          },
+          "choices": {
+            "carry": 116,
+            "retry": 200,
+            "x+": 111,
+            "x-": 84,
+            "y+": 58,
+            "y-": 31
+          },
+          "brier": 0.019392553799135653,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.88,
+            "offset-y": 0.84,
+            "shallow": 1.0,
+            "diagonal": 0.59
+          }
+        },
+        "fusion": {
+          "n": 600,
+          "hits": 517,
+          "success": 0.8616666666666667,
+          "recovery": 0.834,
+          "fixable_success": 0.9185022026431718,
+          "harmed": 0,
+          "retry": 0.7383333333333333,
+          "mean_steps": 96.58,
+          "mean_path_m": 0.9273891666666666,
+          "failure": {
+            "not_lifted": 77,
+            "off_target": 6
+          },
+          "choices": {
+            "carry": 157,
+            "retry": 200,
+            "x+": 62,
+            "x-": 78,
+            "y+": 71,
+            "y-": 32
+          },
+          "brier": 0.022545710748279133,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.83,
+            "offset-y": 0.86,
+            "shallow": 1.0,
+            "diagonal": 0.48
+          }
+        },
+        "oracle": {
+          "n": 600,
+          "hits": 554,
+          "success": 0.9233333333333333,
+          "recovery": 0.908,
+          "fixable_success": 1.0,
+          "harmed": 0,
+          "retry": 0.7566666666666667,
+          "mean_steps": 97.24,
+          "mean_path_m": 0.9320681666666667,
+          "failure": {
+            "not_lifted": 46
+          },
+          "choices": {
+            "carry": 146,
+            "retry": 200,
+            "x+": 74,
+            "x-": 80,
+            "y+": 55,
+            "y-": 45
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.88,
+            "offset-y": 1.0,
+            "shallow": 1.0,
+            "diagonal": 0.66
+          }
+        }
+      },
+      "fusion_minus": {
+        "carry": {
+          "delta": 0.695,
+          "low": 0.6716666666666666,
+          "high": 0.7183333333333334,
+          "wins": 417,
+          "losses": 0,
+          "ties": 183
+        },
+        "retry": {
+          "delta": 0.3616666666666667,
+          "low": 0.3383333333333333,
+          "high": 0.385,
+          "wins": 217,
+          "losses": 0,
+          "ties": 383
+        },
+        "aperture": {
+          "delta": 0.3616666666666667,
+          "low": 0.3383333333333333,
+          "high": 0.385,
+          "wins": 217,
+          "losses": 0,
+          "ties": 383
+        },
+        "color": {
+          "delta": -0.058333333333333334,
+          "low": -0.07833333333333334,
+          "high": -0.04,
+          "wins": 1,
+          "losses": 36,
+          "ties": 563
+        },
+        "proprio": {
+          "delta": 0.215,
+          "low": 0.185,
+          "high": 0.245,
+          "wins": 148,
+          "losses": 19,
+          "ties": 433
+        },
+        "rgb": {
+          "delta": 0.051666666666666666,
+          "low": 0.03,
+          "high": 0.07333333333333333,
+          "wins": 50,
+          "losses": 19,
+          "ties": 531
+        },
+        "single": {
+          "delta": -0.016666666666666666,
+          "low": -0.035,
+          "high": 0.0016666666666666668,
+          "wins": 11,
+          "losses": 21,
+          "ties": 568
+        },
+        "budget": {
+          "delta": -0.023333333333333334,
+          "low": -0.045,
+          "high": -0.0033333333333333335,
+          "wins": 14,
+          "losses": 28,
+          "ties": 558
+        }
+      },
+      "dataset_sha256": "4cd2fc720ef4aaf7648aa5f6a889f4b6fd1261dbc86fb854bd851fea5dede534"
+    }
+  },
+  "weights": {
+    "proprio": "62e5607f7f5e489322084185c029be8f5e75242ad1aefe57be672c28d081c065",
+    "rgb": "bdf96196deb9fc561339545b6ef44e0924555f2035833855c0cc6b7694cca0e6",
+    "single": "02f26da937ef1e4d404f5b38acb8cabedebab5cf2f1b18560627ae42c50e90f6",
+    "budget": "dbf319d8e59a749335996e25f7c98e47656066b3990133c98353ea5a65f91662",
+    "fusion": "e3f0b52e7c498849294e47a56a1492990f5e964a55bffb6076fee76eef0f10f2"
+  }
+}

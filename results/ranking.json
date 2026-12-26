@@ -1,0 +1,97 @@
+{
+  "runs": [
+    {
+      "seed": 1701,
+      "bce_hash": "e3f0b52e7c498849294e47a56a1492990f5e964a55bffb6076fee76eef0f10f2",
+      "bce_epoch": 15,
+      "bce_rank_hash": "908189d7e5813a95ca43f42c2aa6afa1f0d0e1e68ea3c17a471ead6bdacb5675",
+      "bce_rank_epoch": 13,
+      "test": {
+        "bce": 0.9216666666666666,
+        "bce_rank": 0.9216666666666666,
+        "paired": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        }
+      },
+      "shift": {
+        "bce": 0.8616666666666667,
+        "bce_rank": 0.8466666666666667,
+        "paired": {
+          "delta": -0.015,
+          "low": -0.03,
+          "high": 0.0,
+          "wins": 6,
+          "losses": 15,
+          "ties": 579
+        }
+      }
+    },
+    {
+      "seed": 1702,
+      "bce_hash": "e97b4d589e1728bb848945e6aa4ed1f659a79bd9c9bec994c24f6a37e1cea4cb",
+      "bce_epoch": 13,
+      "bce_rank_hash": "9ed3a51dd4274448c64123cb525b792a077d573ce0b6756b04619f72bfe9e983",
+      "bce_rank_epoch": 15,
+      "test": {
+        "bce": 0.9216666666666666,
+        "bce_rank": 0.9216666666666666,
+        "paired": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        }
+      },
+      "shift": {
+        "bce": 0.865,
+        "bce_rank": 0.8583333333333333,
+        "paired": {
+          "delta": -0.006666666666666667,
+          "low": -0.02,
+          "high": 0.005,
+          "wins": 5,
+          "losses": 9,
+          "ties": 586
+        }
+      }
+    },
+    {
+      "seed": 1703,
+      "bce_hash": "019d8838df53e67899380465b185786f28ad71d2669ddb2fe5431d38e9115846",
+      "bce_epoch": 15,
+      "bce_rank_hash": "87f4744afe6946d0619f72b168a986e9b2e094a7c60e27b8702832b3544d8029",
+      "bce_rank_epoch": 15,
+      "test": {
+        "bce": 0.9216666666666666,
+        "bce_rank": 0.9216666666666666,
+        "paired": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        }
+      },
+      "shift": {
+        "bce": 0.8433333333333334,
+        "bce_rank": 0.8883333333333333,
+        "paired": {
+          "delta": 0.045,
+          "low": 0.03,
+          "high": 0.06,
+          "wins": 27,
+          "losses": 0,
+          "ties": 573
+        }
+      }
+    }
+  ]
+}

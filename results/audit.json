@@ -1,0 +1,381 @@
+{
+  "protocol": 1,
+  "splits": {
+    "audit": {
+      "n": 600,
+      "initial_misses": 478,
+      "policies": {
+        "carry": {
+          "hits": 122,
+          "success": 0.20333333333333334,
+          "recovery": 0.0,
+          "spoiled": 0,
+          "mean_steps": 70.0,
+          "strata": {
+            "nominal": 1.0,
+            "open": 0.0,
+            "offset-x": 0.0,
+            "offset-y": 0.03,
+            "shallow": 0.19,
+            "diagonal": 0.0
+          }
+        },
+        "retry": {
+          "hits": 303,
+          "success": 0.505,
+          "recovery": 0.3786610878661088,
+          "spoiled": 0,
+          "mean_steps": 106.0,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.0,
+            "offset-y": 0.03,
+            "shallow": 1.0,
+            "diagonal": 0.0
+          }
+        },
+        "color": {
+          "hits": 548,
+          "success": 0.9133333333333333,
+          "recovery": 0.891213389121339,
+          "spoiled": 0,
+          "mean_steps": 98.26,
+          "strata": {
+            "nominal": 1.0,
+            "open": 0.99,
+            "offset-x": 0.97,
+            "offset-y": 0.65,
+            "shallow": 0.95,
+            "diagonal": 0.92
+          }
+        },
+        "fusion": {
+          "hits": 553,
+          "success": 0.9216666666666666,
+          "recovery": 0.9016736401673641,
+          "spoiled": 0,
+          "mean_steps": 98.68,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.97,
+            "offset-y": 0.64,
+            "shallow": 1.0,
+            "diagonal": 0.92
+          }
+        },
+        "fixed_oracle": {
+          "hits": 555,
+          "success": 0.925,
+          "recovery": 0.9058577405857741,
+          "spoiled": 0,
+          "mean_steps": 95.98,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.97,
+            "offset-y": 0.66,
+            "shallow": 1.0,
+            "diagonal": 0.92
+          }
+        },
+        "plane": {
+          "hits": 583,
+          "success": 0.9716666666666667,
+          "recovery": 0.9644351464435147,
+          "spoiled": 0,
+          "mean_steps": 98.26,
+          "strata": {
+            "nominal": 1.0,
+            "open": 0.98,
+            "offset-x": 1.0,
+            "offset-y": 0.9,
+            "shallow": 0.95,
+            "diagonal": 1.0
+          }
+        },
+        "residual": {
+          "hits": 583,
+          "success": 0.9716666666666667,
+          "recovery": 0.9644351464435147,
+          "spoiled": 0,
+          "mean_steps": 98.26,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.99,
+            "offset-y": 0.89,
+            "shallow": 0.95,
+            "diagonal": 1.0
+          }
+        }
+      },
+      "paired": {
+        "plane_minus_color": {
+          "delta": 0.058333333333333334,
+          "low": 0.04,
+          "high": 0.07666666666666666,
+          "wins": 37,
+          "losses": 2,
+          "ties": 561
+        },
+        "plane_minus_fusion": {
+          "delta": 0.05,
+          "low": 0.03166666666666667,
+          "high": 0.07,
+          "wins": 37,
+          "losses": 7,
+          "ties": 556
+        },
+        "plane_minus_fixed_oracle": {
+          "delta": 0.04666666666666667,
+          "low": 0.02666666666666667,
+          "high": 0.06666666666666667,
+          "wins": 36,
+          "losses": 8,
+          "ties": 556
+        },
+        "plane_minus_retry": {
+          "delta": 0.4666666666666667,
+          "low": 0.45166666666666666,
+          "high": 0.48,
+          "wins": 287,
+          "losses": 7,
+          "ties": 306
+        },
+        "residual_minus_plane": {
+          "delta": 0.0,
+          "low": -0.006666666666666667,
+          "high": 0.006666666666666667,
+          "wins": 2,
+          "losses": 2,
+          "ties": 596
+        },
+        "residual_minus_color": {
+          "delta": 0.058333333333333334,
+          "low": 0.04,
+          "high": 0.07666666666666666,
+          "wins": 37,
+          "losses": 2,
+          "ties": 561
+        },
+        "residual_minus_fusion": {
+          "delta": 0.05,
+          "low": 0.03,
+          "high": 0.07,
+          "wins": 37,
+          "losses": 7,
+          "ties": 556
+        },
+        "residual_minus_fixed_oracle": {
+          "delta": 0.04666666666666667,
+          "low": 0.02666666666666667,
+          "high": 0.06666666666666667,
+          "wins": 36,
+          "losses": 8,
+          "ties": 556
+        },
+        "residual_minus_retry": {
+          "delta": 0.4666666666666667,
+          "low": 0.45166666666666666,
+          "high": 0.48,
+          "wins": 285,
+          "losses": 5,
+          "ties": 310
+        }
+      },
+      "dataset_sha256": "95cc08840d7175ff8766bfc348141695cc1829e880f6702fdf365e6a98337e69"
+    },
+    "audit_shift": {
+      "n": 600,
+      "initial_misses": 500,
+      "policies": {
+        "carry": {
+          "hits": 100,
+          "success": 0.16666666666666666,
+          "recovery": 0.0,
+          "spoiled": 0,
+          "mean_steps": 70.0,
+          "strata": {
+            "nominal": 1.0,
+            "open": 0.0,
+            "offset-x": 0.0,
+            "offset-y": 0.0,
+            "shallow": 0.0,
+            "diagonal": 0.0
+          }
+        },
+        "retry": {
+          "hits": 300,
+          "success": 0.5,
+          "recovery": 0.4,
+          "spoiled": 0,
+          "mean_steps": 106.0,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.0,
+            "offset-y": 0.0,
+            "shallow": 1.0,
+            "diagonal": 0.0
+          }
+        },
+        "color": {
+          "hits": 545,
+          "success": 0.9083333333333333,
+          "recovery": 0.89,
+          "spoiled": 0,
+          "mean_steps": 100.0,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.9,
+            "offset-y": 0.93,
+            "shallow": 1.0,
+            "diagonal": 0.62
+          }
+        },
+        "fusion": {
+          "hits": 517,
+          "success": 0.8616666666666667,
+          "recovery": 0.834,
+          "spoiled": 0,
+          "mean_steps": 96.76,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.83,
+            "offset-y": 0.85,
+            "shallow": 1.0,
+            "diagonal": 0.49
+          }
+        },
+        "fixed_oracle": {
+          "hits": 554,
+          "success": 0.9233333333333333,
+          "recovery": 0.908,
+          "spoiled": 0,
+          "mean_steps": 97.24,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.9,
+            "offset-y": 1.0,
+            "shallow": 1.0,
+            "diagonal": 0.64
+          }
+        },
+        "plane": {
+          "hits": 584,
+          "success": 0.9733333333333334,
+          "recovery": 0.968,
+          "spoiled": 0,
+          "mean_steps": 100.0,
+          "strata": {
+            "nominal": 1.0,
+            "open": 0.95,
+            "offset-x": 1.0,
+            "offset-y": 0.91,
+            "shallow": 1.0,
+            "diagonal": 0.98
+          }
+        },
+        "residual": {
+          "hits": 591,
+          "success": 0.985,
+          "recovery": 0.982,
+          "spoiled": 0,
+          "mean_steps": 100.0,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 1.0,
+            "offset-y": 0.93,
+            "shallow": 1.0,
+            "diagonal": 0.98
+          }
+        }
+      },
+      "paired": {
+        "plane_minus_color": {
+          "delta": 0.065,
+          "low": 0.045,
+          "high": 0.085,
+          "wins": 46,
+          "losses": 7,
+          "ties": 547
+        },
+        "plane_minus_fusion": {
+          "delta": 0.11166666666666666,
+          "low": 0.08666666666666667,
+          "high": 0.13666666666666666,
+          "wins": 76,
+          "losses": 9,
+          "ties": 515
+        },
+        "plane_minus_fixed_oracle": {
+          "delta": 0.05,
+          "low": 0.028333333333333332,
+          "high": 0.07166666666666667,
+          "wins": 46,
+          "losses": 16,
+          "ties": 538
+        },
+        "plane_minus_retry": {
+          "delta": 0.47333333333333333,
+          "low": 0.46,
+          "high": 0.485,
+          "wins": 289,
+          "losses": 5,
+          "ties": 306
+        },
+        "residual_minus_plane": {
+          "delta": 0.011666666666666667,
+          "low": 0.0033333333333333335,
+          "high": 0.02,
+          "wins": 7,
+          "losses": 0,
+          "ties": 593
+        },
+        "residual_minus_color": {
+          "delta": 0.07666666666666666,
+          "low": 0.058333333333333334,
+          "high": 0.095,
+          "wins": 46,
+          "losses": 0,
+          "ties": 554
+        },
+        "residual_minus_fusion": {
+          "delta": 0.12333333333333334,
+          "low": 0.1,
+          "high": 0.14833333333333334,
+          "wins": 77,
+          "losses": 3,
+          "ties": 520
+        },
+        "residual_minus_fixed_oracle": {
+          "delta": 0.06166666666666667,
+          "low": 0.041666666666666664,
+          "high": 0.08166666666666667,
+          "wins": 46,
+          "losses": 9,
+          "ties": 545
+        },
+        "residual_minus_retry": {
+          "delta": 0.485,
+          "low": 0.475,
+          "high": 0.49333333333333335,
+          "wins": 291,
+          "losses": 0,
+          "ties": 309
+        }
+      },
+      "dataset_sha256": "d5580c9b837b025e6481ff09c531a463c176ee2c3fb54b2384effa90dcc13bc3"
+    }
+  },
+  "weights": {
+    "fusion": "e3f0b52e7c498849294e47a56a1492990f5e964a55bffb6076fee76eef0f10f2",
+    "residual": "270296fe22980c304e01cf3b0008026e044166f83c0f22c0fd156cb4c88342ab"
+  }
+}

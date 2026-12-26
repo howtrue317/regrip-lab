@@ -1,0 +1,30 @@
+{
+  "n": 600,
+  "weights": "270296fe22980c304e01cf3b0008026e044166f83c0f22c0fd156cb4c88342ab",
+  "rejected": 0,
+  "mae_deg": {
+    "yaw": 0.037109280455624345,
+    "pitch": 0.06685496076045733
+  },
+  "hits": {
+    "nominal": 538,
+    "board": 593,
+    "known": 593
+  },
+  "board_minus_nominal": {
+    "delta": 0.09166666666666666,
+    "low": 0.07333333333333333,
+    "high": 0.11166666666666666,
+    "wins": 56,
+    "losses": 1,
+    "ties": 543
+  },
+  "board_minus_known": {
+    "delta": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "wins": 0,
+    "losses": 0,
+    "ties": 600
+  }
+}

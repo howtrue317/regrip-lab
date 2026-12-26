@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "split": "val",
+  "scenes": 360,
+  "branches": 2160,
+  "sha256": "ae0ebcb339f2fbb7944a48df819b17badb745b4368a66c785a4fee1321b233f5",
+  "packages": {
+    "mujoco": "4.2.0",
+    "gymnasium": "1.4.0",
+    "gymnasium-robotics": "1.4.3",
+    "numpy": "2.3.5"
+  }
+}

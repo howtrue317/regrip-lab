@@ -1,0 +1,63 @@
+{
+  "partition": "train",
+  "sha256": "42b4642407bc284faea0d2b02e7ad2813adc26851f9d608e2d3c1cce3d641777",
+  "n": 2400,
+  "unique_inputs": 2400,
+  "pairs": 12666,
+  "strata": [
+    {
+      "stratum": "diagonal",
+      "scenes": 400,
+      "exact_sensor_pairs": 400,
+      "unsolved": 21,
+      "multiple_wins": 0,
+      "recoverable": 379,
+      "preference_pairs": 1895
+    },
+    {
+      "stratum": "nominal",
+      "scenes": 400,
+      "exact_sensor_pairs": 400,
+      "unsolved": 0,
+      "multiple_wins": 400,
+      "recoverable": 0,
+      "preference_pairs": 3200
+    },
+    {
+      "stratum": "offset-x",
+      "scenes": 400,
+      "exact_sensor_pairs": 400,
+      "unsolved": 8,
+      "multiple_wins": 1,
+      "recoverable": 392,
+      "preference_pairs": 1963
+    },
+    {
+      "stratum": "offset-y",
+      "scenes": 400,
+      "exact_sensor_pairs": 400,
+      "unsolved": 142,
+      "multiple_wins": 8,
+      "recoverable": 252,
+      "preference_pairs": 1314
+    },
+    {
+      "stratum": "open",
+      "scenes": 400,
+      "exact_sensor_pairs": 400,
+      "unsolved": 0,
+      "multiple_wins": 0,
+      "recoverable": 400,
+      "preference_pairs": 2000
+    },
+    {
+      "stratum": "shallow",
+      "scenes": 400,
+      "exact_sensor_pairs": 400,
+      "unsolved": 0,
+      "multiple_wins": 98,
+      "recoverable": 302,
+      "preference_pairs": 2294
+    }
+  ]
+}

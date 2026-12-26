@@ -1,0 +1,106 @@
+{
+  "known_plane": {
+    "n": 600,
+    "hits": 584,
+    "success": 0.9733333333333334,
+    "against_known": {
+      "delta": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 600
+    }
+  },
+  "nominal_mount_plane": {
+    "n": 600,
+    "hits": 533,
+    "success": 0.8883333333333333,
+    "against_known": {
+      "delta": -0.085,
+      "low": -0.105,
+      "high": -0.065,
+      "wins": 6,
+      "losses": 57,
+      "ties": 537
+    }
+  },
+  "error_5_plane": {
+    "n": 600,
+    "hits": 576,
+    "success": 0.96,
+    "against_known": {
+      "delta": -0.013333333333333334,
+      "low": -0.025,
+      "high": -0.0016666666666666668,
+      "wins": 3,
+      "losses": 11,
+      "ties": 586
+    }
+  },
+  "error_15_plane": {
+    "n": 600,
+    "hits": 521,
+    "success": 0.8683333333333333,
+    "against_known": {
+      "delta": -0.105,
+      "low": -0.12666666666666668,
+      "high": -0.08333333333333333,
+      "wins": 3,
+      "losses": 66,
+      "ties": 531
+    }
+  },
+  "known_residual": {
+    "n": 600,
+    "hits": 591,
+    "success": 0.985,
+    "against_known": {
+      "delta": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 600
+    }
+  },
+  "nominal_mount_residual": {
+    "n": 600,
+    "hits": 532,
+    "success": 0.8866666666666667,
+    "against_known": {
+      "delta": -0.09833333333333333,
+      "low": -0.12,
+      "high": -0.07833333333333334,
+      "wins": 0,
+      "losses": 59,
+      "ties": 541
+    }
+  },
+  "error_5_residual": {
+    "n": 600,
+    "hits": 588,
+    "success": 0.98,
+    "against_known": {
+      "delta": -0.005,
+      "low": -0.011666666666666667,
+      "high": 0.0,
+      "wins": 0,
+      "losses": 3,
+      "ties": 597
+    }
+  },
+  "error_15_residual": {
+    "n": 600,
+    "hits": 523,
+    "success": 0.8716666666666667,
+    "against_known": {
+      "delta": -0.11333333333333333,
+      "low": -0.13333333333333333,
+      "high": -0.09333333333333334,
+      "wins": 0,
+      "losses": 68,
+      "ties": 532
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "split": "audit_shift",
+  "scenes": 600,
+  "branches": 3600,
+  "sha256": "d5580c9b837b025e6481ff09c531a463c176ee2c3fb54b2384effa90dcc13bc3",
+  "packages": {
+    "mujoco": "4.2.0",
+    "gymnasium": "1.4.0",
+    "gymnasium-robotics": "1.4.3",
+    "numpy": "2.3.5"
+  }
+}

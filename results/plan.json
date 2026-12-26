@@ -1,0 +1,246 @@
+{
+  "encoder": "e3f0b52e7c498849294e47a56a1492990f5e964a55bffb6076fee76eef0f10f2",
+  "weights": {
+    "conditioned_2901": "7b6f5552632c47246ec205c8fc93a7d6e66042d1c9727e0c4b421a75c9a4373d",
+    "conditioned_2902": "49b0eb27b685f5a5015d28aa3205af3f69025902842b96b1e8b49c30f010bd80",
+    "conditioned_2903": "a5c33929af9a10fb03b5a52605648b8de1c42da3a75b13e5d720fd875eb72839"
+  },
+  "splits": {
+    "test": {
+      "policies": {
+        "lift": {
+          "n": 600,
+          "hits": 549,
+          "success": 0.915,
+          "recovery": 0.8926315789473684,
+          "fixable_success": 0.9906542056074766,
+          "harmed": 0,
+          "retry": 0.785,
+          "mean_steps": 98.26,
+          "mean_path_m": 0.9439093333333335,
+          "failure": {
+            "not_lifted": 42,
+            "off_target": 9
+          },
+          "choices": {
+            "carry": 129,
+            "retry": 174,
+            "x+": 94,
+            "x-": 117,
+            "y+": 40,
+            "y-": 46
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.99,
+            "offset-y": 0.61,
+            "shallow": 0.96,
+            "diagonal": 0.93
+          }
+        },
+        "color": {
+          "n": 600,
+          "hits": 549,
+          "success": 0.915,
+          "recovery": 0.8926315789473684,
+          "fixable_success": 0.9906542056074766,
+          "harmed": 0,
+          "retry": 0.785,
+          "mean_steps": 98.26,
+          "mean_path_m": 0.9435223333333335,
+          "failure": {
+            "not_lifted": 42,
+            "off_target": 9
+          },
+          "choices": {
+            "carry": 129,
+            "retry": 175,
+            "x+": 94,
+            "x-": 117,
+            "y+": 38,
+            "y-": 47
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.99,
+            "offset-y": 0.61,
+            "shallow": 0.96,
+            "diagonal": 0.93
+          }
+        },
+        "fusion": {
+          "n": 600,
+          "hits": 553,
+          "success": 0.9216666666666666,
+          "recovery": 0.9010526315789473,
+          "fixable_success": 1.0,
+          "harmed": 0,
+          "retry": 0.7933333333333333,
+          "mean_steps": 98.56,
+          "mean_path_m": 0.9448778333333333,
+          "failure": {
+            "not_lifted": 38,
+            "off_target": 9
+          },
+          "choices": {
+            "carry": 124,
+            "retry": 189,
+            "x+": 89,
+            "x-": 115,
+            "y+": 42,
+            "y-": 41
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.99,
+            "offset-y": 0.61,
+            "shallow": 1.0,
+            "diagonal": 0.93
+          }
+        }
+      },
+      "lift_minus": {
+        "fusion": {
+          "delta": -0.006666666666666667,
+          "low": -0.013333333333333334,
+          "high": -0.0016666666666666668,
+          "wins": 0,
+          "losses": 4,
+          "ties": 596
+        },
+        "color": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        }
+      }
+    },
+    "shift": {
+      "policies": {
+        "lift": {
+          "n": 600,
+          "hits": 546,
+          "success": 0.91,
+          "recovery": 0.892,
+          "fixable_success": 0.9823788546255506,
+          "harmed": 0,
+          "retry": 0.8333333333333334,
+          "mean_steps": 100.0,
+          "mean_path_m": 0.9515160000000001,
+          "failure": {
+            "not_lifted": 25,
+            "off_target": 29
+          },
+          "choices": {
+            "carry": 100,
+            "retry": 200,
+            "x+": 112,
+            "x-": 91,
+            "y+": 52,
+            "y-": 45
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.88,
+            "offset-y": 0.94,
+            "shallow": 1.0,
+            "diagonal": 0.64
+          }
+        },
+        "color": {
+          "n": 600,
+          "hits": 552,
+          "success": 0.92,
+          "recovery": 0.904,
+          "fixable_success": 0.9955947136563876,
+          "harmed": 0,
+          "retry": 0.8333333333333334,
+          "mean_steps": 100.0,
+          "mean_path_m": 0.9515028333333333,
+          "failure": {
+            "not_lifted": 18,
+            "off_target": 30
+          },
+          "choices": {
+            "carry": 100,
+            "retry": 200,
+            "x+": 109,
+            "x-": 91,
+            "y+": 57,
+            "y-": 43
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.88,
+            "offset-y": 0.98,
+            "shallow": 1.0,
+            "diagonal": 0.66
+          }
+        },
+        "fusion": {
+          "n": 600,
+          "hits": 517,
+          "success": 0.8616666666666667,
+          "recovery": 0.834,
+          "fixable_success": 0.9185022026431718,
+          "harmed": 0,
+          "retry": 0.7383333333333333,
+          "mean_steps": 96.58,
+          "mean_path_m": 0.9273891666666666,
+          "failure": {
+            "not_lifted": 77,
+            "off_target": 6
+          },
+          "choices": {
+            "carry": 157,
+            "retry": 200,
+            "x+": 62,
+            "x-": 78,
+            "y+": 71,
+            "y-": 32
+          },
+          "brier": null,
+          "strata": {
+            "nominal": 1.0,
+            "open": 1.0,
+            "offset-x": 0.83,
+            "offset-y": 0.86,
+            "shallow": 1.0,
+            "diagonal": 0.48
+          }
+        }
+      },
+      "lift_minus": {
+        "fusion": {
+          "delta": 0.04833333333333333,
+          "low": 0.028333333333333332,
+          "high": 0.06833333333333333,
+          "wins": 34,
+          "losses": 5,
+          "ties": 561
+        },
+        "color": {
+          "delta": -0.01,
+          "low": -0.021666666666666667,
+          "high": 0.0,
+          "wins": 2,
+          "losses": 8,
+          "ties": 590
+        }
+      }
+    }
+  }
+}
