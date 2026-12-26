@@ -1,0 +1,162 @@
+{
+  "split": "test",
+  "sha256": "dd8fc3ddfaade8d4eb2a0b991749d8cac46940662370ee6586205f1c96a7d849",
+  "cameras": "ebc0b921fb92f66b2ec6f19c63ad2be8fc4723b23b9211e11ef894a644b73d60",
+  "paths": "a82d8c87f59d0c485bfa1679fd1dd9ee339dbb121c352ab77f321a864deaed00",
+  "n": 2400,
+  "scores": {
+    "front": {
+      "clean": 2111,
+      "placed": 2139,
+      "disturbed": 129,
+      "wrong": 3,
+      "all_four": 368,
+      "reads": 0,
+      "third": 0,
+      "per_width": [
+        528,
+        531,
+        519,
+        533
+      ],
+      "utility": 2111.0
+    },
+    "back": {
+      "clean": 2097,
+      "placed": 2134,
+      "disturbed": 143,
+      "wrong": 1,
+      "all_four": 360,
+      "reads": 0,
+      "third": 0,
+      "per_width": [
+        528,
+        516,
+        523,
+        530
+      ],
+      "utility": 2097.0
+    },
+    "right": {
+      "clean": 2091,
+      "placed": 2093,
+      "disturbed": 101,
+      "wrong": 1,
+      "all_four": 394,
+      "reads": 0,
+      "third": 0,
+      "per_width": [
+        520,
+        521,
+        530,
+        520
+      ],
+      "utility": 2091.0
+    },
+    "left": {
+      "clean": 2059,
+      "placed": 2062,
+      "disturbed": 95,
+      "wrong": 0,
+      "all_four": 368,
+      "reads": 0,
+      "third": 0,
+      "per_width": [
+        499,
+        514,
+        517,
+        529
+      ],
+      "utility": 2059.0
+    },
+    "oracle": {
+      "clean": 2400,
+      "placed": 2400,
+      "disturbed": 0,
+      "wrong": 0,
+      "all_four": 600,
+      "reads": 0,
+      "third": 0,
+      "per_width": [
+        600,
+        600,
+        600,
+        600
+      ],
+      "utility": 2400.0
+    },
+    "pair": {
+      "clean": 2326,
+      "placed": 2328,
+      "disturbed": 8,
+      "wrong": 1,
+      "all_four": 530,
+      "reads": 2400,
+      "third": 0,
+      "per_width": [
+        580,
+        585,
+        583,
+        578
+      ],
+      "utility": 2230.0
+    },
+    "sweep": {
+      "clean": 2399,
+      "placed": 2399,
+      "disturbed": 0,
+      "wrong": 0,
+      "all_four": 599,
+      "reads": 7200,
+      "third": 2400,
+      "per_width": [
+        599,
+        600,
+        600,
+        600
+      ],
+      "utility": 2111.0
+    },
+    "original": {
+      "clean": 2320,
+      "placed": 2334,
+      "disturbed": 22,
+      "wrong": 2,
+      "all_four": 522,
+      "reads": 483,
+      "third": 0,
+      "per_width": [
+        586,
+        584,
+        578,
+        572
+      ],
+      "utility": 2300.68
+    },
+    "revised": {
+      "clean": 2385,
+      "placed": 2386,
+      "disturbed": 2,
+      "wrong": 1,
+      "all_four": 585,
+      "reads": 873,
+      "third": 206,
+      "per_width": [
+        594,
+        600,
+        597,
+        594
+      ],
+      "utility": 2350.08
+    }
+  },
+  "revised_minus_original": {
+    "wins": 65,
+    "losses": 0,
+    "delta_pp": 2.7083,
+    "ci_pp": [
+      2.125,
+      3.3333
+    ]
+  }
+}

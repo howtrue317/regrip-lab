@@ -5,9 +5,11 @@
 * Base `3c6a973`. Re-ran `python -m regrip verify` and `python -m pytest -q` with off-screen rendering enabled. The archived results matched and 55 tests passed.
 * [Prospective plan](PLAN.md). The [source list](../../src/regrip/target/bop.json) pins file size, revision and SHA-256. No raw external image or model weights will be redistributed.
 * All changes are on a descendant branch. Original results stay under the original protocol.
+
 ## 01 · HOPE source check, before encoding or scoring
 
 The four downloads matched the upstream hashes. The RealSense **test** archive contains 40 `scene_camera.json` files and no `scene_gt.json` or `scene_gt_info.json`. Its identities are unavailable. Do not score it. Amend only this cohort of the plan to a **leave-one-scene-out validation diagnostic** on the 10 labeled HOPE RealSense validation scenes. In each fold choose one reference per ID using the same rule but exclusively from the other nine scenes. A frame never serves as a reference in its own fold. Folds share reference data and cannot be treated as independent held-out scenes. Report coverage of IDs without references. Keep the unused archive entry for the audit trail and skip it for reproduction.
+
 ## 02 · Encoder integrity and LM-O development
 
 * A strict pixel-count check stopped preprocessing. Comparing all 6,562 annotated regions showed a 1–2 px disagreement on 13/1,517 LM-O, 84/4,125 YCB-Video and 48/920 HOPE rows. Zero threshold crossings. Use the mask count, assert difference ≤2 and identical inclusion at 100 px. This leaves 1,498 + 4,125 + 920 proposals.
@@ -18,21 +20,25 @@ The four downloads matched the upstream hashes. The RealSense **test** archive c
 
 * For 24 unused smoke layouts, post-probe center coordinates gave 72/72 clean placements. All three bodies have 2 kg simulator mass. The translucent-state switch changes the opacity of a non-contact visual screen. Camera 1 in development had zero visible target pixels on 28/960 queries, versus 0 with an opposite view. This justifies testing a visibility-dependent fallback.
 * Train on 2,400 layouts from 8010000 and select on 320 from 8020000. Four camera poses per layout. Hold out 8030000–8031199. The initial probe deliberately combines a shallow approach and a missed close at the center shared by all three instructions. No pre-grasped object in this primary task.
+
 ## 04 · Locked external check and counterexample
 
 * First freeze commit `1136e27`. [YCB-Video](../../results/target/bop/ycbv.json) 1,716 → 1,715/1,760, 57 requests, 3 gains and 4 regressions. Requesting every second frame reached 1,724. In sequence 49, nine recoverable target-9 errors had first margins 0.054–0.097, above the trigger. Their absolute similarities were 0.527–0.557. All four new errors had second-vs-first score gains below 0.017.
 * [HOPE validation](../../results/target/bop/hope_val.json) 194 → 209/310, 136 extra frames, 18 rescues and 3 regressions. The second sample changes lighting, so this score cannot establish a benefit from moving a camera.
 * **Follow-up hypothesis**. A high margin with low absolute similarity should trigger a read too. A small second-frame improvement may be noise. Test a score floor and replacement margin on the now-inspected cohorts. Treat all three as development in round 2. Evaluate the locked choice independently on the 3-scene PrimeSense validation split of HomebrewedDB. Use 100 equally spaced frames per scene, reserve the first 10 for references, then form 45 pairs from the remaining 90. Same minimum proposal area, query construction and metric. No tuning on this fourth collection.
+
 ## 05 · Transfer freeze and source extension
 
 * Adding HomebrewedDB (HB) to the loader changes three source hashes. [pilot.json](../../results/target/bop/pilot.json) preserves the first lock byte-for-byte. Recomputed all three pre-existing CSVs and reports. They match the versions in `6492aa4` byte-for-byte. [frozen.json](../../results/target/bop/frozen.json) differs only in those three source hashes.
 * The earlier estimate of three HB sequences was incorrect. The archive directory already shows more than three. Include **all** labeled sequences, up to 100 evenly spaced frames in each. If fewer than 100 exist, keep them all. All other criteria stand. These are sequences, not necessarily independent arrangements.
 * Among 49 alternatives, maximize equally weighted mean utility across the three inspected datasets. [Second freeze](../../results/target/bop/revisit.json) adds a 0.55 absolute-similarity trigger. No replacement margin wins. Development replays score 627/661 LM-O, 1,722/1,760 YCB-V and 212/310 HOPE. Additional read counts rise to 177, 79 and 149. These are not new independent confirmations.
+
 ## 06 · First closed-loop pilot
 
 * [12,625-parameter target model](../../examples/target/grounder.json). Each training pass sees every prompt once with a sampled camera, 7,200 observations per epoch × 14 epochs. Learn visible target, neighbor and background. Pixel IDs provide training labels. A normalized RGB rule supplies the prompt-aware control.
 * [Development physics log](../../results/target/pilot.csv) and [per-query projection audit](../../results/target/localization.csv). One layout with three different requests is a group. v0.2 ignores the prompt (32/960 clean), color gets 803, prompted CNN 886, and privileged visible-mask input 900. All four keep the original residual. Camera 1 has 28 entirely hidden targets. A support rule below 80 pixels asks 206 times and reaches 946, always choosing the larger of front/back reaches 954. Giving the controller the actual target center yields 960.
 * **Two reasons to extend the controls.** Median error with a perfect visible mask is 11.67 mm and with a predicted mask 11.74 mm. Removing or refitting the old residual deserves a separate test. Also, a fixed side-only camera already gets 959. Access to a side view is a genuine confound. Compare with a fixed alternative and a matched-cost random selector. Add a separate changing-obstruction task, keeping the original primary partition and disclosed first pilot unchanged.
+
 ## 07 · Independent transfer to HB
 
 * Frozen at `8cfa7b1`. 13 labeled sequences × 340 frames. Subsampled 100 from each as planned, producing 6,769 candidates. The resulting 585 frame pairs yield 3,054 requests. The requested category is missing in 25 second frames. We keep those cases.
@@ -43,22 +49,26 @@ The four downloads matched the upstream hashes. The RealSense **test** archive c
 
 * Calibrate on 28,744 training query-views with ≥7 predicted pixels. Fit a 3,092-parameter network predicting bounded XY corrections and Laplace scales. Use the norm of those scales as an uncertainty score. On development its front-view median center error falls to 1.01 mm but the 95th percentile reaches 62.58 mm, versus 2.29 and 45.28 mm for geometry alone. Compare a guarded version that keeps the raw center above uncertainty 3.
 * Select the single-view controller by clean placements, breaking ties on average capped center error. Keep this controller fixed across view comparisons. Compare a pixel threshold, uncertainty routing, unconditional retrieval, fixed single cameras and a uniform subset of the same size. Choose the active rule by clean placements − 0.04 × extra reads. Treat the cost as a design preference. Report both endpoints and disagreements.
+
 ## 09 · Primary policy freeze
 
 * [Development branches](../../results/target/dev_branches.csv) give 885/960 on the uncorrected front projection, 866 with a refit, 884 with the guarded refit. The model improves precision for many easy cases but hurts tail placements. Use the **raw geometric action**. Retain its learned uncertainty only for view selection. Two fixed side sensors alone yield 960 and 959.
 * [Locked grid](../../results/target/frozen.json). The 108 policies have four second-camera choices and 27 triggers. The best four tie. Take the first predefined camera (180°). Request below 55 visible target pixels. Retain the lower uncertainty, ties to the first. The result on development is 954/960 with 147 extra reads vs 892 at the same randomized budget. The uncertainty-only trigger scores 959 on 312 reads. Both rules and the always-read control go to the same test set. Define sensor utility as one success minus 0.04 per request, for selection only.
 * [Live interface](../../src/regrip/target/policy.py) uses a callback. Offline evaluation computes every branch for comparison and reuses outcomes only for identical actions within one physical fork. `*_views.csv` includes GT pixel counts for diagnostics. Selectors receive a restricted `Cue` with estimated support, predicted uncertainty and candidate actions. Uniform controls use a fixed permutation of indices (seed 349781) and the total active budget, no outcomes.
 * Headline comparison is active vs the same front model on 1,200 fresh layouts. Primary score is clean placement. Compare side-only cameras openly. The motion horizon remains fixed. No camera latency or calibration measurement is inferred from the read counts.
+
 ## 10 · Ordered-pick development and freeze
 
 * [Task design](CHAIN.md) committed at `ce82900`. The optical baffle now rotates among four sides. An initial 24-mission smoke run checked identical forks and the 212-step horizon. Front 20, side 21, active 23, risk 23, always 23, escalation 24 complete. The [development table](../../results/target/chain/dev.json) uses 120 additional missions.
 * The support gate reaches 119/120 with 31 extra reads. The risk gate and an always-read pair both reach 120 with 58 and 240. If both estimates exceed risk 3, escalation reads the side toward the estimated X coordinate and compares uncertainty again. It reaches 120 with 70. Keep the support policy at the stated cost. Its utility edge over risk is only 0.08 (117.76 vs 117.68). Report every method. [Locked policy](../../results/target/chain/frozen.json).
 * Stage 2 continues after the first retreat even if stage 1 missed. No object's state is teleported. The marker changes destination and the arm executes the same open probe. Final goal and neighbor tests are evaluator-only.
+
 ## 11 · Primary test after `5c5740b`
 
 * [3,600 requests](../../results/target/test.csv) on 1,200 unseen layouts, [39,600 scored alternatives](../../results/target/test_branches.csv) including the privileged center and all projection controls. The swatch rule plus raw projection scores 3,165 clean placements, with 41 wrong lifts and 133 disturbances. Prompt-conditioned segmentation plus the same projection reaches 3,384, with 1 wrong lift and 48 disturbances.
 * Selective reads get 3,571/3,600 (99.19%) at 497 extra frames. Paired difference +5.19 pp (95% layout bootstrap +4.50 to +5.94), 191 rescues, 4 losses. Equal-budget random gets 3,415. Always inspecting the opposite camera gets 3,578 on 3,600 reads. One static −90° camera gets **3,600** on this geometry. The direction of the visual screen was fixed in this test. An unobstructed mounting location is the first intervention to try where available.
 * 1,171/1,200 layouts succeed for all three instructions. Of the 29 remaining misses, 22 arise among the close-color pairs with a screen. Each regression (`8030653/0`, `8030807/2`, `8030841/1`, `8030927/2`) has <35 predicted target pixels in **both** acquired views. They miss the 24 mm threshold by 0.22–2.68 mm. Do not retrofit a new threshold to this partition.
+
 ## 12 · Held-out, ordered two-pick results after `43dcaf0`
 
 * [All six methods](../../results/target/chain/test.json) and [2,880 mission rollouts](../../results/target/chain/test.csv). Fixed front 416/480, fixed −90° 421/480, support gate **473/480** with 170 extra frames over 960 pickups. Paired difference vs front +11.88 pp (95% interval +9.38 to +14.58), 57 rescues, zero losses.
@@ -68,14 +78,17 @@ The four downloads matched the upstream hashes. The RealSense **test** archive c
 ## 13 · Remove the oracle proposals
 
 The BOP pilot isolated retrieval using annotated candidate masks. Add a **pointing** task. Give only one fully annotated reference example (RGB plus binary mask) and the entire new RGB image. Predict a location on a 32 × 24 grid. A hit requires the predicted pixel inside the requested visible region. No ground-truth proposal, box, size or ID reaches the query matcher. Report the copied reference point as a spatial baseline. Use LM-O for selecting a descriptor and sensing rule. Keep the same YCB-V frames and HOPE folds for diagnostic comparisons. For HB, select 60 evenly spaced images per sequence from the 240 frames **not** used in the earlier 100-frame subsets. Assign 10 reference frames and 25 disjoint pairs. This holds out frames, not entire environments. Freeze before scoring. All external input images and patch tokens stay local.
+
 ## 14 · First point-localization pilot
 
 * The HB calibration JSON contains 1,000 entries per video but only 340 RGB files exist. Enumerate actual RGB paths. The 780 selected paths share zero frames with the earlier HB subset. Encode full 448 × 336 frames with frozen DINOv2-S/14. Only the annotated reference mask determines positive tokens.
 * LM-O first development pass, 661 point requests. Copying the reference centroid gets 17, HSV backprojection 174, mean DINOv2 prototype 324, background-subtracted prototype 336 and score fusion 408. With the fused map, a 0.075 top-vs-distant-peak gap requests 514 frames for 500 hits (+110/−18). Always reading both yields 502. This exposes the gap between localization and selecting a perfect proposal.
 * One more development change before freezing. Test explicit **local background rejection**, matching each query patch against positive and negative tokens, with and without color evidence. Keep this first pass in Git.
+
 ## 15 · Dense pointing refinement and freeze
 
 First results are preserved at `22cbf0d`. Replace global background subtraction with a per-patch comparison against reference target tokens, 64 difficult negatives and up to 64 uniformly spaced negatives from the same reference frame. The resulting local contrast score hits 417/661 LM-O requests. Combine local score, prototype contrast and HSV in a 45/40/15 mixture. This gets **473** on one frame and **541** with 401 extra frames. The earlier pilot got 500 at 514 reads. Freeze a 0.05 gap from the strongest peak outside a 2-patch radius. When queried, prefer the stronger peak. These are observed gains on one development sequence.
+
 ## 16 · Full-frame transfer after `946270e`
 
 * [HB](../../results/target/point/hb.json). 1,693 queries. Copy reference 259, HSV 211, DINOv2 prototype 1,207, pure local rejection 1,351, frozen hybrid 1,330. The hybrid improves to 1,432 after 1,172 extra frames, including 139 rescues and 37 regressions. Always checking scores 1,440. Report the stronger local-only control even though it did not win on LM-O.
@@ -87,10 +100,18 @@ First results are preserved at `22cbf0d`. Replace global background subtraction 
 * Run the live callback once per held-out instruction. All 3,600 actions and 497 requests match the comparison log. 496 second frames replace the first estimate. [Camera receipts](../media/targets/atlas.json).
 * Re-simulate every front and active trajectory. Reuse identical predictions for the same instruction only. 4,096 records × 106 control steps each. The score is checked **before** half-millimeter display quantization. [Trace metadata](../../results/target/walk.json). The full numeric traces for the five featured videos use native precision.
 * Cases were chosen for illustration after scoring. The paired overview makes the optical baffle translucent for the spectator only. Policy sensor inputs retain the original occlusion. Both branches in a video start with the same physical probe.
+
 ## 18 · Four-object pilot
 
 * First 12 smoke layouts were reachable (48/48 with true centers). On the 144 new [development layouts](../../results/target/four/dev.csv) the same diagnostic reaches 576/576. The 55-pixel rule scores 565/576 with 121 additional views. Its score net of read cost wins the first 12-way grid. Simply adding a third view to that support trigger still yields 565 with 26 more calls.
 * Review the eleven development failures before any four-object holdout. Eight failures never requested a second frame. Seven of those eight estimates had uncertainty >10 despite 55 or more predicted pixels. Three failures had both opposing views weak. Amend the candidate list on development only to test a higher uncertainty threshold alongside support. Also compare switching to the far side when the paired observations both remain weak. Preserve the first grid as `pilot.json`.
+
 ## 19 · Four-object transfer freeze
 
 Retain the first 12 development alternatives exactly. [Expanded grid](../../results/target/four/frozen.json) adds 15 combinations using support <55 or uncertainty above one of 6/10/15/25/40. Selection favors 40, opposite first, then the side away from the lower-uncertainty estimate if both observations are still weak. A tie on horizontal position deterministically takes −90° as that third view. Development result 573/576 at 209 extra reads including 41 third calls. The old rule gets 565/576 at 121 reads. The extra calls add value on development, which calls for separate verification. Leave the original three-object rule and weights untouched.
+
+## 20 · Four-object transfer after `b65bca8`
+
+* [600 new layouts](../../results/target/four/test.json), each restored for four instructions. The original two-view rule completes 2,320/2,400 with 483 extra reads. The revised rule completes **2,385/2,400** with 873 extra reads. Paired improvement +2.71 pp, 95% stratified layout bootstrap [+2.13, +3.33]. It gains 65, breaks 0 previously clean requests and improves perfect layouts from 522 to 585. Different target sizes, object count and two simultaneous baffles all change together.
+* The new rule requests a second view 667 times and a third view 206 times. In 20 rescues it newly requests only the opposite view, in 43 it extends a previous two-view observation, and in two it adds both observations. The 15 residual failures are 10 placement misses, 3 failed lifts, 1 wrong lift and 1 neighbor disturbance. Four failures never requested another frame. Five remained after two views, six after three. The original policy disturbed neighbors on 22 attempts, the new policy on 2 (including a wrong lift).
+* Always querying the other three cameras gives 2,399/2,400 on 7,200 extra reads. The new policy saves 87.88% of those extra reads but gives up 14 net placements. The full sweep fixes all 15 remaining errors and introduces one new failure. True centers give 2,400/2,400. No threshold was adjusted on these holdout rows. [All action scores](../../results/target/four/test.csv) · [Acquisition paths](../../results/target/four/test_decisions.csv).
