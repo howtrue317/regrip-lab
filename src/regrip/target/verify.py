@@ -369,7 +369,7 @@ def verify_transfer(out):
 
 
 def verify(root=Path(".")):
-    from . import timing
+    from . import budget, timing
     from .check_assets import check
 
     root = Path(root)
@@ -388,6 +388,13 @@ def verify(root=Path(".")):
         "CPU timing table differs from raw events",
     )
     print("Verified the order, views, actions and duration summaries for 32,400 CPU calls.")
+    comparison, draws = budget.compute(out)
+    expect(
+        strings(draws) == read_records(out / "budget.csv")
+        and {**comparison, "sha256": digest(out / "budget.csv")} == read(out / "budget.json"),
+        "Matched-budget draws differ from the executed actions",
+    )
+    print("Verified component ablations and 4,000 matched-budget schedules per control.")
     check(root)
 
 
