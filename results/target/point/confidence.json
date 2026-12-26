@@ -1,0 +1,7954 @@
+{
+  "grid": [
+    {
+      "mode": "hybrid",
+      "cut": 0,
+      "margin": 0,
+      "value": 0.72506801,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 473,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.71558245
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.97329545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.42580645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1330,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.78558771
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0,
+      "margin": 0.025,
+      "value": 0.72506801,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 473,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.71558245
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.97329545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.42580645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1330,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.78558771
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0,
+      "margin": 0.05,
+      "value": 0.72506801,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 473,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.71558245
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.97329545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.42580645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1330,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.78558771
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0,
+      "margin": 0.1,
+      "value": 0.72506801,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 473,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.71558245
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.97329545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.42580645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1330,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.78558771
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0,
+      "margin": 0.15,
+      "value": 0.72506801,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 473,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.71558245
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.97329545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.42580645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1330,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.78558771
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.25,
+      "margin": 0,
+      "value": 0.74615153,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 517,
+          "reads": 116,
+          "switches": 102,
+          "wins": 48,
+          "losses": 4,
+          "utility": 0.77512859
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.97329545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 133,
+          "reads": 3,
+          "switches": 3,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.42864516
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1372,
+          "reads": 121,
+          "switches": 106,
+          "wins": 45,
+          "losses": 3,
+          "utility": 0.80753692
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.25,
+      "margin": 0.025,
+      "value": 0.74652975,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 518,
+          "reads": 116,
+          "switches": 96,
+          "wins": 48,
+          "losses": 3,
+          "utility": 0.77664145
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.97329545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 133,
+          "reads": 3,
+          "switches": 3,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.42864516
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1372,
+          "reads": 121,
+          "switches": 104,
+          "wins": 45,
+          "losses": 3,
+          "utility": 0.80753692
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.25,
+      "margin": 0.05,
+      "value": 0.74652975,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 518,
+          "reads": 116,
+          "switches": 93,
+          "wins": 48,
+          "losses": 3,
+          "utility": 0.77664145
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.97329545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 133,
+          "reads": 3,
+          "switches": 3,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.42864516
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1372,
+          "reads": 121,
+          "switches": 100,
+          "wins": 45,
+          "losses": 3,
+          "utility": 0.80753692
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.25,
+      "margin": 0.1,
+      "value": 0.74652975,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 518,
+          "reads": 116,
+          "switches": 85,
+          "wins": 46,
+          "losses": 1,
+          "utility": 0.77664145
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.97329545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 133,
+          "reads": 3,
+          "switches": 2,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.42864516
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1372,
+          "reads": 121,
+          "switches": 97,
+          "wins": 45,
+          "losses": 3,
+          "utility": 0.80753692
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.25,
+      "margin": 0.15,
+      "value": 0.74519741,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 517,
+          "reads": 116,
+          "switches": 77,
+          "wins": 45,
+          "losses": 1,
+          "utility": 0.77512859
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.97329545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 3,
+          "switches": 1,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.42541935
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1371,
+          "reads": 121,
+          "switches": 88,
+          "wins": 43,
+          "losses": 2,
+          "utility": 0.80694625
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.4,
+      "margin": 0,
+      "value": 0.75119593,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 529,
+          "reads": 216,
+          "switches": 168,
+          "wins": 66,
+          "losses": 10,
+          "utility": 0.78723147
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1712,
+          "reads": 3,
+          "switches": 3,
+          "wins": 0,
+          "losses": 1,
+          "utility": 0.97265909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 133,
+          "reads": 21,
+          "switches": 17,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.42632258
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1396,
+          "reads": 254,
+          "switches": 216,
+          "wins": 75,
+          "losses": 9,
+          "utility": 0.81857058
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.4,
+      "margin": 0.025,
+      "value": 0.75167179,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 532,
+          "reads": 216,
+          "switches": 158,
+          "wins": 66,
+          "losses": 7,
+          "utility": 0.79177005
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1712,
+          "reads": 3,
+          "switches": 3,
+          "wins": 0,
+          "losses": 1,
+          "utility": 0.97265909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 21,
+          "switches": 10,
+          "wins": 1,
+          "losses": 1,
+          "utility": 0.42309677
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1397,
+          "reads": 254,
+          "switches": 211,
+          "wins": 75,
+          "losses": 8,
+          "utility": 0.81916125
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.4,
+      "margin": 0.05,
+      "value": 0.75205,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 533,
+          "reads": 216,
+          "switches": 153,
+          "wins": 66,
+          "losses": 6,
+          "utility": 0.7932829
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1712,
+          "reads": 3,
+          "switches": 3,
+          "wins": 0,
+          "losses": 1,
+          "utility": 0.97265909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 21,
+          "switches": 9,
+          "wins": 1,
+          "losses": 1,
+          "utility": 0.42309677
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1397,
+          "reads": 254,
+          "switches": 205,
+          "wins": 75,
+          "losses": 8,
+          "utility": 0.81916125
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.4,
+      "margin": 0.1,
+      "value": 0.7529541,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 535,
+          "reads": 216,
+          "switches": 139,
+          "wins": 64,
+          "losses": 2,
+          "utility": 0.79630862
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1712,
+          "reads": 3,
+          "switches": 2,
+          "wins": 0,
+          "losses": 1,
+          "utility": 0.97265909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 21,
+          "switches": 7,
+          "wins": 1,
+          "losses": 1,
+          "utility": 0.42309677
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1398,
+          "reads": 254,
+          "switches": 193,
+          "wins": 75,
+          "losses": 7,
+          "utility": 0.81975192
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.4,
+      "margin": 0.15,
+      "value": 0.75199998,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 535,
+          "reads": 216,
+          "switches": 125,
+          "wins": 63,
+          "losses": 1,
+          "utility": 0.79630862
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1712,
+          "reads": 3,
+          "switches": 1,
+          "wins": 0,
+          "losses": 1,
+          "utility": 0.97265909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 21,
+          "switches": 4,
+          "wins": 0,
+          "losses": 1,
+          "utility": 0.41987097
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1397,
+          "reads": 254,
+          "switches": 180,
+          "wins": 73,
+          "losses": 6,
+          "utility": 0.81916125
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.5,
+      "margin": 0,
+      "value": 0.75113909,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 533,
+          "reads": 264,
+          "switches": 194,
+          "wins": 72,
+          "losses": 12,
+          "utility": 0.79037821
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 11,
+          "switches": 9,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.97361364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 56,
+          "switches": 40,
+          "wins": 3,
+          "losses": 4,
+          "utility": 0.41535484
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1411,
+          "reads": 348,
+          "switches": 285,
+          "wins": 97,
+          "losses": 16,
+          "utility": 0.82520969
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.5,
+      "margin": 0.025,
+      "value": 0.7524214,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 536,
+          "reads": 264,
+          "switches": 184,
+          "wins": 72,
+          "losses": 9,
+          "utility": 0.79491679
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 11,
+          "switches": 9,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.97361364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 56,
+          "switches": 30,
+          "wins": 2,
+          "losses": 3,
+          "utility": 0.41535484
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1412,
+          "reads": 348,
+          "switches": 279,
+          "wins": 97,
+          "losses": 15,
+          "utility": 0.82580035
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.5,
+      "margin": 0.05,
+      "value": 0.75279962,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 537,
+          "reads": 264,
+          "switches": 178,
+          "wins": 72,
+          "losses": 8,
+          "utility": 0.79642965
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 11,
+          "switches": 9,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.97361364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 56,
+          "switches": 27,
+          "wins": 2,
+          "losses": 3,
+          "utility": 0.41535484
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1412,
+          "reads": 348,
+          "switches": 273,
+          "wins": 97,
+          "losses": 15,
+          "utility": 0.82580035
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.5,
+      "margin": 0.1,
+      "value": 0.7533255,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 538,
+          "reads": 264,
+          "switches": 162,
+          "wins": 69,
+          "losses": 4,
+          "utility": 0.79794251
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 11,
+          "switches": 8,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.97361364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 56,
+          "switches": 19,
+          "wins": 2,
+          "losses": 3,
+          "utility": 0.41535484
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1413,
+          "reads": 348,
+          "switches": 255,
+          "wins": 97,
+          "losses": 14,
+          "utility": 0.82639102
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.5,
+      "margin": 0.15,
+      "value": 0.75258717,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 538,
+          "reads": 264,
+          "switches": 148,
+          "wins": 68,
+          "losses": 3,
+          "utility": 0.79794251
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 11,
+          "switches": 7,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.97361364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 56,
+          "switches": 12,
+          "wins": 1,
+          "losses": 2,
+          "utility": 0.41535484
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1408,
+          "reads": 348,
+          "switches": 236,
+          "wins": 91,
+          "losses": 13,
+          "utility": 0.82343768
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.6,
+      "margin": 0,
+      "value": 0.75084481,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 536,
+          "reads": 315,
+          "switches": 224,
+          "wins": 77,
+          "losses": 14,
+          "utility": 0.79183056
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 31,
+          "switches": 24,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.97315909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 120,
+          "switches": 76,
+          "wins": 4,
+          "losses": 6,
+          "utility": 0.40387097
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1431,
+          "reads": 454,
+          "switches": 352,
+          "wins": 119,
+          "losses": 18,
+          "utility": 0.83451861
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.6,
+      "margin": 0.025,
+      "value": 0.75293357,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 539,
+          "reads": 315,
+          "switches": 212,
+          "wins": 77,
+          "losses": 11,
+          "utility": 0.79636914
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 31,
+          "switches": 24,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.97315909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 120,
+          "switches": 58,
+          "wins": 3,
+          "losses": 4,
+          "utility": 0.40709677
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1432,
+          "reads": 454,
+          "switches": 346,
+          "wins": 119,
+          "losses": 17,
+          "utility": 0.83510927
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.6,
+      "margin": 0.05,
+      "value": 0.75331178,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 540,
+          "reads": 315,
+          "switches": 203,
+          "wins": 76,
+          "losses": 9,
+          "utility": 0.797882
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 31,
+          "switches": 23,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.97315909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 120,
+          "switches": 53,
+          "wins": 3,
+          "losses": 4,
+          "utility": 0.40709677
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1432,
+          "reads": 454,
+          "switches": 338,
+          "wins": 119,
+          "losses": 17,
+          "utility": 0.83510927
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.6,
+      "margin": 0.1,
+      "value": 0.75273588,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 541,
+          "reads": 315,
+          "switches": 184,
+          "wins": 73,
+          "losses": 5,
+          "utility": 0.79939486
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 31,
+          "switches": 20,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.97315909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 120,
+          "switches": 38,
+          "wins": 2,
+          "losses": 4,
+          "utility": 0.40387097
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1431,
+          "reads": 454,
+          "switches": 312,
+          "wins": 117,
+          "losses": 16,
+          "utility": 0.83451861
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.6,
+      "margin": 0.15,
+      "value": 0.75155455,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 541,
+          "reads": 315,
+          "switches": 169,
+          "wins": 72,
+          "losses": 4,
+          "utility": 0.79939486
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 31,
+          "switches": 18,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.97315909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 120,
+          "switches": 22,
+          "wins": 1,
+          "losses": 3,
+          "utility": 0.40387097
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1423,
+          "reads": 454,
+          "switches": 288,
+          "wins": 108,
+          "losses": 15,
+          "utility": 0.82979327
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.7,
+      "margin": 0,
+      "value": 0.74909514,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 538,
+          "reads": 396,
+          "switches": 267,
+          "wins": 81,
+          "losses": 16,
+          "utility": 0.78995461
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 69,
+          "switches": 44,
+          "wins": 2,
+          "losses": 2,
+          "utility": 0.97172727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 179,
+          "switches": 99,
+          "wins": 5,
+          "losses": 7,
+          "utility": 0.39625806
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1443,
+          "reads": 588,
+          "switches": 439,
+          "wins": 136,
+          "losses": 23,
+          "utility": 0.83844064
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.7,
+      "margin": 0.025,
+      "value": 0.75156212,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 396,
+          "switches": 249,
+          "wins": 81,
+          "losses": 12,
+          "utility": 0.79600605
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 69,
+          "switches": 42,
+          "wins": 2,
+          "losses": 2,
+          "utility": 0.97172727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 179,
+          "switches": 79,
+          "wins": 4,
+          "losses": 5,
+          "utility": 0.39948387
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1444,
+          "reads": 588,
+          "switches": 429,
+          "wins": 135,
+          "losses": 21,
+          "utility": 0.83903131
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.7,
+      "margin": 0.05,
+      "value": 0.75194034,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 543,
+          "reads": 396,
+          "switches": 234,
+          "wins": 79,
+          "losses": 9,
+          "utility": 0.79751891
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 69,
+          "switches": 40,
+          "wins": 2,
+          "losses": 2,
+          "utility": 0.97172727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 179,
+          "switches": 69,
+          "wins": 4,
+          "losses": 5,
+          "utility": 0.39948387
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1444,
+          "reads": 588,
+          "switches": 419,
+          "wins": 135,
+          "losses": 21,
+          "utility": 0.83903131
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.7,
+      "margin": 0.1,
+      "value": 0.7510691,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 396,
+          "switches": 209,
+          "wins": 76,
+          "losses": 5,
+          "utility": 0.79903177
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 69,
+          "switches": 34,
+          "wins": 2,
+          "losses": 2,
+          "utility": 0.97172727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 179,
+          "switches": 45,
+          "wins": 2,
+          "losses": 4,
+          "utility": 0.39625806
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1441,
+          "reads": 588,
+          "switches": 380,
+          "wins": 131,
+          "losses": 20,
+          "utility": 0.8372593
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.7,
+      "margin": 0.15,
+      "value": 0.75017748,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 396,
+          "switches": 192,
+          "wins": 75,
+          "losses": 4,
+          "utility": 0.79903177
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 69,
+          "switches": 26,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.97229545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 179,
+          "switches": 28,
+          "wins": 1,
+          "losses": 3,
+          "utility": 0.39625806
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1434,
+          "reads": 588,
+          "switches": 346,
+          "wins": 122,
+          "losses": 18,
+          "utility": 0.83312463
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.8,
+      "margin": 0,
+      "value": 0.74538766,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 537,
+          "reads": 472,
+          "switches": 298,
+          "wins": 81,
+          "losses": 17,
+          "utility": 0.78384266
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 197,
+          "switches": 110,
+          "wins": 5,
+          "losses": 4,
+          "utility": 0.96938636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 233,
+          "switches": 116,
+          "wins": 7,
+          "losses": 9,
+          "utility": 0.38929032
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1450,
+          "reads": 738,
+          "switches": 532,
+          "wins": 148,
+          "losses": 28,
+          "utility": 0.83903131
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.8,
+      "margin": 0.025,
+      "value": 0.74770698,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 541,
+          "reads": 472,
+          "switches": 279,
+          "wins": 81,
+          "losses": 13,
+          "utility": 0.7898941
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 197,
+          "switches": 103,
+          "wins": 5,
+          "losses": 4,
+          "utility": 0.96938636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 233,
+          "switches": 95,
+          "wins": 6,
+          "losses": 7,
+          "utility": 0.39251613
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1450,
+          "reads": 738,
+          "switches": 518,
+          "wins": 145,
+          "losses": 25,
+          "utility": 0.83903131
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.8,
+      "margin": 0.05,
+      "value": 0.74823848,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 472,
+          "switches": 261,
+          "wins": 79,
+          "losses": 10,
+          "utility": 0.79140696
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 197,
+          "switches": 93,
+          "wins": 4,
+          "losses": 4,
+          "utility": 0.96881818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 233,
+          "switches": 82,
+          "wins": 6,
+          "losses": 7,
+          "utility": 0.39251613
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1452,
+          "reads": 738,
+          "switches": 500,
+          "wins": 144,
+          "losses": 22,
+          "utility": 0.84021264
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.8,
+      "margin": 0.1,
+      "value": 0.74656079,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 543,
+          "reads": 472,
+          "switches": 229,
+          "wins": 76,
+          "losses": 6,
+          "utility": 0.79291982
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 197,
+          "switches": 67,
+          "wins": 3,
+          "losses": 3,
+          "utility": 0.96881818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 233,
+          "switches": 52,
+          "wins": 3,
+          "losses": 6,
+          "utility": 0.38606452
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1449,
+          "reads": 738,
+          "switches": 449,
+          "wins": 139,
+          "losses": 20,
+          "utility": 0.83844064
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.8,
+      "margin": 0.15,
+      "value": 0.74618591,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 543,
+          "reads": 472,
+          "switches": 202,
+          "wins": 75,
+          "losses": 5,
+          "utility": 0.79291982
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 197,
+          "switches": 42,
+          "wins": 2,
+          "losses": 2,
+          "utility": 0.96881818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 233,
+          "switches": 28,
+          "wins": 1,
+          "losses": 3,
+          "utility": 0.38929032
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1441,
+          "reads": 738,
+          "switches": 399,
+          "wins": 129,
+          "losses": 18,
+          "utility": 0.8337153
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.85,
+      "margin": 0,
+      "value": 0.74339503,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 536,
+          "reads": 508,
+          "switches": 306,
+          "wins": 81,
+          "losses": 18,
+          "utility": 0.78015129
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1714,
+          "reads": 311,
+          "switches": 161,
+          "wins": 6,
+          "losses": 5,
+          "utility": 0.96679545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 260,
+          "switches": 129,
+          "wins": 7,
+          "losses": 9,
+          "utility": 0.38580645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1457,
+          "reads": 837,
+          "switches": 585,
+          "wins": 157,
+          "losses": 30,
+          "utility": 0.84082693
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.85,
+      "margin": 0.025,
+      "value": 0.74595051,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 541,
+          "reads": 508,
+          "switches": 285,
+          "wins": 81,
+          "losses": 13,
+          "utility": 0.78771558
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 311,
+          "switches": 144,
+          "wins": 5,
+          "losses": 5,
+          "utility": 0.96622727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 260,
+          "switches": 101,
+          "wins": 6,
+          "losses": 7,
+          "utility": 0.38903226
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1457,
+          "reads": 837,
+          "switches": 570,
+          "wins": 154,
+          "losses": 27,
+          "utility": 0.84082693
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.85,
+      "margin": 0.05,
+      "value": 0.74648201,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 508,
+          "switches": 265,
+          "wins": 79,
+          "losses": 10,
+          "utility": 0.78922844
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1712,
+          "reads": 311,
+          "switches": 124,
+          "wins": 4,
+          "losses": 5,
+          "utility": 0.96565909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 260,
+          "switches": 87,
+          "wins": 6,
+          "losses": 7,
+          "utility": 0.38903226
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1459,
+          "reads": 837,
+          "switches": 547,
+          "wins": 152,
+          "losses": 23,
+          "utility": 0.84200827
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.85,
+      "margin": 0.1,
+      "value": 0.74436132,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 543,
+          "reads": 508,
+          "switches": 229,
+          "wins": 76,
+          "losses": 6,
+          "utility": 0.7907413
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1712,
+          "reads": 311,
+          "switches": 82,
+          "wins": 3,
+          "losses": 4,
+          "utility": 0.96565909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 260,
+          "switches": 52,
+          "wins": 3,
+          "losses": 6,
+          "utility": 0.38258065
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1453,
+          "reads": 837,
+          "switches": 483,
+          "wins": 143,
+          "losses": 20,
+          "utility": 0.83846426
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.85,
+      "margin": 0.15,
+      "value": 0.74368548,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 543,
+          "reads": 508,
+          "switches": 202,
+          "wins": 75,
+          "losses": 5,
+          "utility": 0.7907413
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 311,
+          "switches": 43,
+          "wins": 2,
+          "losses": 2,
+          "utility": 0.96622727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 260,
+          "switches": 28,
+          "wins": 1,
+          "losses": 3,
+          "utility": 0.38580645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1442,
+          "reads": 837,
+          "switches": 407,
+          "wins": 130,
+          "losses": 18,
+          "utility": 0.83196692
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.9,
+      "margin": 0,
+      "value": 0.73966026,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 537,
+          "reads": 558,
+          "switches": 313,
+          "wins": 82,
+          "losses": 18,
+          "utility": 0.77863843
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1712,
+          "reads": 559,
+          "switches": 275,
+          "wins": 6,
+          "losses": 7,
+          "utility": 0.96002273
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 283,
+          "switches": 138,
+          "wins": 7,
+          "losses": 9,
+          "utility": 0.38283871
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1456,
+          "reads": 968,
+          "switches": 655,
+          "wins": 160,
+          "losses": 34,
+          "utility": 0.83714117
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.9,
+      "margin": 0.025,
+      "value": 0.74221574,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 558,
+          "switches": 288,
+          "wins": 82,
+          "losses": 13,
+          "utility": 0.78620272
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1711,
+          "reads": 559,
+          "switches": 221,
+          "wins": 5,
+          "losses": 7,
+          "utility": 0.95945455
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 283,
+          "switches": 104,
+          "wins": 6,
+          "losses": 7,
+          "utility": 0.38606452
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1456,
+          "reads": 968,
+          "switches": 632,
+          "wins": 157,
+          "losses": 31,
+          "utility": 0.83714117
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.9,
+      "margin": 0.05,
+      "value": 0.74236903,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 558,
+          "switches": 267,
+          "wins": 79,
+          "losses": 10,
+          "utility": 0.78620272
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1710,
+          "reads": 559,
+          "switches": 167,
+          "wins": 4,
+          "losses": 7,
+          "utility": 0.95888636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 283,
+          "switches": 89,
+          "wins": 6,
+          "losses": 7,
+          "utility": 0.38606452
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1458,
+          "reads": 968,
+          "switches": 602,
+          "wins": 155,
+          "losses": 27,
+          "utility": 0.8383225
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.9,
+      "margin": 0.1,
+      "value": 0.74097543,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 543,
+          "reads": 558,
+          "switches": 229,
+          "wins": 76,
+          "losses": 6,
+          "utility": 0.78771558
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1712,
+          "reads": 559,
+          "switches": 86,
+          "wins": 3,
+          "losses": 4,
+          "utility": 0.96002273
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 283,
+          "switches": 52,
+          "wins": 3,
+          "losses": 6,
+          "utility": 0.3796129
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 968,
+          "switches": 502,
+          "wins": 145,
+          "losses": 20,
+          "utility": 0.8365505
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.9,
+      "margin": 0.15,
+      "value": 0.74000426,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 543,
+          "reads": 558,
+          "switches": 202,
+          "wins": 75,
+          "losses": 5,
+          "utility": 0.78771558
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 559,
+          "switches": 43,
+          "wins": 2,
+          "losses": 2,
+          "utility": 0.96059091
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 283,
+          "switches": 28,
+          "wins": 1,
+          "losses": 3,
+          "utility": 0.38283871
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1442,
+          "reads": 968,
+          "switches": 407,
+          "wins": 130,
+          "losses": 18,
+          "utility": 0.82887183
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.95,
+      "margin": 0,
+      "value": 0.73335458,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 538,
+          "reads": 623,
+          "switches": 316,
+          "wins": 83,
+          "losses": 18,
+          "utility": 0.77621785
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1708,
+          "reads": 1024,
+          "switches": 431,
+          "wins": 7,
+          "losses": 12,
+          "utility": 0.94718182
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 306,
+          "switches": 141,
+          "wins": 7,
+          "losses": 9,
+          "utility": 0.37987097
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1453,
+          "reads": 1189,
+          "switches": 741,
+          "wins": 161,
+          "losses": 38,
+          "utility": 0.83014767
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.95,
+      "margin": 0.025,
+      "value": 0.73538417,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 623,
+          "switches": 289,
+          "wins": 82,
+          "losses": 13,
+          "utility": 0.78226929
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1707,
+          "reads": 1024,
+          "switches": 296,
+          "wins": 5,
+          "losses": 11,
+          "utility": 0.94661364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 306,
+          "switches": 105,
+          "wins": 6,
+          "losses": 7,
+          "utility": 0.38309677
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1452,
+          "reads": 1189,
+          "switches": 692,
+          "wins": 157,
+          "losses": 35,
+          "utility": 0.829557
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.95,
+      "margin": 0.05,
+      "value": 0.7364066,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 623,
+          "switches": 268,
+          "wins": 79,
+          "losses": 10,
+          "utility": 0.78226929
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1709,
+          "reads": 1024,
+          "switches": 188,
+          "wins": 4,
+          "losses": 8,
+          "utility": 0.94775
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 306,
+          "switches": 89,
+          "wins": 6,
+          "losses": 7,
+          "utility": 0.38309677
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1457,
+          "reads": 1189,
+          "switches": 626,
+          "wins": 155,
+          "losses": 28,
+          "utility": 0.83251034
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.95,
+      "margin": 0.1,
+      "value": 0.73530271,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 543,
+          "reads": 623,
+          "switches": 229,
+          "wins": 76,
+          "losses": 6,
+          "utility": 0.78378215
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1712,
+          "reads": 1024,
+          "switches": 86,
+          "wins": 3,
+          "losses": 4,
+          "utility": 0.94945455
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 306,
+          "switches": 52,
+          "wins": 3,
+          "losses": 6,
+          "utility": 0.37664516
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 1189,
+          "switches": 502,
+          "wins": 145,
+          "losses": 20,
+          "utility": 0.831329
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 0.95,
+      "margin": 0.15,
+      "value": 0.73433154,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 543,
+          "reads": 623,
+          "switches": 202,
+          "wins": 75,
+          "losses": 5,
+          "utility": 0.78378215
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 1024,
+          "switches": 43,
+          "wins": 2,
+          "losses": 2,
+          "utility": 0.95002273
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 306,
+          "switches": 28,
+          "wins": 1,
+          "losses": 3,
+          "utility": 0.37987097
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1442,
+          "reads": 1189,
+          "switches": 407,
+          "wins": 130,
+          "losses": 18,
+          "utility": 0.82365032
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 1.01,
+      "margin": 0,
+      "value": 0.72491245,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 538,
+          "reads": 661,
+          "switches": 316,
+          "wins": 83,
+          "losses": 18,
+          "utility": 0.77391831
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1706,
+          "reads": 1760,
+          "switches": 562,
+          "wins": 7,
+          "losses": 14,
+          "utility": 0.92931818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 310,
+          "switches": 141,
+          "wins": 7,
+          "losses": 9,
+          "utility": 0.37935484
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1451,
+          "reads": 1693,
+          "switches": 862,
+          "wins": 161,
+          "losses": 40,
+          "utility": 0.81705848
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 1.01,
+      "margin": 0.025,
+      "value": 0.72723176,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 661,
+          "switches": 289,
+          "wins": 82,
+          "losses": 13,
+          "utility": 0.77996974
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1706,
+          "reads": 1760,
+          "switches": 306,
+          "wins": 5,
+          "losses": 12,
+          "utility": 0.92931818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 310,
+          "switches": 105,
+          "wins": 6,
+          "losses": 7,
+          "utility": 0.38258065
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1451,
+          "reads": 1693,
+          "switches": 719,
+          "wins": 157,
+          "losses": 36,
+          "utility": 0.81705848
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 1.01,
+      "margin": 0.05,
+      "value": 0.7285439,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 661,
+          "switches": 268,
+          "wins": 79,
+          "losses": 10,
+          "utility": 0.77996974
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1709,
+          "reads": 1760,
+          "switches": 188,
+          "wins": 4,
+          "losses": 8,
+          "utility": 0.93102273
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 310,
+          "switches": 89,
+          "wins": 6,
+          "losses": 7,
+          "utility": 0.38258065
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1457,
+          "reads": 1693,
+          "switches": 626,
+          "wins": 155,
+          "losses": 28,
+          "utility": 0.82060248
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 1.01,
+      "margin": 0.1,
+      "value": 0.72744001,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 543,
+          "reads": 661,
+          "switches": 229,
+          "wins": 76,
+          "losses": 6,
+          "utility": 0.7814826
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1712,
+          "reads": 1760,
+          "switches": 86,
+          "wins": 3,
+          "losses": 4,
+          "utility": 0.93272727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 310,
+          "switches": 52,
+          "wins": 3,
+          "losses": 6,
+          "utility": 0.37612903
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 1693,
+          "switches": 502,
+          "wins": 145,
+          "losses": 20,
+          "utility": 0.81942115
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "cut": 1.01,
+      "margin": 0.15,
+      "value": 0.72646884,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 543,
+          "reads": 661,
+          "switches": 202,
+          "wins": 75,
+          "losses": 5,
+          "utility": 0.7814826
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1713,
+          "reads": 1760,
+          "switches": 43,
+          "wins": 2,
+          "losses": 2,
+          "utility": 0.93329545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 310,
+          "switches": 28,
+          "wins": 1,
+          "losses": 3,
+          "utility": 0.37935484
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1442,
+          "reads": 1693,
+          "switches": 407,
+          "wins": 130,
+          "losses": 18,
+          "utility": 0.81174247
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0,
+      "margin": 0,
+      "value": 0.69158393,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 417,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.63086233
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.94715909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 121,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.39032258
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1351,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.79799173
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0,
+      "margin": 0.025,
+      "value": 0.69158393,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 417,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.63086233
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.94715909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 121,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.39032258
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1351,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.79799173
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0,
+      "margin": 0.05,
+      "value": 0.69158393,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 417,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.63086233
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.94715909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 121,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.39032258
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1351,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.79799173
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0,
+      "margin": 0.1,
+      "value": 0.69158393,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 417,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.63086233
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.94715909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 121,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.39032258
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1351,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.79799173
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0,
+      "margin": 0.15,
+      "value": 0.69158393,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 417,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.63086233
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.94715909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 121,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.39032258
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1351,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.79799173
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.25,
+      "margin": 0,
+      "value": 0.71965884,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 479,
+          "reads": 140,
+          "switches": 123,
+          "wins": 63,
+          "losses": 1,
+          "utility": 0.71618759
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.94715909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 122,
+          "reads": 17,
+          "switches": 15,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.39135484
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1402,
+          "reads": 177,
+          "switches": 156,
+          "wins": 62,
+          "losses": 11,
+          "utility": 0.82393385
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.25,
+      "margin": 0.025,
+      "value": 0.71928063,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 478,
+          "reads": 140,
+          "switches": 117,
+          "wins": 62,
+          "losses": 1,
+          "utility": 0.71467474
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.94715909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 122,
+          "reads": 17,
+          "switches": 14,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.39135484
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1402,
+          "reads": 177,
+          "switches": 151,
+          "wins": 61,
+          "losses": 10,
+          "utility": 0.82393385
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.25,
+      "margin": 0.05,
+      "value": 0.71870472,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 479,
+          "reads": 140,
+          "switches": 109,
+          "wins": 62,
+          "losses": 0,
+          "utility": 0.71618759
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.94715909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 121,
+          "reads": 17,
+          "switches": 12,
+          "wins": 1,
+          "losses": 1,
+          "utility": 0.38812903
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1401,
+          "reads": 177,
+          "switches": 146,
+          "wins": 60,
+          "losses": 10,
+          "utility": 0.82334318
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.25,
+      "margin": 0.1,
+      "value": 0.71817884,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 478,
+          "reads": 140,
+          "switches": 98,
+          "wins": 61,
+          "losses": 0,
+          "utility": 0.71467474
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.94715909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 121,
+          "reads": 17,
+          "switches": 9,
+          "wins": 1,
+          "losses": 1,
+          "utility": 0.38812903
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1400,
+          "reads": 177,
+          "switches": 134,
+          "wins": 58,
+          "losses": 9,
+          "utility": 0.82275251
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.25,
+      "margin": 0.15,
+      "value": 0.71854229,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 478,
+          "reads": 140,
+          "switches": 92,
+          "wins": 61,
+          "losses": 0,
+          "utility": 0.71467474
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.94715909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 122,
+          "reads": 17,
+          "switches": 7,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.39135484
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1397,
+          "reads": 177,
+          "switches": 124,
+          "wins": 55,
+          "losses": 9,
+          "utility": 0.82098051
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.4,
+      "margin": 0,
+      "value": 0.72658508,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 498,
+          "reads": 231,
+          "switches": 180,
+          "wins": 88,
+          "losses": 7,
+          "utility": 0.73942511
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 8,
+          "switches": 7,
+          "wins": 1,
+          "losses": 1,
+          "utility": 0.94697727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 122,
+          "reads": 63,
+          "switches": 42,
+          "wins": 3,
+          "losses": 2,
+          "utility": 0.38541935
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1425,
+          "reads": 304,
+          "switches": 258,
+          "wins": 91,
+          "losses": 17,
+          "utility": 0.83451861
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.4,
+      "margin": 0.025,
+      "value": 0.72688042,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 498,
+          "reads": 231,
+          "switches": 170,
+          "wins": 87,
+          "losses": 6,
+          "utility": 0.73942511
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 8,
+          "switches": 7,
+          "wins": 1,
+          "losses": 1,
+          "utility": 0.94697727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 122,
+          "reads": 63,
+          "switches": 40,
+          "wins": 3,
+          "losses": 2,
+          "utility": 0.38541935
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1427,
+          "reads": 304,
+          "switches": 250,
+          "wins": 90,
+          "losses": 14,
+          "utility": 0.83569994
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.4,
+      "margin": 0.05,
+      "value": 0.7268304,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 500,
+          "reads": 231,
+          "switches": 160,
+          "wins": 87,
+          "losses": 4,
+          "utility": 0.74245083
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 8,
+          "switches": 6,
+          "wins": 1,
+          "losses": 1,
+          "utility": 0.94697727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 121,
+          "reads": 63,
+          "switches": 35,
+          "wins": 2,
+          "losses": 2,
+          "utility": 0.38219355
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1427,
+          "reads": 304,
+          "switches": 243,
+          "wins": 89,
+          "losses": 13,
+          "utility": 0.83569994
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.4,
+      "margin": 0.1,
+      "value": 0.72615685,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 499,
+          "reads": 231,
+          "switches": 146,
+          "wins": 85,
+          "losses": 3,
+          "utility": 0.74093797
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1667,
+          "reads": 8,
+          "switches": 6,
+          "wins": 1,
+          "losses": 1,
+          "utility": 0.94697727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 121,
+          "reads": 63,
+          "switches": 29,
+          "wins": 2,
+          "losses": 2,
+          "utility": 0.38219355
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1425,
+          "reads": 304,
+          "switches": 223,
+          "wins": 85,
+          "losses": 11,
+          "utility": 0.83451861
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.4,
+      "margin": 0.15,
+      "value": 0.72626937,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 497,
+          "reads": 231,
+          "switches": 134,
+          "wins": 83,
+          "losses": 3,
+          "utility": 0.73791225
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1668,
+          "reads": 8,
+          "switches": 5,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.94754545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 63,
+          "switches": 20,
+          "wins": 2,
+          "losses": 0,
+          "utility": 0.38864516
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1419,
+          "reads": 304,
+          "switches": 204,
+          "wins": 79,
+          "losses": 11,
+          "utility": 0.8309746
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.5,
+      "margin": 0,
+      "value": 0.72719978,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 504,
+          "reads": 277,
+          "switches": 210,
+          "wins": 96,
+          "losses": 9,
+          "utility": 0.74571861
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1670,
+          "reads": 20,
+          "switches": 16,
+          "wins": 4,
+          "losses": 1,
+          "utility": 0.94840909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 121,
+          "reads": 105,
+          "switches": 64,
+          "wins": 4,
+          "losses": 4,
+          "utility": 0.37677419
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1435,
+          "reads": 411,
+          "switches": 337,
+          "wins": 111,
+          "losses": 27,
+          "utility": 0.83789722
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.5,
+      "margin": 0.025,
+      "value": 0.72764278,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 504,
+          "reads": 277,
+          "switches": 200,
+          "wins": 95,
+          "losses": 8,
+          "utility": 0.74571861
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1670,
+          "reads": 20,
+          "switches": 16,
+          "wins": 4,
+          "losses": 1,
+          "utility": 0.94840909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 121,
+          "reads": 105,
+          "switches": 61,
+          "wins": 4,
+          "losses": 4,
+          "utility": 0.37677419
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1438,
+          "reads": 411,
+          "switches": 327,
+          "wins": 110,
+          "losses": 23,
+          "utility": 0.83966923
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.5,
+      "margin": 0.05,
+      "value": 0.72759276,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 506,
+          "reads": 277,
+          "switches": 189,
+          "wins": 95,
+          "losses": 6,
+          "utility": 0.74874433
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1670,
+          "reads": 20,
+          "switches": 15,
+          "wins": 4,
+          "losses": 1,
+          "utility": 0.94840909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 120,
+          "reads": 105,
+          "switches": 54,
+          "wins": 3,
+          "losses": 4,
+          "utility": 0.37354839
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1438,
+          "reads": 411,
+          "switches": 320,
+          "wins": 109,
+          "losses": 22,
+          "utility": 0.83966923
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.5,
+      "margin": 0.1,
+      "value": 0.72677717,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 505,
+          "reads": 277,
+          "switches": 175,
+          "wins": 93,
+          "losses": 5,
+          "utility": 0.74723147
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1669,
+          "reads": 20,
+          "switches": 14,
+          "wins": 3,
+          "losses": 1,
+          "utility": 0.94784091
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 120,
+          "reads": 105,
+          "switches": 45,
+          "wins": 3,
+          "losses": 4,
+          "utility": 0.37354839
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1436,
+          "reads": 411,
+          "switches": 293,
+          "wins": 103,
+          "losses": 18,
+          "utility": 0.83848789
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.5,
+      "margin": 0.15,
+      "value": 0.72665913,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 502,
+          "reads": 277,
+          "switches": 158,
+          "wins": 90,
+          "losses": 5,
+          "utility": 0.74269289
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1670,
+          "reads": 20,
+          "switches": 12,
+          "wins": 3,
+          "losses": 0,
+          "utility": 0.94840909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 122,
+          "reads": 105,
+          "switches": 32,
+          "wins": 3,
+          "losses": 2,
+          "utility": 0.38
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1431,
+          "reads": 411,
+          "switches": 267,
+          "wins": 96,
+          "losses": 16,
+          "utility": 0.83553455
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.6,
+      "margin": 0,
+      "value": 0.73229504,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 511,
+          "reads": 335,
+          "switches": 240,
+          "wins": 105,
+          "losses": 11,
+          "utility": 0.75279879
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 32,
+          "switches": 26,
+          "wins": 5,
+          "losses": 1,
+          "utility": 0.94870455
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 153,
+          "switches": 87,
+          "wins": 8,
+          "losses": 5,
+          "utility": 0.38025806
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 508,
+          "switches": 405,
+          "wins": 133,
+          "losses": 29,
+          "utility": 0.84741878
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.6,
+      "margin": 0.025,
+      "value": 0.7335445,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 511,
+          "reads": 335,
+          "switches": 229,
+          "wins": 104,
+          "losses": 10,
+          "utility": 0.75279879
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 32,
+          "switches": 25,
+          "wins": 5,
+          "losses": 1,
+          "utility": 0.94870455
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 125,
+          "reads": 153,
+          "switches": 80,
+          "wins": 8,
+          "losses": 4,
+          "utility": 0.38348387
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1458,
+          "reads": 508,
+          "switches": 395,
+          "wins": 132,
+          "losses": 25,
+          "utility": 0.84919079
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.6,
+      "margin": 0.05,
+      "value": 0.73349448,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 513,
+          "reads": 335,
+          "switches": 214,
+          "wins": 103,
+          "losses": 7,
+          "utility": 0.75582451
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 32,
+          "switches": 23,
+          "wins": 5,
+          "losses": 1,
+          "utility": 0.94870455
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 153,
+          "switches": 69,
+          "wins": 7,
+          "losses": 4,
+          "utility": 0.38025806
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1458,
+          "reads": 508,
+          "switches": 387,
+          "wins": 131,
+          "losses": 24,
+          "utility": 0.84919079
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.6,
+      "margin": 0.1,
+      "value": 0.7315771,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 512,
+          "reads": 335,
+          "switches": 198,
+          "wins": 101,
+          "losses": 6,
+          "utility": 0.75431165
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1670,
+          "reads": 32,
+          "switches": 21,
+          "wins": 4,
+          "losses": 1,
+          "utility": 0.94813636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 153,
+          "switches": 56,
+          "wins": 6,
+          "losses": 4,
+          "utility": 0.37703226
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1454,
+          "reads": 508,
+          "switches": 354,
+          "wins": 123,
+          "losses": 20,
+          "utility": 0.84682812
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.6,
+      "margin": 0.15,
+      "value": 0.73063785,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 508,
+          "reads": 335,
+          "switches": 177,
+          "wins": 97,
+          "losses": 6,
+          "utility": 0.74826021
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 32,
+          "switches": 19,
+          "wins": 4,
+          "losses": 0,
+          "utility": 0.94870455
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 125,
+          "reads": 153,
+          "switches": 39,
+          "wins": 6,
+          "losses": 2,
+          "utility": 0.38348387
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1446,
+          "reads": 508,
+          "switches": 321,
+          "wins": 113,
+          "losses": 18,
+          "utility": 0.84210278
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.7,
+      "margin": 0,
+      "value": 0.72985472,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 514,
+          "reads": 399,
+          "switches": 269,
+          "wins": 108,
+          "losses": 11,
+          "utility": 0.75346445
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1673,
+          "reads": 65,
+          "switches": 47,
+          "wins": 7,
+          "losses": 1,
+          "utility": 0.94909091
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 201,
+          "switches": 104,
+          "wins": 8,
+          "losses": 6,
+          "utility": 0.37083871
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1458,
+          "reads": 642,
+          "switches": 486,
+          "wins": 143,
+          "losses": 36,
+          "utility": 0.84602481
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.7,
+      "margin": 0.025,
+      "value": 0.73096213,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 514,
+          "reads": 399,
+          "switches": 255,
+          "wins": 107,
+          "losses": 10,
+          "utility": 0.75346445
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1672,
+          "reads": 65,
+          "switches": 43,
+          "wins": 6,
+          "losses": 1,
+          "utility": 0.94852273
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 201,
+          "switches": 96,
+          "wins": 8,
+          "losses": 5,
+          "utility": 0.37406452
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1461,
+          "reads": 642,
+          "switches": 469,
+          "wins": 141,
+          "losses": 31,
+          "utility": 0.84779681
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.7,
+      "margin": 0.05,
+      "value": 0.73091211,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 516,
+          "reads": 399,
+          "switches": 239,
+          "wins": 106,
+          "losses": 7,
+          "utility": 0.75649017
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1672,
+          "reads": 65,
+          "switches": 38,
+          "wins": 6,
+          "losses": 1,
+          "utility": 0.94852273
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 201,
+          "switches": 83,
+          "wins": 7,
+          "losses": 5,
+          "utility": 0.37083871
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1461,
+          "reads": 642,
+          "switches": 458,
+          "wins": 140,
+          "losses": 30,
+          "utility": 0.84779681
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.7,
+      "margin": 0.1,
+      "value": 0.72914239,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 515,
+          "reads": 399,
+          "switches": 217,
+          "wins": 104,
+          "losses": 6,
+          "utility": 0.75497731
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 65,
+          "switches": 35,
+          "wins": 5,
+          "losses": 1,
+          "utility": 0.94795455
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 122,
+          "reads": 201,
+          "switches": 64,
+          "wins": 6,
+          "losses": 5,
+          "utility": 0.3676129
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1458,
+          "reads": 642,
+          "switches": 415,
+          "wins": 131,
+          "losses": 24,
+          "utility": 0.84602481
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.7,
+      "margin": 0.15,
+      "value": 0.72783055,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 510,
+          "reads": 399,
+          "switches": 193,
+          "wins": 99,
+          "losses": 6,
+          "utility": 0.74741301
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 65,
+          "switches": 29,
+          "wins": 4,
+          "losses": 0,
+          "utility": 0.94795455
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 201,
+          "switches": 44,
+          "wins": 6,
+          "losses": 3,
+          "utility": 0.37406452
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1451,
+          "reads": 642,
+          "switches": 373,
+          "wins": 121,
+          "losses": 21,
+          "utility": 0.84189014
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.8,
+      "margin": 0,
+      "value": 0.72768568,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 516,
+          "reads": 475,
+          "switches": 297,
+          "wins": 110,
+          "losses": 11,
+          "utility": 0.75189107
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1675,
+          "reads": 165,
+          "switches": 99,
+          "wins": 10,
+          "losses": 2,
+          "utility": 0.94795455
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 239,
+          "switches": 116,
+          "wins": 8,
+          "losses": 6,
+          "utility": 0.36593548
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1462,
+          "reads": 787,
+          "switches": 570,
+          "wins": 150,
+          "losses": 39,
+          "utility": 0.84496161
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.8,
+      "margin": 0.025,
+      "value": 0.72865104,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 516,
+          "reads": 475,
+          "switches": 281,
+          "wins": 109,
+          "losses": 10,
+          "utility": 0.75189107
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1673,
+          "reads": 165,
+          "switches": 87,
+          "wins": 8,
+          "losses": 2,
+          "utility": 0.94681818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 239,
+          "switches": 104,
+          "wins": 8,
+          "losses": 5,
+          "utility": 0.36916129
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1465,
+          "reads": 787,
+          "switches": 551,
+          "wins": 148,
+          "losses": 34,
+          "utility": 0.84673361
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.8,
+      "margin": 0.05,
+      "value": 0.72845335,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 518,
+          "reads": 475,
+          "switches": 264,
+          "wins": 108,
+          "losses": 7,
+          "utility": 0.75491679
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1673,
+          "reads": 165,
+          "switches": 81,
+          "wins": 8,
+          "losses": 2,
+          "utility": 0.94681818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 239,
+          "switches": 90,
+          "wins": 7,
+          "losses": 5,
+          "utility": 0.36593548
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1464,
+          "reads": 787,
+          "switches": 535,
+          "wins": 146,
+          "losses": 33,
+          "utility": 0.84614294
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.8,
+      "margin": 0.1,
+      "value": 0.7267428,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 516,
+          "reads": 475,
+          "switches": 233,
+          "wins": 105,
+          "losses": 6,
+          "utility": 0.75189107
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1673,
+          "reads": 165,
+          "switches": 66,
+          "wins": 7,
+          "losses": 1,
+          "utility": 0.94681818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 122,
+          "reads": 239,
+          "switches": 68,
+          "wins": 6,
+          "losses": 5,
+          "utility": 0.36270968
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1463,
+          "reads": 787,
+          "switches": 480,
+          "wins": 137,
+          "losses": 25,
+          "utility": 0.84555227
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.8,
+      "margin": 0.15,
+      "value": 0.72499921,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 511,
+          "reads": 475,
+          "switches": 203,
+          "wins": 100,
+          "losses": 6,
+          "utility": 0.74432678
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 165,
+          "switches": 45,
+          "wins": 4,
+          "losses": 0,
+          "utility": 0.94568182
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 239,
+          "switches": 47,
+          "wins": 6,
+          "losses": 3,
+          "utility": 0.36916129
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 787,
+          "switches": 417,
+          "wins": 125,
+          "losses": 21,
+          "utility": 0.84082693
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.85,
+      "margin": 0,
+      "value": 0.72498197,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 516,
+          "reads": 517,
+          "switches": 306,
+          "wins": 111,
+          "losses": 12,
+          "utility": 0.74934947
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1673,
+          "reads": 262,
+          "switches": 139,
+          "wins": 10,
+          "losses": 4,
+          "utility": 0.94461364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 271,
+          "switches": 127,
+          "wins": 8,
+          "losses": 6,
+          "utility": 0.36180645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1465,
+          "reads": 896,
+          "switches": 628,
+          "wins": 154,
+          "losses": 40,
+          "utility": 0.8441583
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.85,
+      "margin": 0.025,
+      "value": 0.72631992,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 517,
+          "reads": 517,
+          "switches": 289,
+          "wins": 110,
+          "losses": 10,
+          "utility": 0.75086233
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1672,
+          "reads": 262,
+          "switches": 121,
+          "wins": 8,
+          "losses": 3,
+          "utility": 0.94404545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 271,
+          "switches": 108,
+          "wins": 8,
+          "losses": 5,
+          "utility": 0.36503226
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1467,
+          "reads": 896,
+          "switches": 605,
+          "wins": 151,
+          "losses": 35,
+          "utility": 0.84533963
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.85,
+      "margin": 0.05,
+      "value": 0.72612223,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 519,
+          "reads": 517,
+          "switches": 270,
+          "wins": 109,
+          "losses": 7,
+          "utility": 0.75388805
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1672,
+          "reads": 262,
+          "switches": 105,
+          "wins": 8,
+          "losses": 3,
+          "utility": 0.94404545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 271,
+          "switches": 92,
+          "wins": 7,
+          "losses": 5,
+          "utility": 0.36180645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1466,
+          "reads": 896,
+          "switches": 580,
+          "wins": 148,
+          "losses": 33,
+          "utility": 0.84474897
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.85,
+      "margin": 0.1,
+      "value": 0.7238858,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 516,
+          "reads": 517,
+          "switches": 235,
+          "wins": 105,
+          "losses": 6,
+          "utility": 0.74934947
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1672,
+          "reads": 262,
+          "switches": 78,
+          "wins": 7,
+          "losses": 2,
+          "utility": 0.94404545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 122,
+          "reads": 271,
+          "switches": 68,
+          "wins": 6,
+          "losses": 5,
+          "utility": 0.35858065
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1464,
+          "reads": 896,
+          "switches": 512,
+          "wins": 138,
+          "losses": 25,
+          "utility": 0.84356763
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.85,
+      "margin": 0.15,
+      "value": 0.72213658,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 511,
+          "reads": 517,
+          "switches": 203,
+          "wins": 100,
+          "losses": 6,
+          "utility": 0.74178517
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 262,
+          "switches": 47,
+          "wins": 4,
+          "losses": 0,
+          "utility": 0.94347727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 271,
+          "switches": 47,
+          "wins": 6,
+          "losses": 3,
+          "utility": 0.36503226
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 896,
+          "switches": 429,
+          "wins": 125,
+          "losses": 21,
+          "utility": 0.83825162
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.9,
+      "margin": 0,
+      "value": 0.72283708,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 516,
+          "reads": 565,
+          "switches": 309,
+          "wins": 111,
+          "losses": 12,
+          "utility": 0.74644478
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1676,
+          "reads": 433,
+          "switches": 203,
+          "wins": 14,
+          "losses": 5,
+          "utility": 0.94243182
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 288,
+          "switches": 131,
+          "wins": 8,
+          "losses": 6,
+          "utility": 0.3596129
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1468,
+          "reads": 1026,
+          "switches": 695,
+          "wins": 158,
+          "losses": 41,
+          "utility": 0.84285883
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.9,
+      "margin": 0.025,
+      "value": 0.72389095,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 517,
+          "reads": 565,
+          "switches": 291,
+          "wins": 110,
+          "losses": 10,
+          "utility": 0.74795764
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1673,
+          "reads": 433,
+          "switches": 170,
+          "wins": 10,
+          "losses": 4,
+          "utility": 0.94072727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 288,
+          "switches": 109,
+          "wins": 8,
+          "losses": 5,
+          "utility": 0.36283871
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1470,
+          "reads": 1026,
+          "switches": 668,
+          "wins": 155,
+          "losses": 36,
+          "utility": 0.84404017
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.9,
+      "margin": 0.05,
+      "value": 0.72325588,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 519,
+          "reads": 565,
+          "switches": 272,
+          "wins": 109,
+          "losses": 7,
+          "utility": 0.75098336
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1672,
+          "reads": 433,
+          "switches": 136,
+          "wins": 9,
+          "losses": 4,
+          "utility": 0.94015909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 288,
+          "switches": 93,
+          "wins": 7,
+          "losses": 5,
+          "utility": 0.3596129
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1467,
+          "reads": 1026,
+          "switches": 631,
+          "wins": 150,
+          "losses": 34,
+          "utility": 0.84226816
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.9,
+      "margin": 0.1,
+      "value": 0.72087178,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 516,
+          "reads": 565,
+          "switches": 235,
+          "wins": 105,
+          "losses": 6,
+          "utility": 0.74644478
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1672,
+          "reads": 433,
+          "switches": 85,
+          "wins": 7,
+          "losses": 2,
+          "utility": 0.94015909
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 122,
+          "reads": 288,
+          "switches": 68,
+          "wins": 6,
+          "losses": 5,
+          "utility": 0.3563871
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1464,
+          "reads": 1026,
+          "switches": 528,
+          "wins": 138,
+          "losses": 25,
+          "utility": 0.84049616
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.9,
+      "margin": 0.15,
+      "value": 0.71912256,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 511,
+          "reads": 565,
+          "switches": 203,
+          "wins": 100,
+          "losses": 6,
+          "utility": 0.73888048
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 433,
+          "switches": 47,
+          "wins": 4,
+          "losses": 0,
+          "utility": 0.93959091
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 288,
+          "switches": 47,
+          "wins": 6,
+          "losses": 3,
+          "utility": 0.36283871
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 1026,
+          "switches": 429,
+          "wins": 125,
+          "losses": 21,
+          "utility": 0.83518015
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.95,
+      "margin": 0,
+      "value": 0.71731324,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 517,
+          "reads": 623,
+          "switches": 313,
+          "wins": 112,
+          "losses": 12,
+          "utility": 0.74444781
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1672,
+          "reads": 861,
+          "switches": 364,
+          "wins": 15,
+          "losses": 10,
+          "utility": 0.93043182
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 307,
+          "switches": 134,
+          "wins": 8,
+          "losses": 6,
+          "utility": 0.35716129
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1467,
+          "reads": 1240,
+          "switches": 777,
+          "wins": 158,
+          "losses": 42,
+          "utility": 0.83721205
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.95,
+      "margin": 0.025,
+      "value": 0.71879887,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 518,
+          "reads": 623,
+          "switches": 294,
+          "wins": 111,
+          "losses": 10,
+          "utility": 0.74596067
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 861,
+          "switches": 244,
+          "wins": 11,
+          "losses": 7,
+          "utility": 0.92986364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 307,
+          "switches": 110,
+          "wins": 8,
+          "losses": 5,
+          "utility": 0.3603871
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1470,
+          "reads": 1240,
+          "switches": 722,
+          "wins": 155,
+          "losses": 36,
+          "utility": 0.83898405
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.95,
+      "margin": 0.05,
+      "value": 0.71792762,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 519,
+          "reads": 623,
+          "switches": 272,
+          "wins": 109,
+          "losses": 7,
+          "utility": 0.74747352
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 861,
+          "switches": 157,
+          "wins": 9,
+          "losses": 5,
+          "utility": 0.92986364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 307,
+          "switches": 93,
+          "wins": 7,
+          "losses": 5,
+          "utility": 0.35716129
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1467,
+          "reads": 1240,
+          "switches": 653,
+          "wins": 150,
+          "losses": 34,
+          "utility": 0.83721205
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.95,
+      "margin": 0.1,
+      "value": 0.71568557,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 516,
+          "reads": 623,
+          "switches": 235,
+          "wins": 105,
+          "losses": 6,
+          "utility": 0.74293495
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1672,
+          "reads": 861,
+          "switches": 85,
+          "wins": 7,
+          "losses": 2,
+          "utility": 0.93043182
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 122,
+          "reads": 307,
+          "switches": 68,
+          "wins": 6,
+          "losses": 5,
+          "utility": 0.35393548
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1464,
+          "reads": 1240,
+          "switches": 528,
+          "wins": 138,
+          "losses": 25,
+          "utility": 0.83544005
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 0.95,
+      "margin": 0.15,
+      "value": 0.71393636,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 511,
+          "reads": 623,
+          "switches": 203,
+          "wins": 100,
+          "losses": 6,
+          "utility": 0.73537065
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 861,
+          "switches": 47,
+          "wins": 4,
+          "losses": 0,
+          "utility": 0.92986364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 307,
+          "switches": 47,
+          "wins": 6,
+          "losses": 3,
+          "utility": 0.3603871
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 1240,
+          "switches": 429,
+          "wins": 125,
+          "losses": 21,
+          "utility": 0.83012404
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 1.01,
+      "margin": 0,
+      "value": 0.7082841,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 517,
+          "reads": 661,
+          "switches": 313,
+          "wins": 112,
+          "losses": 12,
+          "utility": 0.74214826
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1669,
+          "reads": 1760,
+          "switches": 531,
+          "wins": 15,
+          "losses": 13,
+          "utility": 0.90829545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 310,
+          "switches": 135,
+          "wins": 8,
+          "losses": 6,
+          "utility": 0.35677419
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1466,
+          "reads": 1693,
+          "switches": 889,
+          "wins": 158,
+          "losses": 43,
+          "utility": 0.82591849
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 1.01,
+      "margin": 0.025,
+      "value": 0.71020148,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 518,
+          "reads": 661,
+          "switches": 294,
+          "wins": 111,
+          "losses": 10,
+          "utility": 0.74366112
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1670,
+          "reads": 1760,
+          "switches": 251,
+          "wins": 11,
+          "losses": 8,
+          "utility": 0.90886364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 310,
+          "switches": 110,
+          "wins": 8,
+          "losses": 5,
+          "utility": 0.36
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1470,
+          "reads": 1693,
+          "switches": 739,
+          "wins": 155,
+          "losses": 36,
+          "utility": 0.82828116
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 1.01,
+      "margin": 0.05,
+      "value": 0.70947229,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 519,
+          "reads": 661,
+          "switches": 272,
+          "wins": 109,
+          "losses": 7,
+          "utility": 0.74517398
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 1760,
+          "switches": 157,
+          "wins": 9,
+          "losses": 5,
+          "utility": 0.90943182
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 123,
+          "reads": 310,
+          "switches": 93,
+          "wins": 7,
+          "losses": 5,
+          "utility": 0.35677419
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1467,
+          "reads": 1693,
+          "switches": 653,
+          "wins": 150,
+          "losses": 34,
+          "utility": 0.82650916
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 1.01,
+      "margin": 0.1,
+      "value": 0.70723024,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 516,
+          "reads": 661,
+          "switches": 235,
+          "wins": 105,
+          "losses": 6,
+          "utility": 0.7406354
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1672,
+          "reads": 1760,
+          "switches": 85,
+          "wins": 7,
+          "losses": 2,
+          "utility": 0.91
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 122,
+          "reads": 310,
+          "switches": 68,
+          "wins": 6,
+          "losses": 5,
+          "utility": 0.35354839
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1464,
+          "reads": 1693,
+          "switches": 528,
+          "wins": 138,
+          "losses": 25,
+          "utility": 0.82473715
+        }
+      }
+    },
+    {
+      "mode": "reject",
+      "cut": 1.01,
+      "margin": 0.15,
+      "value": 0.70548102,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 511,
+          "reads": 661,
+          "switches": 203,
+          "wins": 100,
+          "losses": 6,
+          "utility": 0.7330711
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1671,
+          "reads": 1760,
+          "switches": 47,
+          "wins": 4,
+          "losses": 0,
+          "utility": 0.90943182
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 124,
+          "reads": 310,
+          "switches": 47,
+          "wins": 6,
+          "losses": 3,
+          "utility": 0.36
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 1693,
+          "switches": 429,
+          "wins": 125,
+          "losses": 21,
+          "utility": 0.81942115
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0,
+      "margin": 0,
+      "value": 0.7186975,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 469,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.70953101
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95681818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.42580645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1325,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.78263438
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0,
+      "margin": 0.025,
+      "value": 0.7186975,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 469,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.70953101
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95681818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.42580645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1325,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.78263438
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0,
+      "margin": 0.05,
+      "value": 0.7186975,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 469,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.70953101
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95681818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.42580645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1325,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.78263438
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0,
+      "margin": 0.1,
+      "value": 0.7186975,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 469,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.70953101
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95681818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.42580645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1325,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.78263438
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0,
+      "margin": 0.15,
+      "value": 0.7186975,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 469,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.70953101
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95681818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.42580645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1325,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.78263438
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.25,
+      "margin": 0,
+      "value": 0.7389797,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 512,
+          "reads": 110,
+          "switches": 97,
+          "wins": 46,
+          "losses": 3,
+          "utility": 0.76792738
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95681818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 133,
+          "reads": 3,
+          "switches": 3,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.42864516
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1363,
+          "reads": 108,
+          "switches": 96,
+          "wins": 41,
+          "losses": 3,
+          "utility": 0.80252806
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.25,
+      "margin": 0.025,
+      "value": 0.73935791,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 513,
+          "reads": 110,
+          "switches": 92,
+          "wins": 46,
+          "losses": 2,
+          "utility": 0.76944024
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95681818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 133,
+          "reads": 3,
+          "switches": 3,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.42864516
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1363,
+          "reads": 108,
+          "switches": 95,
+          "wins": 41,
+          "losses": 3,
+          "utility": 0.80252806
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.25,
+      "margin": 0.05,
+      "value": 0.73935791,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 513,
+          "reads": 110,
+          "switches": 88,
+          "wins": 46,
+          "losses": 2,
+          "utility": 0.76944024
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95681818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 133,
+          "reads": 3,
+          "switches": 3,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.42864516
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1363,
+          "reads": 108,
+          "switches": 91,
+          "wins": 41,
+          "losses": 3,
+          "utility": 0.80252806
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.25,
+      "margin": 0.1,
+      "value": 0.73973612,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 514,
+          "reads": 110,
+          "switches": 80,
+          "wins": 45,
+          "losses": 0,
+          "utility": 0.7709531
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95681818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 133,
+          "reads": 3,
+          "switches": 2,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.42864516
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1363,
+          "reads": 108,
+          "switches": 90,
+          "wins": 41,
+          "losses": 3,
+          "utility": 0.80252806
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.25,
+      "margin": 0.15,
+      "value": 0.73840379,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 513,
+          "reads": 110,
+          "switches": 73,
+          "wins": 44,
+          "losses": 0,
+          "utility": 0.76944024
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 0,
+          "switches": 0,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95681818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 3,
+          "switches": 1,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.42541935
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1362,
+          "reads": 108,
+          "switches": 79,
+          "wins": 39,
+          "losses": 2,
+          "utility": 0.80193739
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.4,
+      "margin": 0,
+      "value": 0.7449547,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 526,
+          "reads": 211,
+          "switches": 165,
+          "wins": 68,
+          "losses": 11,
+          "utility": 0.78299546
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 3,
+          "switches": 3,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95675
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 133,
+          "reads": 21,
+          "switches": 17,
+          "wins": 2,
+          "losses": 1,
+          "utility": 0.42632258
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1387,
+          "reads": 233,
+          "switches": 198,
+          "wins": 69,
+          "losses": 7,
+          "utility": 0.81375074
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.4,
+      "margin": 0.025,
+      "value": 0.74580877,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 530,
+          "reads": 211,
+          "switches": 155,
+          "wins": 68,
+          "losses": 7,
+          "utility": 0.7890469
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 3,
+          "switches": 3,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95675
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 21,
+          "switches": 11,
+          "wins": 1,
+          "losses": 1,
+          "utility": 0.42309677
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1388,
+          "reads": 233,
+          "switches": 196,
+          "wins": 69,
+          "losses": 6,
+          "utility": 0.81434141
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.4,
+      "margin": 0.05,
+      "value": 0.7465652,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 532,
+          "reads": 211,
+          "switches": 145,
+          "wins": 68,
+          "losses": 5,
+          "utility": 0.79207262
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 3,
+          "switches": 3,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95675
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 21,
+          "switches": 9,
+          "wins": 1,
+          "losses": 1,
+          "utility": 0.42309677
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1388,
+          "reads": 233,
+          "switches": 190,
+          "wins": 69,
+          "losses": 6,
+          "utility": 0.81434141
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.4,
+      "margin": 0.1,
+      "value": 0.74769984,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 535,
+          "reads": 211,
+          "switches": 135,
+          "wins": 67,
+          "losses": 1,
+          "utility": 0.7966112
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 3,
+          "switches": 3,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95675
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 132,
+          "reads": 21,
+          "switches": 7,
+          "wins": 1,
+          "losses": 1,
+          "utility": 0.42309677
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1388,
+          "reads": 233,
+          "switches": 180,
+          "wins": 69,
+          "losses": 6,
+          "utility": 0.81434141
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.4,
+      "margin": 0.15,
+      "value": 0.74674573,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 535,
+          "reads": 211,
+          "switches": 122,
+          "wins": 66,
+          "losses": 0,
+          "utility": 0.7966112
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1684,
+          "reads": 3,
+          "switches": 2,
+          "wins": 0,
+          "losses": 0,
+          "utility": 0.95675
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 21,
+          "switches": 4,
+          "wins": 0,
+          "losses": 1,
+          "utility": 0.41987097
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1387,
+          "reads": 233,
+          "switches": 166,
+          "wins": 67,
+          "losses": 5,
+          "utility": 0.81375074
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.5,
+      "margin": 0,
+      "value": 0.745166,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 529,
+          "reads": 255,
+          "switches": 193,
+          "wins": 73,
+          "losses": 13,
+          "utility": 0.78487141
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 9,
+          "switches": 7,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.95718182
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 51,
+          "switches": 35,
+          "wins": 3,
+          "losses": 4,
+          "utility": 0.416
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1406,
+          "reads": 333,
+          "switches": 269,
+          "wins": 94,
+          "losses": 13,
+          "utility": 0.82261075
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.5,
+      "margin": 0.025,
+      "value": 0.74682652,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 533,
+          "reads": 255,
+          "switches": 183,
+          "wins": 73,
+          "losses": 9,
+          "utility": 0.79092284
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 9,
+          "switches": 7,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.95718182
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 51,
+          "switches": 26,
+          "wins": 2,
+          "losses": 3,
+          "utility": 0.416
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1407,
+          "reads": 333,
+          "switches": 267,
+          "wins": 94,
+          "losses": 12,
+          "utility": 0.82320142
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.5,
+      "margin": 0.05,
+      "value": 0.74758295,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 535,
+          "reads": 255,
+          "switches": 171,
+          "wins": 73,
+          "losses": 7,
+          "utility": 0.79394856
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 9,
+          "switches": 7,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.95718182
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 51,
+          "switches": 22,
+          "wins": 2,
+          "losses": 3,
+          "utility": 0.416
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1407,
+          "reads": 333,
+          "switches": 260,
+          "wins": 94,
+          "losses": 12,
+          "utility": 0.82320142
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.5,
+      "margin": 0.1,
+      "value": 0.74863471,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 537,
+          "reads": 255,
+          "switches": 159,
+          "wins": 71,
+          "losses": 3,
+          "utility": 0.79697428
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 9,
+          "switches": 7,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.95718182
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 131,
+          "reads": 51,
+          "switches": 17,
+          "wins": 2,
+          "losses": 3,
+          "utility": 0.416
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1409,
+          "reads": 333,
+          "switches": 240,
+          "wins": 94,
+          "losses": 10,
+          "utility": 0.82438275
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.5,
+      "margin": 0.15,
+      "value": 0.74723759,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 537,
+          "reads": 255,
+          "switches": 146,
+          "wins": 70,
+          "losses": 2,
+          "utility": 0.79697428
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 9,
+          "switches": 6,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.95718182
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 51,
+          "switches": 10,
+          "wins": 1,
+          "losses": 3,
+          "utility": 0.41277419
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1405,
+          "reads": 333,
+          "switches": 221,
+          "wins": 89,
+          "losses": 9,
+          "utility": 0.82202008
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.6,
+      "margin": 0,
+      "value": 0.74421688,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 534,
+          "reads": 305,
+          "switches": 220,
+          "wins": 80,
+          "losses": 15,
+          "utility": 0.78940998
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 22,
+          "switches": 18,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.95688636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 128,
+          "reads": 111,
+          "switches": 70,
+          "wins": 3,
+          "losses": 7,
+          "utility": 0.39858065
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1426,
+          "reads": 436,
+          "switches": 342,
+          "wins": 118,
+          "losses": 17,
+          "utility": 0.83199055
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.6,
+      "margin": 0.025,
+      "value": 0.74749031,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 538,
+          "reads": 305,
+          "switches": 209,
+          "wins": 80,
+          "losses": 11,
+          "utility": 0.79546142
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 22,
+          "switches": 18,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.95688636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 111,
+          "switches": 54,
+          "wins": 2,
+          "losses": 4,
+          "utility": 0.40503226
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1427,
+          "reads": 436,
+          "switches": 337,
+          "wins": 118,
+          "losses": 16,
+          "utility": 0.83258122
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.6,
+      "margin": 0.05,
+      "value": 0.74847729,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 541,
+          "reads": 305,
+          "switches": 194,
+          "wins": 80,
+          "losses": 8,
+          "utility": 0.8
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 22,
+          "switches": 17,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.95688636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 111,
+          "switches": 49,
+          "wins": 2,
+          "losses": 4,
+          "utility": 0.40503226
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1426,
+          "reads": 436,
+          "switches": 328,
+          "wins": 117,
+          "losses": 16,
+          "utility": 0.83199055
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.6,
+      "margin": 0.1,
+      "value": 0.74900318,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 305,
+          "switches": 181,
+          "wins": 77,
+          "losses": 4,
+          "utility": 0.80151286
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 22,
+          "switches": 15,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.95688636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 111,
+          "switches": 40,
+          "wins": 2,
+          "losses": 4,
+          "utility": 0.40503226
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1427,
+          "reads": 436,
+          "switches": 305,
+          "wins": 116,
+          "losses": 14,
+          "utility": 0.83258122
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.6,
+      "margin": 0.15,
+      "value": 0.74701539,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 305,
+          "switches": 167,
+          "wins": 76,
+          "losses": 3,
+          "utility": 0.80151286
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 22,
+          "switches": 13,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.95688636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 111,
+          "switches": 21,
+          "wins": 1,
+          "losses": 4,
+          "utility": 0.40180645
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1419,
+          "reads": 436,
+          "switches": 278,
+          "wins": 107,
+          "losses": 13,
+          "utility": 0.82785588
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.7,
+      "margin": 0,
+      "value": 0.74412148,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 537,
+          "reads": 381,
+          "switches": 259,
+          "wins": 84,
+          "losses": 16,
+          "utility": 0.78934947
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1687,
+          "reads": 48,
+          "switches": 35,
+          "wins": 3,
+          "losses": 0,
+          "utility": 0.95743182
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 128,
+          "reads": 171,
+          "switches": 94,
+          "wins": 5,
+          "losses": 9,
+          "utility": 0.39083871
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1443,
+          "reads": 570,
+          "switches": 427,
+          "wins": 138,
+          "losses": 20,
+          "utility": 0.83886592
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.7,
+      "margin": 0.025,
+      "value": 0.74748341,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 381,
+          "switches": 243,
+          "wins": 84,
+          "losses": 11,
+          "utility": 0.79691377
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1686,
+          "reads": 48,
+          "switches": 33,
+          "wins": 2,
+          "losses": 0,
+          "utility": 0.95686364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 171,
+          "switches": 73,
+          "wins": 3,
+          "losses": 5,
+          "utility": 0.39729032
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1443,
+          "reads": 570,
+          "switches": 420,
+          "wins": 137,
+          "losses": 19,
+          "utility": 0.83886592
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.7,
+      "margin": 0.05,
+      "value": 0.74847039,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 545,
+          "reads": 381,
+          "switches": 226,
+          "wins": 84,
+          "losses": 8,
+          "utility": 0.80145234
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1686,
+          "reads": 48,
+          "switches": 31,
+          "wins": 2,
+          "losses": 0,
+          "utility": 0.95686364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 171,
+          "switches": 65,
+          "wins": 3,
+          "losses": 5,
+          "utility": 0.39729032
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1442,
+          "reads": 570,
+          "switches": 409,
+          "wins": 136,
+          "losses": 19,
+          "utility": 0.83827525
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.7,
+      "margin": 0.1,
+      "value": 0.74861806,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 545,
+          "reads": 381,
+          "switches": 204,
+          "wins": 80,
+          "losses": 4,
+          "utility": 0.80145234
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1686,
+          "reads": 48,
+          "switches": 27,
+          "wins": 2,
+          "losses": 0,
+          "utility": 0.95686364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 171,
+          "switches": 46,
+          "wins": 2,
+          "losses": 4,
+          "utility": 0.39729032
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1443,
+          "reads": 570,
+          "switches": 374,
+          "wins": 135,
+          "losses": 17,
+          "utility": 0.83886592
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.7,
+      "margin": 0.15,
+      "value": 0.74634055,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 545,
+          "reads": 381,
+          "switches": 188,
+          "wins": 79,
+          "losses": 3,
+          "utility": 0.80145234
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 48,
+          "switches": 22,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.95629545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 171,
+          "switches": 25,
+          "wins": 1,
+          "losses": 4,
+          "utility": 0.39406452
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1434,
+          "reads": 570,
+          "switches": 336,
+          "wins": 125,
+          "losses": 16,
+          "utility": 0.83354991
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.8,
+      "margin": 0,
+      "value": 0.74058837,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 536,
+          "reads": 460,
+          "switches": 292,
+          "wins": 84,
+          "losses": 17,
+          "utility": 0.78305598
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1688,
+          "reads": 143,
+          "switches": 85,
+          "wins": 6,
+          "losses": 2,
+          "utility": 0.95584091
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 128,
+          "reads": 224,
+          "switches": 113,
+          "wins": 7,
+          "losses": 11,
+          "utility": 0.384
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1450,
+          "reads": 720,
+          "switches": 517,
+          "wins": 150,
+          "losses": 25,
+          "utility": 0.83945659
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.8,
+      "margin": 0.025,
+      "value": 0.74380263,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 541,
+          "reads": 460,
+          "switches": 274,
+          "wins": 84,
+          "losses": 12,
+          "utility": 0.79062027
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1687,
+          "reads": 143,
+          "switches": 73,
+          "wins": 4,
+          "losses": 1,
+          "utility": 0.95527273
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 224,
+          "switches": 89,
+          "wins": 5,
+          "losses": 7,
+          "utility": 0.39045161
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1449,
+          "reads": 720,
+          "switches": 505,
+          "wins": 148,
+          "losses": 24,
+          "utility": 0.83886592
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.8,
+      "margin": 0.05,
+      "value": 0.74493166,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 460,
+          "switches": 255,
+          "wins": 84,
+          "losses": 9,
+          "utility": 0.79515885
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1688,
+          "reads": 143,
+          "switches": 70,
+          "wins": 4,
+          "losses": 0,
+          "utility": 0.95584091
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 224,
+          "switches": 78,
+          "wins": 5,
+          "losses": 7,
+          "utility": 0.39045161
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1448,
+          "reads": 720,
+          "switches": 487,
+          "wins": 145,
+          "losses": 22,
+          "utility": 0.83827525
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.8,
+      "margin": 0.1,
+      "value": 0.74442054,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 460,
+          "switches": 227,
+          "wins": 80,
+          "losses": 5,
+          "utility": 0.79515885
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1688,
+          "reads": 143,
+          "switches": 53,
+          "wins": 4,
+          "losses": 0,
+          "utility": 0.95584091
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 224,
+          "switches": 54,
+          "wins": 3,
+          "losses": 6,
+          "utility": 0.38722581
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1450,
+          "reads": 720,
+          "switches": 439,
+          "wins": 143,
+          "losses": 18,
+          "utility": 0.83945659
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.8,
+      "margin": 0.15,
+      "value": 0.7426654,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 460,
+          "switches": 200,
+          "wins": 79,
+          "losses": 4,
+          "utility": 0.79515885
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 143,
+          "switches": 34,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.95413636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 224,
+          "switches": 27,
+          "wins": 1,
+          "losses": 4,
+          "utility": 0.38722581
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1441,
+          "reads": 720,
+          "switches": 383,
+          "wins": 132,
+          "losses": 16,
+          "utility": 0.83414058
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.85,
+      "margin": 0,
+      "value": 0.73774595,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 534,
+          "reads": 499,
+          "switches": 301,
+          "wins": 84,
+          "losses": 19,
+          "utility": 0.7776702
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1687,
+          "reads": 234,
+          "switches": 129,
+          "wins": 6,
+          "losses": 3,
+          "utility": 0.95320455
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 128,
+          "reads": 258,
+          "switches": 125,
+          "wins": 7,
+          "losses": 11,
+          "utility": 0.3796129
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1456,
+          "reads": 826,
+          "switches": 577,
+          "wins": 158,
+          "losses": 27,
+          "utility": 0.84049616
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.85,
+      "margin": 0.025,
+      "value": 0.74171665,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 541,
+          "reads": 499,
+          "switches": 281,
+          "wins": 84,
+          "losses": 12,
+          "utility": 0.78826021
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1686,
+          "reads": 234,
+          "switches": 111,
+          "wins": 4,
+          "losses": 2,
+          "utility": 0.95263636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 258,
+          "switches": 96,
+          "wins": 5,
+          "losses": 7,
+          "utility": 0.38606452
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 826,
+          "switches": 560,
+          "wins": 156,
+          "losses": 26,
+          "utility": 0.83990549
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.85,
+      "margin": 0.05,
+      "value": 0.74284567,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 499,
+          "switches": 260,
+          "wins": 84,
+          "losses": 9,
+          "utility": 0.79279879
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1687,
+          "reads": 234,
+          "switches": 99,
+          "wins": 4,
+          "losses": 1,
+          "utility": 0.95320455
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 258,
+          "switches": 83,
+          "wins": 5,
+          "losses": 7,
+          "utility": 0.38606452
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1454,
+          "reads": 826,
+          "switches": 539,
+          "wins": 152,
+          "losses": 23,
+          "utility": 0.83931483
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.85,
+      "margin": 0.1,
+      "value": 0.74189155,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 499,
+          "switches": 228,
+          "wins": 80,
+          "losses": 5,
+          "utility": 0.79279879
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1687,
+          "reads": 234,
+          "switches": 69,
+          "wins": 4,
+          "losses": 1,
+          "utility": 0.95320455
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 258,
+          "switches": 54,
+          "wins": 3,
+          "losses": 6,
+          "utility": 0.38283871
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1453,
+          "reads": 826,
+          "switches": 475,
+          "wins": 146,
+          "losses": 18,
+          "utility": 0.83872416
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.85,
+      "margin": 0.15,
+      "value": 0.73998312,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 499,
+          "switches": 200,
+          "wins": 79,
+          "losses": 4,
+          "utility": 0.79279879
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 234,
+          "switches": 35,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.95206818
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 258,
+          "switches": 27,
+          "wins": 1,
+          "losses": 4,
+          "utility": 0.38283871
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1442,
+          "reads": 826,
+          "switches": 394,
+          "wins": 133,
+          "losses": 16,
+          "utility": 0.83222682
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.9,
+      "margin": 0,
+      "value": 0.73545223,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 535,
+          "reads": 550,
+          "switches": 308,
+          "wins": 85,
+          "losses": 19,
+          "utility": 0.77609682
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1689,
+          "reads": 402,
+          "switches": 189,
+          "wins": 9,
+          "losses": 4,
+          "utility": 0.95052273
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 128,
+          "reads": 278,
+          "switches": 134,
+          "wins": 7,
+          "losses": 11,
+          "utility": 0.37703226
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1457,
+          "reads": 950,
+          "switches": 642,
+          "wins": 161,
+          "losses": 29,
+          "utility": 0.83815712
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.9,
+      "margin": 0.025,
+      "value": 0.73928088,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 550,
+          "switches": 285,
+          "wins": 85,
+          "losses": 12,
+          "utility": 0.78668684
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1687,
+          "reads": 402,
+          "switches": 158,
+          "wins": 6,
+          "losses": 3,
+          "utility": 0.94938636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 278,
+          "switches": 100,
+          "wins": 5,
+          "losses": 7,
+          "utility": 0.38348387
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1456,
+          "reads": 950,
+          "switches": 617,
+          "wins": 159,
+          "losses": 28,
+          "utility": 0.83756645
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.9,
+      "margin": 0.05,
+      "value": 0.74026786,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 545,
+          "reads": 550,
+          "switches": 263,
+          "wins": 85,
+          "losses": 9,
+          "utility": 0.79122542
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1687,
+          "reads": 402,
+          "switches": 130,
+          "wins": 5,
+          "losses": 2,
+          "utility": 0.94938636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 278,
+          "switches": 85,
+          "wins": 5,
+          "losses": 7,
+          "utility": 0.38348387
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 950,
+          "switches": 591,
+          "wins": 155,
+          "losses": 25,
+          "utility": 0.83697578
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.9,
+      "margin": 0.1,
+      "value": 0.73908319,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 550,
+          "switches": 228,
+          "wins": 80,
+          "losses": 5,
+          "utility": 0.78971256
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1687,
+          "reads": 402,
+          "switches": 73,
+          "wins": 4,
+          "losses": 1,
+          "utility": 0.94938636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 278,
+          "switches": 54,
+          "wins": 3,
+          "losses": 6,
+          "utility": 0.38025806
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 950,
+          "switches": 494,
+          "wins": 148,
+          "losses": 18,
+          "utility": 0.83697578
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.9,
+      "margin": 0.15,
+      "value": 0.73687943,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 550,
+          "switches": 200,
+          "wins": 79,
+          "losses": 4,
+          "utility": 0.78971256
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 402,
+          "switches": 35,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.94825
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 278,
+          "switches": 27,
+          "wins": 1,
+          "losses": 4,
+          "utility": 0.38025806
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1442,
+          "reads": 950,
+          "switches": 394,
+          "wins": 133,
+          "losses": 16,
+          "utility": 0.82929711
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.95,
+      "margin": 0,
+      "value": 0.72918188,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 536,
+          "reads": 617,
+          "switches": 313,
+          "wins": 86,
+          "losses": 19,
+          "utility": 0.77355522
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 799,
+          "switches": 336,
+          "wins": 10,
+          "losses": 9,
+          "utility": 0.93922727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 128,
+          "reads": 306,
+          "switches": 138,
+          "wins": 7,
+          "losses": 11,
+          "utility": 0.37341935
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1453,
+          "reads": 1173,
+          "switches": 736,
+          "wins": 163,
+          "losses": 35,
+          "utility": 0.83052569
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.95,
+      "margin": 0.025,
+      "value": 0.73276312,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 617,
+          "switches": 286,
+          "wins": 85,
+          "losses": 12,
+          "utility": 0.78263238
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1686,
+          "reads": 799,
+          "switches": 232,
+          "wins": 7,
+          "losses": 5,
+          "utility": 0.93979545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 306,
+          "switches": 102,
+          "wins": 5,
+          "losses": 7,
+          "utility": 0.37987097
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1450,
+          "reads": 1173,
+          "switches": 684,
+          "wins": 159,
+          "losses": 34,
+          "utility": 0.82875369
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.95,
+      "margin": 0.05,
+      "value": 0.73448843,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 545,
+          "reads": 617,
+          "switches": 263,
+          "wins": 85,
+          "losses": 9,
+          "utility": 0.78717095
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1686,
+          "reads": 799,
+          "switches": 154,
+          "wins": 5,
+          "losses": 3,
+          "utility": 0.93979545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 306,
+          "switches": 85,
+          "wins": 5,
+          "losses": 7,
+          "utility": 0.37987097
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1454,
+          "reads": 1173,
+          "switches": 620,
+          "wins": 155,
+          "losses": 26,
+          "utility": 0.83111636
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.95,
+      "margin": 0.1,
+      "value": 0.73359348,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 617,
+          "switches": 228,
+          "wins": 80,
+          "losses": 5,
+          "utility": 0.78565809
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1687,
+          "reads": 799,
+          "switches": 73,
+          "wins": 4,
+          "losses": 1,
+          "utility": 0.94036364
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 306,
+          "switches": 54,
+          "wins": 3,
+          "losses": 6,
+          "utility": 0.37664516
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 1173,
+          "switches": 494,
+          "wins": 148,
+          "losses": 18,
+          "utility": 0.83170703
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 0.95,
+      "margin": 0.15,
+      "value": 0.73138972,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 617,
+          "switches": 200,
+          "wins": 79,
+          "losses": 4,
+          "utility": 0.78565809
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 799,
+          "switches": 35,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.93922727
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 306,
+          "switches": 27,
+          "wins": 1,
+          "losses": 4,
+          "utility": 0.37664516
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1442,
+          "reads": 1173,
+          "switches": 394,
+          "wins": 133,
+          "losses": 16,
+          "utility": 0.82402835
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 1.01,
+      "margin": 0,
+      "value": 0.71884994,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 536,
+          "reads": 661,
+          "switches": 313,
+          "wins": 86,
+          "losses": 19,
+          "utility": 0.77089259
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1680,
+          "reads": 1760,
+          "switches": 526,
+          "wins": 10,
+          "losses": 14,
+          "utility": 0.91454545
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 128,
+          "reads": 310,
+          "switches": 139,
+          "wins": 7,
+          "losses": 11,
+          "utility": 0.37290323
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1451,
+          "reads": 1693,
+          "switches": 863,
+          "wins": 163,
+          "losses": 37,
+          "utility": 0.81705848
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 1.01,
+      "margin": 0.025,
+      "value": 0.72329469,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 542,
+          "reads": 661,
+          "switches": 286,
+          "wins": 85,
+          "losses": 12,
+          "utility": 0.77996974
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 1760,
+          "switches": 243,
+          "wins": 7,
+          "losses": 6,
+          "utility": 0.91738636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 310,
+          "switches": 102,
+          "wins": 5,
+          "losses": 7,
+          "utility": 0.37935484
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1450,
+          "reads": 1693,
+          "switches": 708,
+          "wins": 159,
+          "losses": 34,
+          "utility": 0.81646781
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 1.01,
+      "margin": 0.05,
+      "value": 0.72516205,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 545,
+          "reads": 661,
+          "switches": 263,
+          "wins": 85,
+          "losses": 9,
+          "utility": 0.78450832
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1686,
+          "reads": 1760,
+          "switches": 154,
+          "wins": 5,
+          "losses": 3,
+          "utility": 0.91795455
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 130,
+          "reads": 310,
+          "switches": 85,
+          "wins": 5,
+          "losses": 7,
+          "utility": 0.37935484
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1454,
+          "reads": 1693,
+          "switches": 620,
+          "wins": 155,
+          "losses": 26,
+          "utility": 0.81883048
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 1.01,
+      "margin": 0.1,
+      "value": 0.72426709,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 661,
+          "switches": 228,
+          "wins": 80,
+          "losses": 5,
+          "utility": 0.78299546
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1687,
+          "reads": 1760,
+          "switches": 73,
+          "wins": 4,
+          "losses": 1,
+          "utility": 0.91852273
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 310,
+          "switches": 54,
+          "wins": 3,
+          "losses": 6,
+          "utility": 0.37612903
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1455,
+          "reads": 1693,
+          "switches": 494,
+          "wins": 148,
+          "losses": 18,
+          "utility": 0.81942115
+        }
+      }
+    },
+    {
+      "mode": "auto",
+      "cut": 1.01,
+      "margin": 0.15,
+      "value": 0.72206333,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "hits": 544,
+          "reads": 661,
+          "switches": 200,
+          "wins": 79,
+          "losses": 4,
+          "utility": 0.78299546
+        },
+        "ycbv": {
+          "n": 1760,
+          "hits": 1685,
+          "reads": 1760,
+          "switches": 35,
+          "wins": 1,
+          "losses": 0,
+          "utility": 0.91738636
+        },
+        "hope_val": {
+          "n": 310,
+          "hits": 129,
+          "reads": 310,
+          "switches": 27,
+          "wins": 1,
+          "losses": 4,
+          "utility": 0.37612903
+        },
+        "hb": {
+          "n": 1693,
+          "hits": 1442,
+          "reads": 1693,
+          "switches": 394,
+          "wins": 133,
+          "losses": 16,
+          "utility": 0.81174247
+        }
+      }
+    }
+  ],
+  "folds": {
+    "lmo": {
+      "train": [
+        "ycbv",
+        "hope_val",
+        "hb"
+      ],
+      "model": {
+        "mean": [
+          0.40774193,
+          0.74789051,
+          0.30729924,
+          1.00267,
+          0.63362052,
+          0.65657035,
+          0.62342706,
+          0.13529606,
+          0.47235745,
+          0.45611006,
+          0.11801428
+        ],
+        "scale": [
+          0.10172029,
+          0.49542941,
+          0.14642636,
+          0.60762897,
+          0.34640358,
+          0.32575094,
+          0.32668032,
+          0.22688793,
+          0.3141952,
+          0.30896983,
+          0.19357743
+        ],
+        "weights": [
+          [
+            1.58911201,
+            1.46145075
+          ],
+          [
+            0.65098406,
+            0.71058364
+          ],
+          [
+            0.3478639,
+            0.13900713
+          ],
+          [
+            1.1971951,
+            1.02816263
+          ],
+          [
+            0.15203395,
+            0.31296827
+          ],
+          [
+            0.24712684,
+            0.28144449
+          ],
+          [
+            0.02003354,
+            -0.02177075
+          ],
+          [
+            -0.04745582,
+            -0.01701476
+          ],
+          [
+            0.0384479,
+            -0.09350641
+          ],
+          [
+            -0.03643237,
+            0.07431442
+          ],
+          [
+            0.02347272,
+            0.03313545
+          ],
+          [
+            0.05222086,
+            0.24849357
+          ]
+        ]
+      },
+      "diagnostics": {
+        "brier": 0.151545,
+        "ece": 0.137949,
+        "bins": [
+          {
+            "index": 0,
+            "n": 22,
+            "hits": 4,
+            "mean_p": 0.079387
+          },
+          {
+            "index": 1,
+            "n": 63,
+            "hits": 17,
+            "mean_p": 0.155901
+          },
+          {
+            "index": 2,
+            "n": 58,
+            "hits": 17,
+            "mean_p": 0.247476
+          },
+          {
+            "index": 3,
+            "n": 73,
+            "hits": 39,
+            "mean_p": 0.345873
+          },
+          {
+            "index": 4,
+            "n": 48,
+            "hits": 29,
+            "mean_p": 0.449399
+          },
+          {
+            "index": 5,
+            "n": 51,
+            "hits": 40,
+            "mean_p": 0.554463
+          },
+          {
+            "index": 6,
+            "n": 81,
+            "hits": 73,
+            "mean_p": 0.654325
+          },
+          {
+            "index": 7,
+            "n": 76,
+            "hits": 74,
+            "mean_p": 0.752451
+          },
+          {
+            "index": 8,
+            "n": 86,
+            "hits": 81,
+            "mean_p": 0.854918
+          },
+          {
+            "index": 9,
+            "n": 103,
+            "hits": 99,
+            "mean_p": 0.94259
+          }
+        ]
+      }
+    },
+    "ycbv": {
+      "train": [
+        "lmo",
+        "hope_val",
+        "hb"
+      ],
+      "model": {
+        "mean": [
+          0.34724962,
+          0.93732169,
+          0.22139921,
+          1.03906107,
+          0.68022196,
+          0.68327634,
+          0.63136673,
+          0.16442805,
+          0.50687806,
+          0.48038082,
+          0.14600993
+        ],
+        "scale": [
+          0.08498173,
+          0.56541976,
+          0.10469513,
+          0.62078376,
+          0.35874121,
+          0.34918628,
+          0.35213995,
+          0.28811651,
+          0.3485972,
+          0.33938619,
+          0.25832873
+        ],
+        "weights": [
+          [
+            0.88422023,
+            0.7202978
+          ],
+          [
+            0.23714495,
+            0.35159227
+          ],
+          [
+            0.71981148,
+            0.34511737
+          ],
+          [
+            0.83270239,
+            0.84958441
+          ],
+          [
+            0.1609487,
+            0.37460215
+          ],
+          [
+            0.19066624,
+            0.49656267
+          ],
+          [
+            -0.16029718,
+            -0.0112362
+          ],
+          [
+            -0.06516012,
+            0.02983625
+          ],
+          [
+            0.26046296,
+            -0.09324132
+          ],
+          [
+            -0.00801365,
+            -0.04689324
+          ],
+          [
+            0.04461336,
+            -0.00705267
+          ],
+          [
+            0.13281314,
+            0.45718188
+          ]
+        ]
+      },
+      "diagnostics": {
+        "brier": 0.031818,
+        "ece": 0.064849,
+        "bins": [
+          {
+            "index": 3,
+            "n": 3,
+            "hits": 3,
+            "mean_p": 0.378341
+          },
+          {
+            "index": 4,
+            "n": 8,
+            "hits": 5,
+            "mean_p": 0.464745
+          },
+          {
+            "index": 5,
+            "n": 20,
+            "hits": 16,
+            "mean_p": 0.546927
+          },
+          {
+            "index": 6,
+            "n": 38,
+            "hits": 33,
+            "mean_p": 0.657573
+          },
+          {
+            "index": 7,
+            "n": 128,
+            "hits": 116,
+            "mean_p": 0.755608
+          },
+          {
+            "index": 8,
+            "n": 362,
+            "hits": 350,
+            "mean_p": 0.861045
+          },
+          {
+            "index": 9,
+            "n": 1201,
+            "hits": 1190,
+            "mean_p": 0.957261
+          }
+        ]
+      }
+    },
+    "hope_val": {
+      "train": [
+        "lmo",
+        "ycbv",
+        "hb"
+      ],
+      "model": {
+        "mean": [
+          0.4039639,
+          0.91032408,
+          0.30351405,
+          1.08006997,
+          0.69233626,
+          0.66687038,
+          0.61275965,
+          0.17522017,
+          0.52319708,
+          0.49441552,
+          0.15386839
+        ],
+        "scale": [
+          0.10987996,
+          0.57021461,
+          0.15137145,
+          0.61350449,
+          0.33259129,
+          0.33321464,
+          0.33101534,
+          0.29407883,
+          0.32876451,
+          0.31771836,
+          0.26254189
+        ],
+        "weights": [
+          [
+            2.41593926,
+            2.1326604
+          ],
+          [
+            0.72960013,
+            0.82619442
+          ],
+          [
+            0.48802978,
+            0.16395177
+          ],
+          [
+            1.06320805,
+            0.94291773
+          ],
+          [
+            0.06044255,
+            0.2848815
+          ],
+          [
+            0.10025857,
+            0.44818046
+          ],
+          [
+            -0.17977067,
+            -0.06179931
+          ],
+          [
+            0.0387547,
+            0.09543067
+          ],
+          [
+            0.31752222,
+            -0.08999784
+          ],
+          [
+            -0.00124052,
+            -0.02763233
+          ],
+          [
+            0.04916156,
+            0.03253563
+          ],
+          [
+            0.2542729,
+            0.47801532
+          ]
+        ]
+      },
+      "diagnostics": {
+        "brier": 0.269912,
+        "ece": 0.233928,
+        "bins": [
+          {
+            "index": 1,
+            "n": 3,
+            "hits": 0,
+            "mean_p": 0.174624
+          },
+          {
+            "index": 2,
+            "n": 4,
+            "hits": 1,
+            "mean_p": 0.274697
+          },
+          {
+            "index": 3,
+            "n": 14,
+            "hits": 3,
+            "mean_p": 0.360936
+          },
+          {
+            "index": 4,
+            "n": 35,
+            "hits": 9,
+            "mean_p": 0.456495
+          },
+          {
+            "index": 5,
+            "n": 64,
+            "hits": 16,
+            "mean_p": 0.554009
+          },
+          {
+            "index": 6,
+            "n": 59,
+            "hits": 24,
+            "mean_p": 0.646877
+          },
+          {
+            "index": 7,
+            "n": 54,
+            "hits": 27,
+            "mean_p": 0.753723
+          },
+          {
+            "index": 8,
+            "n": 50,
+            "hits": 31,
+            "mean_p": 0.849555
+          },
+          {
+            "index": 9,
+            "n": 27,
+            "hits": 21,
+            "mean_p": 0.928278
+          }
+        ]
+      }
+    },
+    "hb": {
+      "train": [
+        "lmo",
+        "ycbv",
+        "hope_val"
+      ],
+      "model": {
+        "mean": [
+          0.38147157,
+          0.78679458,
+          0.27483959,
+          0.9448373,
+          0.62368919,
+          0.65038593,
+          0.59823328,
+          0.17296835,
+          0.45236509,
+          0.42885699,
+          0.15082459
+        ],
+        "scale": [
+          0.10492527,
+          0.52643463,
+          0.14444458,
+          0.57602862,
+          0.35967058,
+          0.35124262,
+          0.35067548,
+          0.28184694,
+          0.3312157,
+          0.32013374,
+          0.25015325
+        ],
+        "weights": [
+          [
+            1.38575327,
+            1.08943745
+          ],
+          [
+            0.6341476,
+            0.6527925
+          ],
+          [
+            0.65476678,
+            0.29925093
+          ],
+          [
+            1.14397537,
+            1.12187078
+          ],
+          [
+            0.10551936,
+            0.24188051
+          ],
+          [
+            0.0860552,
+            0.51502149
+          ],
+          [
+            -0.19963954,
+            -0.03373744
+          ],
+          [
+            -0.10506377,
+            0.06670296
+          ],
+          [
+            0.22331711,
+            -0.06941438
+          ],
+          [
+            -0.02196774,
+            -0.06442225
+          ],
+          [
+            0.08518425,
+            -0.01824492
+          ],
+          [
+            0.16865445,
+            0.49331702
+          ]
+        ]
+      },
+      "diagnostics": {
+        "brier": 0.117097,
+        "ece": 0.041336,
+        "bins": [
+          {
+            "index": 0,
+            "n": 27,
+            "hits": 5,
+            "mean_p": 0.06647
+          },
+          {
+            "index": 1,
+            "n": 50,
+            "hits": 14,
+            "mean_p": 0.153975
+          },
+          {
+            "index": 2,
+            "n": 84,
+            "hits": 25,
+            "mean_p": 0.250804
+          },
+          {
+            "index": 3,
+            "n": 93,
+            "hits": 49,
+            "mean_p": 0.356812
+          },
+          {
+            "index": 4,
+            "n": 94,
+            "hits": 48,
+            "mean_p": 0.45024
+          },
+          {
+            "index": 5,
+            "n": 106,
+            "hits": 63,
+            "mean_p": 0.549724
+          },
+          {
+            "index": 6,
+            "n": 134,
+            "hits": 91,
+            "mean_p": 0.659214
+          },
+          {
+            "index": 7,
+            "n": 150,
+            "hits": 119,
+            "mean_p": 0.749363
+          },
+          {
+            "index": 8,
+            "n": 230,
+            "hits": 204,
+            "mean_p": 0.854984
+          },
+          {
+            "index": 9,
+            "n": 725,
+            "hits": 712,
+            "mean_p": 0.963166
+          }
+        ]
+      }
+    }
+  },
+  "selected": {
+    "mode": "hybrid",
+    "cut": 0.5,
+    "margin": 0.1
+  },
+  "model": {
+    "mean": [
+      0.38510675,
+      0.84558272,
+      0.27676302,
+      1.01665959,
+      0.65746698,
+      0.66427575,
+      0.61644668,
+      0.16197816,
+      0.48869942,
+      0.46494085,
+      0.1421793
+    ],
+    "scale": [
+      0.10364139,
+      0.54613076,
+      0.14221131,
+      0.60676581,
+      0.35075413,
+      0.34024556,
+      0.34054503,
+      0.27451019,
+      0.33209049,
+      0.32270849,
+      0.24316704
+    ],
+    "weights": [
+      [
+        1.52068163,
+        1.32897631
+      ],
+      [
+        0.56164898,
+        0.64944213
+      ],
+      [
+        0.59468785,
+        0.26767851
+      ],
+      [
+        1.12141262,
+        1.03960146
+      ],
+      [
+        0.12029568,
+        0.30970818
+      ],
+      [
+        0.15913608,
+        0.4369792
+      ],
+      [
+        -0.13495735,
+        -0.03575395
+      ],
+      [
+        -0.06974908,
+        0.02828601
+      ],
+      [
+        0.21078476,
+        -0.08509257
+      ],
+      [
+        -0.01618937,
+        -0.01161015
+      ],
+      [
+        0.06204311,
+        0.01478356
+      ],
+      [
+        0.14319381,
+        0.42454602
+      ]
+    ]
+  },
+  "regularization": 0.01,
+  "sources": {
+    "confidence.py": "f63c9fac6a1fe4d27d251c9b1777db5f4d3a2dc0b263e4a7488d709958f26a7d",
+    "transfer.py": "721a0a27cf1a673ec366518329e87e7435636e6d138d049249581b12aa5b8c6a",
+    "texture.py": "1f3ba432e73dcaba864e8a0c024c13db50b70ed1aa95558be257f339a199e130",
+    "point.py": "f6b174a164507ebb0a4ed3e24fe9ffef1e25a1904edd8966b8562ec55efed65d",
+    "point_rgb.py": "2df9e2d8e0b67eb0e0d202dda3c8e9f28704954208b965d40ea237e096bd4da6",
+    "retrieval.py": "7852caa4c744b76521b4023b4bfc71fbe0f3269331c7f858eca3c97b720355e4",
+    "encode.py": "cee1c8b2234770f99dc2f4d5ffd28fca4a2b9f12b5b819d9f11130b9fa9e3c9e"
+  },
+  "holdout": {
+    "repo": "bop-benchmark/tless",
+    "revision": "5fd309a04476a842d93abfb584fba9ee7caecdf1",
+    "file": "tless_test_primesense_bop19.zip",
+    "bytes": 825276992,
+    "sha256": "1a18f6bbfb5ac4ced8529f7a35225adfed88c0f62ef38067933e2b541ef1d00b",
+    "license_tag": "cc-by-4.0"
+  },
+  "development": {
+    "lmo": "bed17e6bd1afa8b1381241c07885fadd803bd989050826bd2213a64f4db54803",
+    "ycbv": "881805499430e492aed5c0732d8d2f18d5ea4d66124c04b52f9d6ae1638d35ba",
+    "hope_val": "3efd108af77d97bdc0e4656ac5f2a49c5d09fc463d7b37b190e299850b0e21e6",
+    "hb": "b5c218361f754bdcf72f40de364ab7298c135ce8bd16920d0133ecfa63278b67"
+  },
+  "cost": 0.04
+}
