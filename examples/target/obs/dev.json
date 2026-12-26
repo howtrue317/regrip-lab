@@ -1,0 +1,11 @@
+{
+  "split": "dev",
+  "views": [
+    0,
+    180,
+    -90,
+    90
+  ],
+  "layouts": 320,
+  "sha256": "de9638fdf35b7f2e898084cfde8b85ad1ce0db1590e8d35a21ec562ef8d2667f"
+}

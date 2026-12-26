@@ -1,0 +1,11 @@
+{
+  "split": "test",
+  "views": [
+    0,
+    180,
+    -90,
+    90
+  ],
+  "layouts": 1200,
+  "sha256": "cfdbb77c18ff9dd735a97d1bf594dc7e2a1e9073e2c66b7f6ea0d3d0bf1d953d"
+}

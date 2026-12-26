@@ -1,0 +1,11 @@
+{
+  "split": "train",
+  "views": [
+    0,
+    180,
+    -90,
+    90
+  ],
+  "layouts": 2400,
+  "sha256": "5599ff29b6fd9c0e3a8f6573ae3cd8cd73f18f95d49ed7f50e6f3725ca4dd199"
+}
