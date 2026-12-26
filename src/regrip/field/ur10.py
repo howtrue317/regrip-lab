@@ -106,4 +106,57 @@ def features(signals):
     q = x[:, :, 0]
     last = q[:, -1]
     jaw = np.column_stack([last, last**2])
-    return {"jaw": jaw}
+    vel = np.diff(q, axis=1)
+    delta = q[:, -1] - q[:, 0]
+    # Settling near the end, as opposed to a continuing or reversing closure.
+    trend = np.column_stack(
+        [
+            q[:, 0],
+            delta**2,
+            q[:, 12] - q[:, 0],
+            q[:, -1] - q[:, 18],
+            np.max(q, axis=1) - last,
+            vel.std(1),
+            np.abs(vel[:, -6:]).mean(1),
+        ]
+    )
+    error = x[:, :, 1] - q
+    lag = np.column_stack(
+        [
+            error[:, -1],
+            error[:, -6:].mean(1),
+            error.max(1),
+            error.min(1),
+            error.std(1),
+            np.abs(error).mean(1),
+            error[:, -6:].mean(1) - error[:, :6].mean(1),
+        ]
+    )
+    motion = np.column_stack(
+        [
+            np.linalg.norm(x[:, -1, 2:4], axis=1),
+            x[:, -1, 4],
+            np.linalg.norm(np.diff(x[:, :, 2:], axis=1), axis=2).sum(axis=1),
+        ]
+    )
+    # A short travel trace and a dimensionless test of whether the fingers stalled.
+    windows = np.diff(q[:, ::4], axis=1)
+    speed = np.abs(vel)
+    settle = np.column_stack(
+        [
+            delta,
+            np.ptp(q[:, -6:], axis=1),
+            speed[:, -6:].sum(1) / (speed.sum(1) + 1e-6),
+            np.mean(speed[:, -6:] < 0.001, axis=1),
+        ]
+    )
+    return {
+        "jaw": jaw,
+        "jaw_motion": np.column_stack([jaw, trend]),
+        "jaw_tracking": np.column_stack([jaw, lag]),
+        "tracking_only": lag,
+        "closure": np.column_stack([jaw, trend, lag]),
+        "closure_arm": np.column_stack([jaw, trend, lag, motion]),
+        "window": np.column_stack([jaw, windows, windows**2]),
+        "settle": np.column_stack([jaw, settle, settle**2]),
+    }
