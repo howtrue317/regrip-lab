@@ -1,0 +1,21 @@
+# Targeted recovery · prospective design
+
+The v0.2 checkpoint is `3c6a973`. This plan predates the v0.3 outcome runs. Later entries in [the lab log](LOG.md) explain changes, negative runs and selection. This is a custom manipulation and retrieval study.
+
+## Decision problem
+
+* Three individually movable blocks, one destination and one missed probe. Fork the same MuJoCo integration state three times to vary the requested block. The only changing policy input is the requested material color (an RGB swatch). The first image, calibration, 20 × 6 gripper trace, remaining time and gravity stay fixed. Reuse the original Fetch servo, at most one extra pickup and the strict placement test.
+* Primary outcome is **clean placement**. Lift the requested object >50 mm, release it, stay within 24 mm of the goal in the last five samples with steps <2 mm. From the fork, incur no other lift >50 mm or horizontal neighbor displacement >20 mm. Also log ordinary placement, wrong lifts, disturbance and distance separately. Save action, trigger, view used and both directions of disagreement per query.
+* Hold fixed within a layout, vary across layouts. Balance a near-color pair vs separated hues and a short visual barrier vs clear foreground. No input can contain object pose, mask ID, seed, query index or outcome. Only training and post-hoc audit may access simulator labels. Ground-truth centering is an extra physics diagnostic.
+* Compare unconditioned v0.2, prompt-aware color and learned single-view controls, an unconditional extra view, and a conditional read. Add a matched-cost routing control. Count requested observations even if discarded. This is reading a simulated sensor bank, with no wrist-motion or latency model.
+* Train and tune on dedicated seeds only. Use a separate development set for policy and threshold selection. Start the primary test **after** recording weights, thresholds and method code in Git. Test on 1,200 new layouts × three prompts. Cluster the paired bootstrap by layout within the four strata (4,000 draws). Report all results including regressions. Camera requests are a second endpoint. Do not pool scores with v0.2.
+* Evaluate additional tasks separately, including robustness to prior contact or repeated picks if practical. Document their own protocol before evaluation. Do not use them to select a replacement primary model.
+
+## Offline image challenge
+
+Use OpenCV color descriptors and frozen DINOv2-S/14 on the [pinned BOP archives](../../src/regrip/target/bop.json). Keep data and feature banks local. Provide **annotated** visible regions to all methods. There is no detector evaluation, real control, or BOP leaderboard claim.
+
+* LM-O `test_bop19` is a single sequence used only for development. YCB-Video `test_bop19` and HOPE `test_realsense` are external checks. For LM-O reserve the first 25 available frames, for YCB-Video the first 10 per sequence, for HOPE the entire separate validation partition. Take a single largest-visible-fraction reference per object ID from the reserved set, breaking ties by visible area then chronological order. Never query a reference frame.
+* Sort remaining frame IDs in each sequence and pair the first half to the second half without reuse (drop the last unpaired frame). For HOPE these are repeated captures under lighting changes, not viewpoint shifts. Use all visible proposals ≥100 pixels. Require at least three first-frame proposals, ask for each distinct object ID in the first frame that has a reference, accept any matching instance. No second-frame presence check when creating queries.
+* Recognition returns one proposal from either the first or the requested second frame, without ground-truth tracking. Rank the anonymized candidates using only image similarity to the reference. Evaluate first-only, always inspect and uncertainty-gated alternatives. Score accuracy and additional frame requests, track rescues and regressions. Duplicates are valid same-class matches. Frames and queries in one scene are correlated.
+* Choose rules on LM-O only, then freeze before scoring YCB-Video and HOPE. Image encoding and integrity checks may run beforehand. Also measure the effect of retaining rectangular crop backgrounds. This is a separate experiment from the simulation, sharing the question of when an additional observation is useful.
