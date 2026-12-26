@@ -1,0 +1,102 @@
+{
+  "cluttered_grasp": {
+    "repo": "benudavis/cluttered_grasp",
+    "revision": "34dd23d7147a51e36694aedcdf0f44638e0a99f2",
+    "license": "apache-2.0",
+    "kind": "dataset",
+    "files": {
+      "meta/info.json": {
+        "bytes": 8154,
+        "sha256": "8b1cf34bd0b41e8e5f9c1386e1c34b6e2d37e33fb4dc5df5bad9fb8287613805"
+      },
+      "data/chunk-000/file-000.parquet": {
+        "bytes": 14222419,
+        "sha256": "2d590fc370724493fd1571d128598ea777196735e2d8280a0372e3387bfa32d4"
+      },
+      "data/chunk-000/file-001.parquet": {
+        "bytes": 44209,
+        "sha256": "18562968c3e51939a7763daf35d06d95ee5c9e2d4b47b101c3bffe80b45d61ef"
+      },
+      "data/chunk-000/file-002.parquet": {
+        "bytes": 4459441,
+        "sha256": "5e5c9cc60183f2f2193ea8822aa5f533b5787e57917e620d1a49d29b7c72a0ab"
+      },
+      "data/chunk-000/file-003.parquet": {
+        "bytes": 3512106,
+        "sha256": "fee1700e1351519c80848ab4591032dbff5d3f84ff1d11a7e599650e1837056c"
+      },
+      "data/chunk-000/file-004.parquet": {
+        "bytes": 5212933,
+        "sha256": "b2d575e5bcbb2714a7d179c618b16502945dd86bb1dfdb18ede3e94699c9410c"
+      }
+    }
+  },
+  "ur5-train": {
+    "repo": "paulpacaud/ur5fail_train_dataset",
+    "revision": "1681389a407e3e035c7d6972586d895134a2b016",
+    "license": "apache-2.0",
+    "kind": "dataset",
+    "files": {
+      "metadata_execution.jsonl": {
+        "bytes": 426875,
+        "sha256": "6122228cc4f0e08afcfa9db97b358308377f5ad08d6d42b5abcf58ff218ddc45"
+      },
+      "records.tar.gz": {
+        "bytes": 242735836,
+        "sha256": "85656b7fc4f7f1567e170cadb2f25bc33d3908d3e492a0c92098469599f981e3"
+      }
+    }
+  },
+  "ur5-val": {
+    "repo": "paulpacaud/ur5fail_val_dataset",
+    "revision": "64578afc8d7e1cb6233aa2a698dd4e0444f4f499",
+    "license": "apache-2.0",
+    "kind": "dataset",
+    "files": {
+      "metadata_execution.jsonl": {
+        "bytes": 24002,
+        "sha256": "1fa492b5501f21c89252132825aff28a7cd39605f1bbbdeb89d2d8275d50e937"
+      },
+      "records.tar.gz": {
+        "bytes": 13206109,
+        "sha256": "1533cf3bd28b9a843dc59243ad0f9622e8ac2527392a9accea95858c206f7826"
+      }
+    }
+  },
+  "ur5-test": {
+    "repo": "paulpacaud/ur5fail_test_dataset",
+    "revision": "fedfcb3346b92f6a2bfeb14dc254635c9a5013f1",
+    "license": "apache-2.0",
+    "kind": "dataset",
+    "files": {
+      "metadata_execution.jsonl": {
+        "bytes": 102667,
+        "sha256": "541953393c7b8a2d1448360f5ac0f4a3902dafb64fe4ff0e74fb956f760e3030"
+      },
+      "records.tar.gz": {
+        "bytes": 54848824,
+        "sha256": "ef56f7b0c4e196a758a8571ee24acafba5f27043102b55e25d32f423d79f45e1"
+      }
+    }
+  },
+  "dinov2-small": {
+    "repo": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "license": "apache-2.0",
+    "kind": "model",
+    "files": {
+      "config.json": {
+        "bytes": 547,
+        "sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d"
+      },
+      "preprocessor_config.json": {
+        "bytes": 436,
+        "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828"
+      },
+      "model.safetensors": {
+        "bytes": 88249960,
+        "sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+      }
+    }
+  }
+}
