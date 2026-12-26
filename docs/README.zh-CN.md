@@ -1,19 +1,71 @@
 <h1 align="center">ReGrip Lab</h1>
 
-<p align="center"><strong>机械臂抓偏了，下一次该往哪里移？</strong><br>
-用 MuJoCo 重放同一次试抓，比较固定动作、连续几何纠偏和学习残差。</p>
+<p align="center"><strong>多物体操作与主动视觉恢复</strong><br>
+机械臂抓空了，怎样找准指定物体？什么时候值得再看一眼？</p>
 
 <p align="center">
-  <a href="https://howtrue317.github.io/regrip-lab/experiments.html"><strong>在线演示 · 浏览 4,800 项测试 ↗</strong></a> ·
+  <a href="https://howtrue317.github.io/regrip-lab/targets.html"><strong>在线演示 · 播放与逐条复盘 ↗</strong></a> ·
   <a href="../README.md">English</a> ·
-  <a href="PROTOCOL.md">实验设计</a> ·
-  <a href="REPRODUCE.md">复现指南</a> ·
-  <a href="../results/factor/factor.csv">逐条结果</a>
+  <a href="target/README.md">复现指南</a> ·
+  <a href="target/LOG.md">实验日志</a> ·
+  <a href="../results/target">逐条记录</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/howtrue317/regrip-lab/actions/workflows/checks.yml"><img src="https://github.com/howtrue317/regrip-lab/actions/workflows/checks.yml/badge.svg?branch=main" alt="GitHub Actions 自动化测试"></a>
 </p>
+
+**第一次抓空后，只能重试一次。** 给 Fetch 机械臂一张色卡，它要从多个物块中抓起指定目标，放到距目标点 24 毫米以内，同时避免误抬或推走邻物。在遮挡方向会变化的 MuJoCo 连续操作测试中，按需补拍让两件都放好的任务从 **416/480 提升到 473/480**。
+
+[![四物体对照。左边按预测面积判断，误碰邻物。右边结合不确定性补看背面和侧面，把紫色目标放到距目标点 1.3 毫米的位置。点击播放。](media/targets/four.png)](https://howtrue317.github.io/regrip-lab/targets.html#clip-four)
+
+[播放四物体对照](https://howtrue317.github.io/regrip-lab/targets.html#clip-four) · [连续放好两件](https://howtrue317.github.io/regrip-lab/targets.html#clip-sequence) · [看补拍造成的退步](https://howtrue317.github.io/regrip-lab/targets.html#clip-loss) · [自己换色卡](https://howtrue317.github.io/regrip-lab/targets.html#case-8030921-0)
+
+## 什么情况下值得补拍？
+
+| 独立仿真测试 | 对照 | 开发集选出的策略 | 额外读帧 | 配对提升与 95% 区间 |
+|---|---:|---:|---:|---|
+| [三物体，指定一件](../results/target/test.json) | 正面 3,384 / 3,600 | **3,571 / 3,600** | 497 | +5.19 个百分点 [+4.50, +5.94] |
+| [连续两件，中途不重置](../results/target/chain/test.json) | 正面 416 / 480 | **473 / 480** | 960 次抓取多读 170 帧 | +11.88 个百分点 [+9.38, +14.58] |
+| [四种宽度，两处遮挡](../results/target/four/test.json) | 原规则 2,320 / 2,400 | **2,385 / 2,400** | 873，原规则 483 | +2.71 个百分点 [+2.13, +3.33] |
+
+**只改变指令，保持物理状态一致。** [12,625 参数的卷积网络](../src/regrip/target/segment.py)利用色卡和 64 × 64 RGB 图分割目标、邻物和背景。[几何投影](../src/regrip/target/policy.py)给出连续 XY 纠偏量。三物体和四物体实验中，每次换色卡都恢复到同一次试抓后的状态，统计区间按整个布局重采样。连续操作则保留第一件放下后的物理状态，即使第一次失败也继续执行。
+
+**先排除单纯换机位带来的收益。** 三物体实验中，补拍救回 191 次，新增 4 次失败。同预算随机补拍只完成 3,415 条。由于挡板只在前方，固定 −90° 相机能完成 **3,600/3,600**。当挡板方向随任务变化，固定侧面完成 421/480，按需补拍达到 473/480。最多看三路的备选方案完成 **479/480**，代价是多读 330 帧。[查看六种策略](https://howtrue317.github.io/regrip-lab/targets.html#sequence)。
+
+**用误差估计判断何时再看。** 学习位置修正量虽然降低了中位误差，却使开发集放置率下降。最终保留几何动作，用预测的不确定性比较视角。四物体开发集的 11 次失败中，原面积规则有 8 次没有补拍。加入不确定性判断并允许第三视角后，独立测试多挽回 65 次，新增失败为零。[剩余 15 次失败](https://howtrue317.github.io/regrip-lab/targets.html#four-fail)均可逐条回看。每次读四路相机可完成 2,399/2,400，需额外读取 7,200 帧。
+
+**控制额外读帧数。** 在[事后对照](target/BUDGET.md)中，固定新策略的 667 次第二视角，仅把 206 次第三视角随机分配。4,000 次重排平均成功 2,348.54 条。新规则在相同的 873 次额外读帧下完成了 2,385 条。[组件消融与同预算对照](../results/target/budget.json)。
+
+## 真实图像中也有效吗？
+
+结合 [DINOv2-S/14](https://github.com/facebookresearch/dinov2) 和 [OpenCV](https://github.com/opencv/opencv)，在 [BOP 公开数据](https://bop.felk.cvut.cz/datasets/)上做两种离线评测。一种从标注好的候选区域中选出目标，另一种只给一张带掩码的参考图，在完整查询图里直接找点。这里只验证视觉定位，机械臂操作结果均来自仿真。
+
+* HomebrewedDB 整图找点从 1,330 命中提升至 1,432/1,693。同一规则在 **YCB-V 和 HOPE 分别少命中 7 次和 6 次**。[对照最初四套数据](https://howtrue317.github.io/regrip-lab/targets.html#external)。
+* 在这四套数据上交叉验证置信度判据，再用独立的 **T-LESS** 测试。额外读帧从 1,722 降至 437，**减少 74.62%**。2,018 条指令的命中数从 1,519 到 1,520，区间跨过零。每多读一帧扣 0.04 分时，单帧总分仍最高。[试调成本](https://howtrue317.github.io/regrip-lab/targets.html#transfer) · [第五套实验设计](target/TRANSFER.md) · [测试结果](../results/target/point/tless.json)。
+
+## 本地运行
+
+建议使用 Python 3.12，在仓库根目录运行。前四条命令使用随仓库提供的数据，无需 GPU 或外部图像。
+
+```bash
+python -m pip install -e ".[dev]"
+regrip target demo --simulate        # 同一物理状态下，对比两次纠偏
+regrip target four                   # 重跑四物体遮挡案例
+regrip verify                        # 核对全部版本及统计结果
+regrip target sequence               # 连续两次放置，需要离屏 OpenGL
+```
+
+[完整复现指南](target/README.md) · [中文实验解读](target/NOTES.zh-CN.md) · [开源项目和数据来源](../THIRD_PARTY.md) · [原单物体实验](https://howtrue317.github.io/regrip-lab/experiments.html)
+
+首次抓空由脚本设置，底层控制器固定，相机已标定，策略在有限机位中选择。物体编号、真实分割掩码和物体坐标只用于生成任务、监督或判分。Apple M5 单线程下，按需补拍的平均决策耗时为 **1.27 毫秒**，固定双帧为 2.24 毫秒。[三轮计时](../results/target/timing/report.json)从内存中的图像开始，未计相机采集与机械臂运动。
+
+---
+
+## 历史版本
+
+<details>
+<summary><strong>v0.2 · 外观变化与按需补拍</strong></summary>
 
 **单帧策略在 4,800 项仿真测试中成功放置 4,683 次。** 首版卷积网络成功 3,990 次。新版从 83.13% 提升到 **97.56%**，配对提升 **14.44 个百分点**，95% 区间为 +12.75 至 +16.15。测试包含 600 个新位置，每个位置切换 8 种条件。统计时每个位置的 8 条结果一起抽样。
 
@@ -47,13 +99,16 @@ regrip factor test --workers 4         # 用 CPU 重跑配对抓放
 regrip second test                    # 单独复测按需补拍
 ```
 
-## 初版实验 · v0.1
+</details>
 
-以下保留原有红色方块实验与独立的种子划分。[打开旧版演示](https://howtrue317.github.io/regrip-lab/)。
+<details>
+<summary><strong>v0.1 · 单物体重抓与相机标定</strong></summary>
 
-[![相同试抓下的两次重放。左边按固定步长重抓失败，右边同时修正两个方向后成功放置。](media/replay.gif)](https://howtrue317.github.io/regrip-lab/#demo-510005)
+以下保留原有红色方块实验与独立的种子划分。[打开旧版演示](https://howtrue317.github.io/regrip-lab/index.html)。
 
-**同一次试抓，只能再抓一次。** 左边沿 X 负方向移动 51 mm，方块最后离目标 **305.0 mm**。右边同时修正 X 和 Y，最终误差 **7.7 mm**。这个场景只用连续几何也能成功，误差为 3.3 mm。[播放 510005](https://howtrue317.github.io/regrip-lab/#demo-510005) · [查看六种策略的决策记录](media/replay.json)
+[![相同试抓下的两次重放。左边按固定步长重抓失败，右边同时修正两个方向后成功放置。](media/replay.gif)](https://howtrue317.github.io/regrip-lab/index.html#demo-510005)
+
+**同一次试抓，只能再抓一次。** 左边沿 X 负方向移动 51 mm，方块最后离目标 **305.0 mm**。右边同时修正 X 和 Y，最终误差 **7.7 mm**。这个场景只用连续几何也能成功，误差为 3.3 mm。[播放 510005](https://howtrue317.github.io/regrip-lab/index.html#demo-510005) · [查看六种策略的决策记录](media/replay.json)
 
 在同时改变视角、摩擦、方块颜色和初始定位误差的 600 个新场景中，连续几何加学习残差成功放置 **591/600（98.50%）**。其中，直接搬运会失败的场景有 500 个，最终挽回了 **491/500（98.20%）**。前者是总体放置成功率，后者是针对默认动作会失败的场景计算的恢复率。
 
@@ -85,22 +140,22 @@ regrip second test                    # 单独复测按需补拍
 
 [![残差改变了 11 个场景的结果，9 个由失败变成功，2 个由成功变失败。横轴为最终误差，虚线是 24 毫米阈值。](media/changes-zh.svg)](../results/audit.csv)
 
-[筛选全部 1,200 个复测场景](https://howtrue317.github.io/regrip-lab/) · [配对统计](../results/audit.json) · [从 CSV 重绘此图](../scripts/plot_changes.py)
+[筛选全部 1,200 个复测场景](https://howtrue317.github.io/regrip-lab/index.html) · [配对统计](../results/audit.json) · [从 CSV 重绘此图](../scripts/plot_changes.py)
 
 ## 一次挽回，一次修正过度
 
 下面两段视频的左边都只用几何，右边加上学习残差。点击画面可以播放对应轨迹，并查看该场景下的相机输入和决策。
 
-| [挽回成功 · 510129 ↗](https://howtrue317.github.io/regrip-lab/#demo-510129) | [修正过度 · 410200 ↗](https://howtrue317.github.io/regrip-lab/#demo-410200) |
+| [挽回成功 · 510129 ↗](https://howtrue317.github.io/regrip-lab/index.html#demo-510129) | [修正过度 · 410200 ↗](https://howtrue317.github.io/regrip-lab/index.html#demo-410200) |
 |:--|:--|
-| [![原本放偏，修正后成功](media/residual-510129.png)](https://howtrue317.github.io/regrip-lab/#demo-510129) | [![原本能放好，修正后失败](media/residual-410200.png)](https://howtrue317.github.io/regrip-lab/#demo-410200) |
+| [![原本放偏，修正后成功](media/residual-510129.png)](https://howtrue317.github.io/regrip-lab/index.html#demo-510129) | [![原本能放好，修正后失败](media/residual-410200.png)](https://howtrue317.github.io/regrip-lab/index.html#demo-410200) |
 | 误差 **27.1 → 3.7 mm** · [决策日志](media/residual-510129.json) | 误差 **2.8 → 26.7 mm** · [决策日志](media/residual-410200.json) |
 
 判定成功需要曾经抬起方块超过 50 mm，最后连续五个控制步保持松爪、方块中心距目标不超过 24 mm，且相邻控制步位移小于 2 mm。
 
 ## 本地复现
 
-**零安装体验**　打开[交互报告](https://howtrue317.github.io/regrip-lab/)或下载仓库后双击 `docs/index.html`。视频、1,200 张决策画面和实验结果都已嵌入，离线可用。
+**零安装体验**　打开[交互报告](https://howtrue317.github.io/regrip-lab/index.html)或下载仓库后双击 `docs/index.html`。视频、1,200 张决策画面和实验结果都已嵌入，离线可用。
 
 **在 CPU 上复核**　推荐 Python 3.12。仓库已附带[观测、标签和模型权重](../examples/)，可以直接校验数据、重新推理和运行测试。以下命令适用于 macOS 和 Linux 的常用终端。
 
@@ -174,6 +229,8 @@ regrip export-h5 --count 6 --out runs/episodes.h5
 
 ## 适用范围与开源来源
 
-实验为单方块桌面仿真。首抓提议来自带噪声的仿真真值，工作台高度已知，场景中只有一个待抓物块，底层动作由脚本执行。结果只适用于本实验的采样和评分规则。尚未验证真机控制、多物体、开放类别识别和语言条件控制。
+v0.1 使用单方块桌面仿真。首抓提议来自带噪声的仿真真值，工作台高度已知，场景中只有一个待抓物块，底层动作由脚本执行。结果只适用于本实验的采样和评分规则。尚未验证真机控制、多物体、开放类别识别和语言条件控制。
+
+</details>
 
 项目基于 [Gymnasium-Robotics](https://github.com/Farama-Foundation/Gymnasium-Robotics) 的 FetchPickAndPlace 环境扩展，使用 [MuJoCo](https://github.com/google-deepmind/mujoco) 与 [PyTorch](https://github.com/pytorch/pytorch)。[MIT 许可](../LICENSE) · [第三方资产说明](../THIRD_PARTY.md) · [测试用例](../tests/)

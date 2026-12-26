@@ -2,6 +2,7 @@
 const { chromium } = require("playwright");
 const { pathToFileURL } = require("node:url");
 const path = require("node:path");
+const fs = require("node:fs/promises");
 const assert = require("node:assert/strict");
 (async () => {
   const browser = await chromium.launch({
@@ -55,6 +56,33 @@ const assert = require("node:assert/strict");
         () => Array.from(document.querySelectorAll("#sensors .cell-image")).length === 4,
       );
       if ([390, 1400].includes(width)) await screen("inspect");
+      for (const [kind, seed, count] of [
+        ["scene", 8030921, 1],
+        ["mission", 8060056, 2],
+        ["four", 8080150, 3],
+      ]) {
+        const link = page.locator("#" + kind + "Download");
+        const command = await page.locator("#" + kind + "Command").textContent();
+        const url = await link.getAttribute("href");
+        const entry = JSON.parse(decodeURIComponent(url.split(",")[1]));
+        assert.equal(entry.seed, seed);
+        assert.equal(entry.command, command);
+        if (kind === "scene") assert.equal(entry.active.miss_mm.toFixed(1), "3.4");
+        if (kind === "four") assert.equal(entry.outcomes.revised.read_angles.length, count);
+        if (kind === "mission") assert.equal(entry.outcomes.active.picks.length, count);
+        if (width === widths[0]) {
+          await page.locator("#" + kind + "Export summary").click();
+          const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
+          assert.deepEqual(JSON.parse(await fs.readFile(await download.path(), "utf8")), entry);
+          assert.match(download.suggestedFilename(), new RegExp(seed));
+          await page.locator("#" + kind + "Export summary").click();
+        }
+      }
+      await page.locator('a[href="#case-losses"]').click();
+      await page.waitForFunction(() => document.getElementById("filter").value === "losses");
+      assert.equal(await page.locator("#position").textContent(), "1 / 4");
+      await page.locator("#clipLink").click();
+      await page.waitForFunction(() => document.getElementById("seed").value === "8030921");
       const audit = await page.evaluate(() => {
         let checked = 0,
           bad = 0;
@@ -152,6 +180,10 @@ const assert = require("node:assert/strict");
         assert.equal(await page.locator("#fCount").textContent(), "1 / " + total);
         assert.equal(await page.locator("#fNext").isDisabled(), total === "1");
       }
+      await page.locator('a[href="#four-fail"]').click();
+      await page.waitForFunction(() => document.getElementById("fFilter").value === "fail");
+      assert.equal(await page.locator("#fCount").textContent(), "1 / 15");
+      await page.locator("#fFilter").selectOption("all");
       await page.locator("#fNext").click();
       assert.match(page.url(), /#four-8080000-1$/);
       await page.locator("#fPrev").click();

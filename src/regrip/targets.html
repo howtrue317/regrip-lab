@@ -184,6 +184,10 @@ nav,.brand,.links{flex-wrap:nowrap}
 @media(max-width:1150px) and (min-width:901px){#fViews{font-size:11px}}
 @media(max-width:575px){.top .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}#fViews{font-size:11px;gap:4px}#fViews>div{padding:6px 2px}}
 @media(max-width:389px){#fViews{grid-template-columns:1fr 1fr;font-size:12px}#fViews>div{padding:6px}#rankCost>div{padding:5px;font-size:12px}#rankCost small{font-size:11px}}
+.export{margin-top:14px;padding-top:11px;border-top:1px solid var(--line);border-radius:0}
+.export code{font:13px/1.6 var(--mono);display:block;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;padding:10px 12px;border-radius:8px;background:#f1f5f6;color:var(--ink);margin:10px 0}
+.toc{display:none}
+@media(max-width:900px){.toc{display:flex;gap:7px 14px;flex-wrap:wrap;padding:0 0 18px;font-size:13px}.toc a{color:#91ead7}}
 </style>
 </head>
 <body>
@@ -207,10 +211,10 @@ REGRIP <span>LAB</span><small>v0.3</small></a>
 <div class="clipline"><span id="clipNote" aria-live="polite"></span><a id="clipLink" href="#inspect">查看样本 ↓</a></div>
 </div></div>
 <div class="strip">
-<div><b>191 / 4</b><span>补拍救回 191 次，也让原本成功的 4 次变成失败。</span></div>
+<div><b>191 / 4</b><span>补拍救回 191 次，也让原本成功的 <a href="#case-losses">4 次变成失败</a>。</span></div>
 <div><b>13.81%</b><span>497 次额外读帧。两路每次都读，能再多成功 7 次。</span></div>
 <div><b>473 / 480</b><span>连续放好两件，场景中途不重置。遮挡方向在任务间变化。</span></div>
-</div></div></header>
+</div><div class="toc" aria-label="跳转到实验"><a href="#budget">补拍成本</a><a href="#sequence">连续放置</a><a href="#four">四物体</a><a href="#external">真实图像</a><a href="#transfer">T-LESS</a><a href="#evidence">复现</a></div></div></header>
 <main class="wrap">
 <section id="inspect">
 <div class="section-head">
@@ -235,6 +239,9 @@ REGRIP <span>LAB</span><small>v0.3</small></a>
 <div class="legend"><span><i class="dot" style="--c:#6de3c4"></i>正确分割</span><span><i class="dot" style="--c:#feac53"></i>误选</span><span><i class="dot" style="--c:#a58ffc"></i>漏选</span></div>
 <p class="note" style="margin-top:11px">左图为 64 × 64 RGB，右图叠加预测与仿真标注的差异。未调用的相机只供复盘。色卡是物体的材料色，渲染亮度会变化。</p>
 <div class="linkrow row"><a id="caseLink" href="#">此指令的链接 ↗</a><a href="https://github.com/howtrue317/regrip-lab/blob/main/results/target/test_branches.csv">动作日志 ↗</a></div>
+<details class="export" id="sceneExport"><summary>复现此样本 · 保存记录</summary>
+<code id="sceneCommand"></code>
+<div class="row"><a id="sceneDownload" download>保存样本 JSON ↓</a><a href="https://github.com/howtrue317/regrip-lab/blob/main/docs/target/README.md">安装与运行 ↗</a></div></details>
 </div>
 <div class="deck">
 <div class="spread"><span class="smallcaps">TOP VIEW · 轨迹俯视图</span><span class="micro mono" id="stepNow"></span></div>
@@ -291,6 +298,9 @@ REGRIP <span>LAB</span><small>v0.3</small></a>
 <div class="stagebar" id="colors"></div>
 <div class="tablewrap"><table id="missionTable"><thead><tr><th>策略</th><th>第 1 件</th><th>第 2 件</th><th>邻物位移</th></tr></thead><tbody id="missionRows"></tbody></table></div>
 <p id="missionCaption" class="note"></p>
+<details class="export" id="missionExport"><summary>复现此样本 · 保存记录</summary>
+<code id="missionCommand"></code>
+<div class="row"><a id="missionDownload" download>保存样本 JSON ↓</a><a href="https://github.com/howtrue317/regrip-lab/blob/main/docs/target/README.md">安装与运行 ↗</a></div></details>
 </article></div></section>
 <section id="four">
 <div class="section-head"><div class="step">04 &nbsp; / &nbsp; Four-object transfer</div>
@@ -303,7 +313,10 @@ REGRIP <span>LAB</span><small>v0.3</small></a>
 <div class="tablewrap"><table><thead><tr><th>策略</th><th>无干扰放置</th><th>干扰邻物</th><th>额外读帧</th></tr></thead><tbody id="fourStats"></tbody></table></div>
 <p class="note">每组 2,400 条指令。相比原规则，新规则从 96.67% 提高到 <strong>99.38%</strong>，提升 2.71 个百分点，按布局分层配对的 95% 区间为 +2.13 至 +3.33。每件都能放好的布局从 522 增至 585 个。</p>
 <div class="divider"></div>
-<p class="alert">仍有 15 次失败，其中 10 次落点超出容差，3 次未抬起，1 次抬错，1 次碰动邻物。每次都读四路可再净增 14 次成功，需多读 6,327 帧。</p>
+<p class="alert">仍有 <a href="#four-fail">15 次失败</a>，其中 10 次落点超出容差，3 次未抬起，1 次抬错，1 次碰动邻物。每次都读四路可再净增 14 次成功，需多读 6,327 帧。</p>
+<details id="ablation"><summary>给相同的相机预算，随机多看能追上吗？</summary>
+<p>事后复算。保留新规则的 667 次第二视角，只把 206 次第三视角在这些指令中随机分配。4,000 次重排平均放好 2,348.54 件，中间 95% 落在 2,342 至 2,355 件。新规则完成 2,385 件。同样的 873 次读帧，若第三路取近侧，则完成 2,376 件。</p>
+<p>这里固定已有动作，估算相机分配带来的差异。随机重排范围与按布局计算的置信区间含义不同。<a href="https://github.com/howtrue317/regrip-lab/blob/main/results/target/budget.json">查看全部对照 ↗</a></p></details>
 <div class="linkrow row"><a href="#clip-four">播放四物体对照 ↑</a><a href="https://github.com/howtrue317/regrip-lab/blob/main/results/target/four/test.csv">动作明细 ↗</a></div>
 </article>
 <article class="card">
@@ -321,6 +334,9 @@ REGRIP <span>LAB</span><small>v0.3</small></a>
 <div class="tablewrap"><table><thead><tr><th>策略</th><th>选用</th><th>落点偏差</th><th>邻物位移</th><th>结果</th></tr></thead><tbody id="fRows"></tbody></table></div>
 <p class="note" id="fScene"></p>
 <details><summary>读图提示</summary><p>下方数值分别是分割出的目标像素数与模型估计的不确定性分数。分数只用于排序与触发补拍，不能当作真实毫米误差。色卡下方的宽度是评测标注，策略只能读取当前色卡与已调用的相机。淡化的未读画面只供事后对照。</p></details>
+<details class="export" id="fourExport"><summary>复现此样本 · 保存记录</summary>
+<code id="fourCommand"></code>
+<div class="row"><a id="fourDownload" download>保存样本 JSON ↓</a><a href="https://github.com/howtrue317/regrip-lab/blob/main/docs/target/README.md">安装与运行 ↗</a></div></details>
 </article>
 </div></section>
 <section id="external">
@@ -411,6 +427,18 @@ const controls=[["color","按颜色筛选"],["single","正面单帧"],["random",
 $("sim").innerHTML=controls.map(([key,label])=>{
  const s=stat[key];return row([label,fmt(s.clean)+" / 3,600",s.wrong,fmt(s.reads)],key==="active"?"mark":"");
 }).join("");
+const angles=[0,180,-90,90];
+const verdicts=["ok","no_lift","miss","disturbed","wrong_lift","held","unstable"];
+function publish(kind,slug,command,details){
+ const entry={version:"0.3.0",experiment:kind,command,
+  viewer:"https://howtrue317.github.io/regrip-lab/targets.html#"+slug,
+  units:"Distances in mm. Angles in degrees. Rounded for display. Query index starts at zero.",
+  ...details};
+ $(kind+"Command").textContent=command;
+ const a=$(kind+"Download");
+ a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(entry,null,2)+"\n");
+ a.download="regrip-"+slug+".json";
+}
 const items=data.items;
 let index=0,list=[],tick=0,clock=0,walk;
 const swatch=hex=>'<span class="sw" style="background:#'+hex+'"></span>';
@@ -458,6 +486,12 @@ function showScene(i,change=true){
  $("scrub").value=106;
  const slug="case-"+seed+"-"+q;
  $("caseLink").href="#"+slug;
+ const trial=k=>({angle:angles[k],clean:!!r[5][k][0],reason:verdicts[r[5][k][3]],
+     action_mm:r[5][k].slice(4),miss_mm:r[5][k][1],neighbor_mm:r[5][k][2]});
+ publish("scene",slug,"regrip target demo --seed "+seed+" --object "+(q+1)+" --simulate",{
+   seed,query:q,swatch:"#"+r[0],read_angles:r[7]?[0,angles[r[7]]]:[0],
+   predicted_pixels:r[2].slice(0,2),audit_visible_pixels:r[4].slice(0,2),
+   single:trial(0),active:trial(r[8])});
  if(change)tag(slug);
  paint();
 }
@@ -592,6 +626,14 @@ function showMission(i,change=true){
  }).join("");
  function cell(r){return '<span class="'+(r[2]?"score-bad":"score-good")+'">'+names[r[2]]+"</span>"}
  $("missionRows").innerHTML=item[3].map((vals,j)=>row([roleNames[j],cell(vals[2]),cell(vals[3]),vals[1].toFixed(1)+" mm"],j===2?"mark":"")).join("");
+ publish("mission",slug,"regrip target sequence --seed "+(8060000+i),{
+   seed:8060000+i,screen:item[0],swatches:["#"+item[1],"#"+item[2]],
+   outcomes:Object.fromEntries(roles.map((k,j)=>{
+    const [success,shift,...picks]=item[3][j];
+    return [k,{success:!!success,neighbor_mm:shift,
+      picks:picks.map(([path,choice,outcome,miss])=>({read_angles:path.split("-").map(n=>angles[n]),
+       angle:angles[choice],reason:verdicts[outcome],miss_mm:miss}))}];
+   }))});
  $("missionCaption").textContent="挡板方向 "+item[0]+"°。按需补拍组"+(m[0]?"完成两次放置。":"未完成整条任务。")+"邻物位移是第三件物体在整条轨迹中的最大水平偏移。";
  if(change)tag(slug)
 }
@@ -641,6 +683,13 @@ function showFour(i,change=true){
   const k=r[5+b][0],v=views[k],verdict='<span class="'+(v[2]?"score-bad":"score-good")+'">'+names[v[2]]+"</span>";
   return row([b===1?"新规则":b===0?"原规则":"读四路",steps[k],v[3].toFixed(1)+" mm",v[4].toFixed(1)+" mm",verdict],b===1?"mark":"");
  }).join("");
+ publish("four",slug,"regrip target four --seed "+seed+" --object "+(j+1),{
+   seed,query:j,swatch:"#"+r[0],width_mm:[34,42,50,58][j],screens:r.slice(1,3),
+   outcomes:Object.fromEntries(["original","revised","sweep"].map((m,b)=>{
+    const [k,route]=r[5+b],v=views[k];
+    return [m,{read_angles:route.split("-").map(n=>angles[n]),angle:angles[k],
+       pixel_count:v[0],uncertainty:v[1],reason:verdicts[v[2]],miss_mm:v[3],neighbor_mm:v[4]}];
+   }))});
  $("fScene").textContent="挡板朝向 "+r[1]+"° 和 "+r[2]+"°，"+(r[3]?"包含一对近色物块。":"各物块色相分开。")+"每个布局分别指定四个目标，每次从相同状态开始。";
  if(change)tag(slug);
 }
@@ -691,10 +740,14 @@ function go(){
   $("inspect").scrollIntoView();
  }else if((match=h.match(/^chain-(8060\d{3})$/))){
   showMission(Number(match[1])-8060000,false);$("sequence").scrollIntoView();
+ }else if(h==="four-fail"||h==="four-wins"){
+  $("fFilter").value=h.slice(5);fList=fourSubset();showFour(fList[0],false);$("four").scrollIntoView();
+ }else if(h==="case-losses"){
+  $("filter").value="losses";list=results();showScene(list[0],false);$("inspect").scrollIntoView();
  }else if((match=h.match(/^four-(8080\d{3})-([0123])$/))){
   showFour((Number(match[1])-8080000)*4+Number(match[2]),false);$("four").scrollIntoView();
  }else if((match=h.match(/^clip-([a-z]+)$/))&&Object.prototype.hasOwnProperty.call(cards,match[1])){
-  clip(match[1]);$("top").scrollIntoView()
+  clip(match[1]);$(innerWidth<901?"clipTabs":"top").scrollIntoView()
  }
 }
 clip("rescue");showScene(921*3,false);showMission(56,false);showFour(601,false);price(40);budget(55);field("point");playback();

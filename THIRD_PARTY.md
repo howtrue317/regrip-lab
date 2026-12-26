@@ -27,3 +27,21 @@ The [download manifest](src/regrip/field/sources.json) pins the upstream commits
 | [Meta AI · DINOv2 Small](https://huggingface.co/facebook/dinov2-small) | Frozen vision encoder for the UR5-Fail readouts | Apache-2.0 |
 
 The experiment uses [Hugging Face Transformers](https://github.com/huggingface/transformers) and [safetensors](https://github.com/huggingface/safetensors) to load a local pinned vision model. [Apache Arrow](https://arrow.apache.org/) reads the telemetry. All new camera examples, segmentation labels and silent videos under `examples/` and `docs/media/` were generated with the same simulated Fetch robot as the initial release.
+
+## External visual experiments in v0.3
+
+The multi-object simulator builds fresh in-memory MuJoCo specifications at runtime from the installed Gymnasium-Robotics Fetch environment. The object and baffle layouts, numeric training examples, compact networks, rendered images and comparison films in the target study were produced by this project. The optional [browser test](scripts/check_targets.cjs) uses [Playwright](https://github.com/microsoft/playwright) with Chromium or an existing Chrome executable.
+
+We use the [BOP benchmark datasets](https://bop.felk.cvut.cz/datasets/) in their [public data format](https://github.com/thodan/bop_toolkit/blob/master/docs/bop_datasets_format.md). The source cards and credited projects below identify the individual upstream collections. The labels in the final column reproduce the terms indicated on the linked source cards. Consult the publishers for applicable dataset and asset terms.
+
+| Collection or project | Archive or role in this study | Source license tag |
+|---|---|---|
+| [Occlusion LINEMOD · LM-O](https://huggingface.co/datasets/bop-benchmark/lmo) | `lmo_test_bop19.zip`, development | CC BY-SA 4.0 |
+| [YCB-Video](https://huggingface.co/datasets/bop-benchmark/ycbv) | `ycbv_test_bop19.zip`, transfer and subsequent confidence development | MIT |
+| [HOPE](https://github.com/swtyree/hope-dataset) · [BOP archive](https://huggingface.co/datasets/bop-benchmark/hope) | `hope_val_realsense.zip` only for scoring, leave-one-scene-out references | CC BY-SA 4.0 |
+| [HomebrewedDB](https://huggingface.co/datasets/bop-benchmark/hb) | `hb_val_primesense.zip`, separate groups of frames for retrieval and pointing | CC0 1.0 |
+| [T-LESS](https://huggingface.co/datasets/bop-benchmark/tless) | `tless_test_primesense_bop19.zip`, final industrial-object transfer | CC BY 4.0 |
+| [Meta AI DINOv2](https://github.com/facebookresearch/dinov2) · [Small checkpoint](https://huggingface.co/facebook/dinov2-small) | Frozen image and patch descriptors via Transformers and safetensors | Apache-2.0 |
+| [OpenCV](https://github.com/opencv/opencv) | Color conversion, histograms, backprojection, filtering and image decoding | Apache-2.0 |
+
+The [four-collection manifest](src/regrip/target/bop.json), [T-LESS manifest](src/regrip/target/texture.py) and [DINOv2 manifest](src/regrip/field/sources.json) contain exact revisions, byte lengths and file hashes. The unused HOPE test source remains listed to document why validation data were used. Source ZIPs, BOP images and masks, model downloads and token caches stay outside version control. Published research records contain identifiers, point and similarity predictions, derived counts, scoring flags, fitted calibration parameters and checksums for reproducibility. The custom experiments have no official BOP ranking. The repository license covers this project's own contributions.

@@ -279,3 +279,56 @@ def test_live_four_replay(policy):
             c, lambda a: cam.observe(c, azimuth_offset=a), policy, logs, 150, 1, "revised"
         )
     assert path == "0-1-3" and cue.view == 3 and s.clean
+
+
+def test_budget_diagnostics_are_conditioned_on_locked_views():
+    from regrip.target import budget
+
+    reports, first, extra2, extra3, old, second, count = budget.setup_four(OUT)
+    assert not (old & ~second).any()
+    assert len(first) == 2400 and second.sum() == 667 and count == 206
+    assert first.sum() + extra2[old].sum() == reports["original"]["clean"]
+    assert reports["guard_near"]["reads"] == reports["revised"]["reads"] == 873
+    expected = first.sum() + extra2[second].sum() + count * extra3[second].mean()
+    saved = json.loads((OUT / "budget.json").read_text())["random_allocations"][
+        "keep_revised_second"
+    ]
+    assert expected == pytest.approx(saved["expectation"], abs=1e-5)
+
+
+def test_interleaved_cpu_schedule():
+    from collections import Counter
+
+    from regrip.target import timing
+
+    n = 12
+    schedule = list(timing.schedule(n))
+    assert len(schedule) == n * len(timing.MODES) * timing.REPEATS
+    assert len(set((rep, idx, m) for rep, idx, _, m in schedule)) == len(schedule)
+    for rep in range(timing.REPEATS):
+        counts = Counter((pos, mode) for r, _, pos, mode in schedule if r == rep)
+        assert len(counts) == 9 and set(counts.values()) == {n // 3}
+
+
+def test_demo_rejects_invalid_user_ids_before_running_a_policy():
+    from regrip.target.commands import demo
+    from regrip.target.four_live import demo as four_demo
+
+    with pytest.raises(ValueError, match="object 1 to 3"):
+        demo(8030000, 4)
+    with pytest.raises(ValueError, match="object 1 to 4"):
+        four_demo(8080600, 1)
+
+
+def test_offline_page_contains_release_and_deep_links():
+    import re
+
+    page = Path("docs/targets.html").read_text()
+    assert "@@TARGETS@@" not in page
+    assert all(f'id="{k}Export"' in page for k in ("scene", "mission", "four"))
+    assert set(re.findall(r'<script[^>]*src="([^"]+)"', page)) == set()
+    for doc in (Path("README.md"), Path("docs/README.zh-CN.md")):
+        body = doc.read_text()
+        for fragment in ("clip-four", "clip-sequence", "clip-loss", "four-fail", "transfer"):
+            assert f"targets.html#{fragment}" in body
+        assert (doc.parent / re.search(r"\]\(([^()]*media/targets/four\.png)\)", body)[1]).exists()

@@ -1,19 +1,71 @@
 <h1 align="center">ReGrip Lab</h1>
 
-<p align="center"><strong>When a robot misses a grasp, where should it try again?</strong><br>
-A paired MuJoCo benchmark for visual grasp recovery with a Fetch arm.</p>
+<p align="center"><strong>Multi-object manipulation and active visual recovery</strong><br>
+Which object should the arm retry, and when should it look again?</p>
 
 <p align="center">
-  <a href="https://howtrue317.github.io/regrip-lab/experiments.html"><strong>Interactive demo · 4,800 trials ↗</strong></a> ·
-  <a href="docs/README.zh-CN.md"><strong>中文说明</strong></a> ·
-  <a href="docs/PROTOCOL.md">Protocol</a> ·
-  <a href="docs/REPRODUCE.md">Reproduce</a> ·
-  <a href="results/factor/factor.csv">Trial log</a>
+  <a href="https://howtrue317.github.io/regrip-lab/targets.html"><strong>Open the interactive demo ↗</strong></a> ·
+  <a href="docs/README.zh-CN.md">中文说明</a> ·
+  <a href="docs/target/README.md">Reproduce v0.3</a> ·
+  <a href="docs/target/LOG.md">Experiment log</a> ·
+  <a href="results/target">Decision records</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/howtrue317/regrip-lab/actions/workflows/checks.yml"><img src="https://github.com/howtrue317/regrip-lab/actions/workflows/checks.yml/badge.svg?branch=main" alt="GitHub Actions CPU checks"></a>
 </p>
+
+**One missed grasp, one retry.** The Fetch arm gets a color swatch and a 64 × 64 RGB frame. It must lift the requested block, place it within 24 mm of a goal and leave its neighbors undisturbed. When a screen can block any side of the table, requesting another view raises two-pick mission success from **416 to 473 out of 480** in MuJoCo.
+
+[![Four blocks on the same table. With a pixel-count trigger the gripper disturbs another block. With the uncertainty trigger it selects a side view and places the purple target 1.3 mm from the goal. Click to play.](docs/media/targets/four.png)](https://howtrue317.github.io/regrip-lab/targets.html#clip-four)
+
+[Play the four-object comparison](https://howtrue317.github.io/regrip-lab/targets.html#clip-four) · [Watch two consecutive picks](https://howtrue317.github.io/regrip-lab/targets.html#clip-sequence) · [See a regression](https://howtrue317.github.io/regrip-lab/targets.html#clip-loss) · [Change the target](https://howtrue317.github.io/regrip-lab/targets.html#case-8030921-0)
+
+## What makes a second look useful?
+
+| Held-out simulation | Comparison | Selected policy | Extra frames | Paired change, 95% interval |
+|---|---:|---:|---:|---|
+| [Three objects, one request](results/target/test.json) | Front 3,384 / 3,600 | **3,571 / 3,600** | 497 | +5.19 pp [+4.50, +5.94] |
+| [Two picks without a reset](results/target/chain/test.json) | Front 416 / 480 | **473 / 480** | 170 over 960 picks | +11.88 pp [+9.38, +14.58] |
+| [Four widths, two screens](results/target/four/test.json) | Previous gate 2,320 / 2,400 | **2,385 / 2,400** | 873 vs 483 | +2.71 pp [+2.13, +3.33] |
+
+**Change the prompt while holding physics fixed.** A [12,625-parameter CNN](src/regrip/target/segment.py) segments target, neighbors and background. A [calibrated projection](src/regrip/target/policy.py) converts the estimate to an XY retry. Each swatch starts from the same post-probe state. Scoring uses the full motion. Resampling keeps all prompts for each layout together. In the two-pick task the second pick starts where the first ended, even after failure.
+
+**Separate camera placement from camera selection.** In the first test, selective reads recover 191 instructions and break 4. Random selection at the same budget gets 3,415. A fixed −90° camera gets **3,600/3,600** because the baffle can only appear in front. With changing obstruction, that same mount gets 421/480 missions. A three-view alternative gets **479/480** at 330 extra reads. [Compare the policies](https://howtrue317.github.io/regrip-lab/targets.html#sequence).
+
+**Use error estimates to decide when to look.** A learned XY correction hurt development placement despite a lower median error. Keep the geometric action and use predicted uncertainty to rank views. With four objects the original area threshold skipped 8 of 11 development failures. The revised policy also checks uncertainty and can request a third view. It recovers 65 test cases with zero new failures. [All 15 remaining misses](https://howtrue317.github.io/regrip-lab/targets.html#four-fail) are inspectable. A four-camera sweep gets 2,399/2,400 at 7,200 extra reads.
+
+**Hold the sensor budget fixed.** In a [post-hoc check](docs/target/BUDGET.md), keep the same 667 second views and reassign only the 206 third views at random. Across 4,000 assignments the average is 2,348.54 clean placements. Choosing when to escalate yields 2,385 with the same 873 extra reads. [Ablations and draws](results/target/budget.json).
+
+## Do the visual decisions transfer?
+
+Use [DINOv2-S/14](https://github.com/facebookresearch/dinov2) and [OpenCV](https://github.com/opencv/opencv) on [BOP images](https://bop.felk.cvut.cz/datasets/). Compare ranking annotated regions with pointing into a full RGB frame given one masked reference. These offline tasks measure visual recognition. The manipulation results above are simulation only.
+
+* On HomebrewedDB, full-frame hits rise from 1,330 to 1,432/1,693. The same rule **loses 7 hits on YCB-V and 6 on HOPE**. [Compare all four initial collections](https://howtrue317.github.io/regrip-lab/targets.html#external).
+* Fit confidence on those four collections and test once on **T-LESS**. Extra reads drop **74.62%** (1,722 → 437) with 1,519 → 1,520 hits out of 2,018. The paired interval includes zero. The one-frame control still wins at our assumed cost of 0.04 per extra frame. [Explore costs](https://howtrue317.github.io/regrip-lab/targets.html#transfer) · [Fifth-collection protocol](docs/target/TRANSFER.md) · [Results](results/target/point/tless.json).
+
+## Run locally
+
+Use Python 3.12 from the repository root. The demo and checks use included observations. No GPU or external image download is required.
+
+```bash
+python -m pip install -e ".[dev]"
+regrip target demo --simulate        # same physical checkpoint, two actions
+regrip target four                   # replay a high-uncertainty four-object case
+regrip verify                        # check all releases and rebuild the statistics
+regrip target sequence               # two live picks, needs offscreen OpenGL
+```
+
+[Installation and full replay](docs/target/README.md) · [How the experiments changed](docs/target/LOG.md) · [Source projects and data](THIRD_PARTY.md) · [Earlier single-object demo](https://howtrue317.github.io/regrip-lab/experiments.html)
+
+The scripted probe keeps the gripper open to induce a miss. The arm uses a fixed servo, known camera calibration and a small set of fixed views. The policy gets no object identifier, ground-truth mask or target position. Frame counts exclude acquisition delays and robot motion. In [32,400 single-thread CPU calls](results/target/timing/report.json) on an Apple M5, selective sensing averages **1.27 ms** per decision vs 2.24 ms for always reading both views. The timer starts with the images in memory.
+
+---
+
+## Earlier releases
+
+<details>
+<summary><strong>v0.2 · Appearance shifts and selective observations</strong></summary>
 
 **4,683 successful placements in 4,800 paired MuJoCo trials.** The first CNN finished 3,990. The new single-frame policy gained **14.44 percentage points** (83.13% → 97.56%, paired 95% interval +12.75 to +16.15). We used 600 new positions, each under eight conditions. All eight outcomes for one position travel together during resampling.
 
@@ -47,13 +99,16 @@ regrip factor test --workers 4          # Run the paired physics comparisons on 
 regrip second test                     # Evaluate the optional opposite camera
 ```
 
-## Original benchmark · v0.1
+</details>
 
-The following results use the earlier red-block protocol and its own seed partitions. [Open the original explorer](https://howtrue317.github.io/regrip-lab/).
+<details>
+<summary><strong>v0.1 · Single-object recovery and calibration</strong></summary>
 
-[![Two Fetch arms replay the same pickup. A fixed X offset misses. The continuous XY correction places the cube.](docs/media/replay.gif)](https://howtrue317.github.io/regrip-lab/#demo-510005)
+The following results use the earlier red-block protocol and its own seed partitions. [Open the original explorer](https://howtrue317.github.io/regrip-lab/index.html).
 
-**Same checkpoint, one retry.** The left arm moves 51 mm along −X and misses the target by **305.0 mm**. The right arm corrects both axes and finishes **7.7 mm** from the target. Geometry alone also succeeds here, at 3.3 mm. [Watch seed 510005](https://howtrue317.github.io/regrip-lab/#demo-510005) · [Inspect the six policies](docs/media/replay.json)
+[![Two Fetch arms replay the same pickup. A fixed X offset misses. The continuous XY correction places the cube.](docs/media/replay.gif)](https://howtrue317.github.io/regrip-lab/index.html#demo-510005)
+
+**Same checkpoint, one retry.** The left arm moves 51 mm along −X and misses the target by **305.0 mm**. The right arm corrects both axes and finishes **7.7 mm** from the target. Geometry alone also succeeds here, at 3.3 mm. [Watch seed 510005](https://howtrue317.github.io/regrip-lab/index.html#demo-510005) · [Inspect the six policies](docs/media/replay.json)
 
 On **600 new scenes** with changes in viewpoint, friction, color and pickup error, calibrated geometry with a learned residual placed **591/600 cubes (98.50%)**. Of the 500 scenes where continuing the original carry would have failed, it recovered **491 (98.20%)**. Both rates describe this single-cube simulation.
 
@@ -85,22 +140,22 @@ Each policy makes one decision after the same 31-step probe. The two evaluation 
 
 [![All 11 decisions where the residual changed the binary outcome, plotted by final distance. Nine improved and two regressed.](docs/media/changes-en.svg)](results/audit.csv)
 
-[Inspect all 1,200 scenes](https://howtrue317.github.io/regrip-lab/) · [Paired statistics](results/audit.json) · [Regenerate this chart](scripts/plot_changes.py)
+[Inspect all 1,200 scenes](https://howtrue317.github.io/regrip-lab/index.html) · [Paired statistics](results/audit.json) · [Regenerate this chart](scripts/plot_changes.py)
 
 ## See the residual help and hurt
 
 Both clips compare geometry alone on the left with the same geometry plus the residual on the right. Click a frame to open its replay and decision record.
 
-| [Recovered · seed 510129 ↗](https://howtrue317.github.io/regrip-lab/#demo-510129) | [Regressed · seed 410200 ↗](https://howtrue317.github.io/regrip-lab/#demo-410200) |
+| [Recovered · seed 510129 ↗](https://howtrue317.github.io/regrip-lab/index.html#demo-510129) | [Regressed · seed 410200 ↗](https://howtrue317.github.io/regrip-lab/index.html#demo-410200) |
 |:--|:--|
-| [![A missed placement becomes a success](docs/media/residual-510129.png)](https://howtrue317.github.io/regrip-lab/#demo-510129) | [![A good placement becomes a miss](docs/media/residual-410200.png)](https://howtrue317.github.io/regrip-lab/#demo-410200) |
+| [![A missed placement becomes a success](docs/media/residual-510129.png)](https://howtrue317.github.io/regrip-lab/index.html#demo-510129) | [![A good placement becomes a miss](docs/media/residual-410200.png)](https://howtrue317.github.io/regrip-lab/index.html#demo-410200) |
 | **27.1 → 3.7 mm** · [Decision log](docs/media/residual-510129.json) | **2.8 → 26.7 mm** · [Decision log](docs/media/residual-410200.json) |
 
 A successful episode requires a lift above 50 mm. During the last five control steps the gripper must be open, the cube must stay within 24 mm of the goal, and its displacement between consecutive steps must stay below 2 mm.
 
 ## Reproduce the results
 
-**In a browser** · [Launch the explorer](https://howtrue317.github.io/regrip-lab/) or open `docs/index.html` from a checkout. The self-contained Chinese report embeds the three videos, decision frames and score tables.
+**In a browser** · [Launch the explorer](https://howtrue317.github.io/regrip-lab/index.html) or open `docs/index.html` from a checkout. The self-contained Chinese report embeds the three videos, decision frames and score tables.
 
 **On CPU** · Python 3.12, a POSIX shell and the bundled [data and numeric weights](examples/) are enough to check the release and rescore the learned models. No GPU, API key or training run is required.
 
@@ -172,6 +227,8 @@ regrip export-h5 --count 6 --out runs/episodes.h5
 
 ## Scope and attribution
 
-The initial pick proposal comes from a noisy simulator pose. The table height is known, the scene contains one box and low-level motion is scripted. Results apply to this balanced simulation protocol. Hardware, cluttered scenes, general object recognition and language-conditioned control remain untested.
+In v0.1 the initial pick proposal comes from a noisy simulator pose. The table height is known, the scene contains one box and low-level motion is scripted. Results apply to this balanced simulation protocol. Hardware, cluttered scenes, general object recognition and language-conditioned control remain untested.
+
+</details>
 
 ReGrip Lab extends [Gymnasium-Robotics](https://github.com/Farama-Foundation/Gymnasium-Robotics) FetchPickAndPlace in [MuJoCo](https://github.com/google-deepmind/mujoco) with [PyTorch](https://github.com/pytorch/pytorch) models. [MIT license](LICENSE) · [Upstream assets and notices](THIRD_PARTY.md) · [Tests](tests/)
