@@ -1,0 +1,10 @@
+{
+  "split": "train",
+  "probes": 2400,
+  "poses": 2400,
+  "views": [
+    "warm_marker",
+    "color_marker"
+  ],
+  "sha256": "3547a46fba348cb98e04669b842ca338603ed9799b00a5fea1e59ef9530f08e5"
+}

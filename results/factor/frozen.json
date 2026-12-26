@@ -1,0 +1,44 @@
+{
+  "development_sha256": "a8c053c9a1acfbfd48199a379973bf14d6361414e49e40c10ee6f9db684c94f1",
+  "selected": "semantic",
+  "weights": {
+    "binary": "0162f81b33d0436a21f5aaaf46caa660a8f8ed6b26128536478a62a6c83816e3",
+    "semantic": "6326ce5ba919e458da0b9f3564f11d9e6f6bb8d898388562c0b011b0b25e8e03",
+    "previous": "79ef228e5a69cc6b806e81609e14a3c6fee778bc1006ae6b91ce5a95bd202de5",
+    "residual": "270296fe22980c304e01cf3b0008026e044166f83c0f22c0fd156cb4c88342ab"
+  },
+  "methods": {
+    "legacy": {
+      "vision": "red",
+      "gate": "legacy"
+    },
+    "table": {
+      "vision": "table",
+      "gate": "relaxed",
+      "open_retry": true
+    },
+    "recovery": {
+      "vision": "cnn",
+      "gate": "relaxed",
+      "open_retry": true
+    },
+    "binary": {
+      "vision": "binary",
+      "gate": "relaxed"
+    },
+    "binary_retry": {
+      "vision": "binary",
+      "gate": "relaxed",
+      "open_retry": true
+    },
+    "semantic": {
+      "vision": "semantic",
+      "gate": "relaxed"
+    },
+    "semantic_retry": {
+      "vision": "semantic",
+      "gate": "relaxed",
+      "open_retry": true
+    }
+  }
+}

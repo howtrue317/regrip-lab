@@ -1,0 +1,743 @@
+{
+  "split": "dev",
+  "poses": 200,
+  "probes": 400,
+  "views": 1600,
+  "decisions": 11200,
+  "branches": 3770,
+  "weights": {
+    "binary": "0162f81b33d0436a21f5aaaf46caa660a8f8ed6b26128536478a62a6c83816e3",
+    "semantic": "6326ce5ba919e458da0b9f3564f11d9e6f6bb8d898388562c0b011b0b25e8e03",
+    "previous": "79ef228e5a69cc6b806e81609e14a3c6fee778bc1006ae6b91ce5a95bd202de5",
+    "residual": "270296fe22980c304e01cf3b0008026e044166f83c0f22c0fd156cb4c88342ab"
+  },
+  "lock_sha256": null,
+  "selected": null,
+  "sensor_sha256": "4290487938c58364bd778357c58a8ca0cd3fff10315aadfbcfe0864276346439",
+  "records_sha256": "b274787cee996cc09421a38bb8554e14edba782f0c16d41ca846291241623581",
+  "cells": {
+    "close/color": {
+      "methods": {
+        "legacy": {
+          "placed": 63,
+          "n": 200,
+          "retries": 170,
+          "iou": 0.08298755186721991,
+          "marker_pixels": 4105,
+          "marker_fp": 0
+        },
+        "table": {
+          "placed": 185,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.3966567437600183,
+          "marker_pixels": 4105,
+          "marker_fp": 31
+        },
+        "recovery": {
+          "placed": 193,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.8123228206945429,
+          "marker_pixels": 4105,
+          "marker_fp": 0
+        },
+        "binary": {
+          "placed": 197,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9554217429865098,
+          "marker_pixels": 4105,
+          "marker_fp": 0
+        },
+        "binary_retry": {
+          "placed": 197,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9554217429865098,
+          "marker_pixels": 4105,
+          "marker_fp": 0
+        },
+        "semantic": {
+          "placed": 197,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9571855448688019,
+          "marker_pixels": 4105,
+          "marker_fp": 6
+        },
+        "semantic_retry": {
+          "placed": 197,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9571855448688019,
+          "marker_pixels": 4105,
+          "marker_fp": 6
+        }
+      }
+    },
+    "close/color_marker": {
+      "methods": {
+        "legacy": {
+          "placed": 61,
+          "n": 200,
+          "retries": 170,
+          "iou": 0.08096412451723978,
+          "marker_pixels": 4105,
+          "marker_fp": 504
+        },
+        "table": {
+          "placed": 149,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.3656744775174161,
+          "marker_pixels": 4105,
+          "marker_fp": 1655
+        },
+        "recovery": {
+          "placed": 153,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.6936197571952649,
+          "marker_pixels": 4105,
+          "marker_fp": 3144
+        },
+        "binary": {
+          "placed": 196,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.955470500373413,
+          "marker_pixels": 4105,
+          "marker_fp": 7
+        },
+        "binary_retry": {
+          "placed": 196,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.955470500373413,
+          "marker_pixels": 4105,
+          "marker_fp": 7
+        },
+        "semantic": {
+          "placed": 197,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9572769295419526,
+          "marker_pixels": 4105,
+          "marker_fp": 7
+        },
+        "semantic_retry": {
+          "placed": 197,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9572769295419526,
+          "marker_pixels": 4105,
+          "marker_fp": 7
+        }
+      }
+    },
+    "close/warm": {
+      "methods": {
+        "legacy": {
+          "placed": 185,
+          "n": 200,
+          "retries": 170,
+          "iou": 0.8428444361219044,
+          "marker_pixels": 4105,
+          "marker_fp": 0
+        },
+        "table": {
+          "placed": 188,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.45322544391998204,
+          "marker_pixels": 4105,
+          "marker_fp": 31
+        },
+        "recovery": {
+          "placed": 196,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9230631115899093,
+          "marker_pixels": 4105,
+          "marker_fp": 0
+        },
+        "binary": {
+          "placed": 197,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9741553498425826,
+          "marker_pixels": 4105,
+          "marker_fp": 0
+        },
+        "binary_retry": {
+          "placed": 197,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9741553498425826,
+          "marker_pixels": 4105,
+          "marker_fp": 0
+        },
+        "semantic": {
+          "placed": 197,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9763853608053439,
+          "marker_pixels": 4105,
+          "marker_fp": 2
+        },
+        "semantic_retry": {
+          "placed": 197,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9763853608053439,
+          "marker_pixels": 4105,
+          "marker_fp": 2
+        }
+      }
+    },
+    "close/warm_marker": {
+      "methods": {
+        "legacy": {
+          "placed": 179,
+          "n": 200,
+          "retries": 170,
+          "iou": 0.8226639250628284,
+          "marker_pixels": 4105,
+          "marker_fp": 504
+        },
+        "table": {
+          "placed": 154,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.41842705955592446,
+          "marker_pixels": 4105,
+          "marker_fp": 1655
+        },
+        "recovery": {
+          "placed": 155,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.7865967945530352,
+          "marker_pixels": 4105,
+          "marker_fp": 3144
+        },
+        "binary": {
+          "placed": 196,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9738807723023442,
+          "marker_pixels": 4105,
+          "marker_fp": 7
+        },
+        "binary_retry": {
+          "placed": 196,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9738807723023442,
+          "marker_pixels": 4105,
+          "marker_fp": 7
+        },
+        "semantic": {
+          "placed": 197,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9761535205305489,
+          "marker_pixels": 4105,
+          "marker_fp": 6
+        },
+        "semantic_retry": {
+          "placed": 197,
+          "n": 200,
+          "retries": 160,
+          "iou": 0.9761535205305489,
+          "marker_pixels": 4105,
+          "marker_fp": 6
+        }
+      }
+    },
+    "open/color": {
+      "methods": {
+        "legacy": {
+          "placed": 36,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.07868234360271865,
+          "marker_pixels": 4098,
+          "marker_fp": 0
+        },
+        "table": {
+          "placed": 169,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.40642829973373906,
+          "marker_pixels": 4098,
+          "marker_fp": 31
+        },
+        "recovery": {
+          "placed": 184,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.8039965405799081,
+          "marker_pixels": 4098,
+          "marker_fp": 0
+        },
+        "binary": {
+          "placed": 196,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9525310318076028,
+          "marker_pixels": 4098,
+          "marker_fp": 0
+        },
+        "binary_retry": {
+          "placed": 188,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9525310318076028,
+          "marker_pixels": 4098,
+          "marker_fp": 0
+        },
+        "semantic": {
+          "placed": 196,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9549833002565468,
+          "marker_pixels": 4098,
+          "marker_fp": 3
+        },
+        "semantic_retry": {
+          "placed": 188,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9549833002565468,
+          "marker_pixels": 4098,
+          "marker_fp": 3
+        }
+      }
+    },
+    "open/color_marker": {
+      "methods": {
+        "legacy": {
+          "placed": 34,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.0766887481262995,
+          "marker_pixels": 4098,
+          "marker_fp": 504
+        },
+        "table": {
+          "placed": 135,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.37369939669493746,
+          "marker_pixels": 4098,
+          "marker_fp": 1649
+        },
+        "recovery": {
+          "placed": 135,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.6841350995429545,
+          "marker_pixels": 4098,
+          "marker_fp": 3138
+        },
+        "binary": {
+          "placed": 196,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9524409754205653,
+          "marker_pixels": 4098,
+          "marker_fp": 1
+        },
+        "binary_retry": {
+          "placed": 188,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9524409754205653,
+          "marker_pixels": 4098,
+          "marker_fp": 1
+        },
+        "semantic": {
+          "placed": 196,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9549370764762827,
+          "marker_pixels": 4098,
+          "marker_fp": 6
+        },
+        "semantic_retry": {
+          "placed": 188,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9549370764762827,
+          "marker_pixels": 4098,
+          "marker_fp": 6
+        }
+      }
+    },
+    "open/warm": {
+      "methods": {
+        "legacy": {
+          "placed": 189,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.8322111891499152,
+          "marker_pixels": 4098,
+          "marker_fp": 0
+        },
+        "table": {
+          "placed": 176,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.4491643454038997,
+          "marker_pixels": 4098,
+          "marker_fp": 31
+        },
+        "recovery": {
+          "placed": 186,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9125317332102469,
+          "marker_pixels": 4098,
+          "marker_fp": 0
+        },
+        "binary": {
+          "placed": 197,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9715108054051417,
+          "marker_pixels": 4098,
+          "marker_fp": 0
+        },
+        "binary_retry": {
+          "placed": 188,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9715108054051417,
+          "marker_pixels": 4098,
+          "marker_fp": 0
+        },
+        "semantic": {
+          "placed": 197,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9741711830477028,
+          "marker_pixels": 4098,
+          "marker_fp": 0
+        },
+        "semantic_retry": {
+          "placed": 188,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9741711830477028,
+          "marker_pixels": 4098,
+          "marker_fp": 0
+        }
+      }
+    },
+    "open/warm_marker": {
+      "methods": {
+        "legacy": {
+          "placed": 182,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.8116113184373376,
+          "marker_pixels": 4098,
+          "marker_fp": 504
+        },
+        "table": {
+          "placed": 143,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.413779830638953,
+          "marker_pixels": 4098,
+          "marker_fp": 1649
+        },
+        "recovery": {
+          "placed": 138,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.7748686995375088,
+          "marker_pixels": 4098,
+          "marker_fp": 3138
+        },
+        "binary": {
+          "placed": 197,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9715121951219512,
+          "marker_pixels": 4098,
+          "marker_fp": 1
+        },
+        "binary_retry": {
+          "placed": 188,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.9715121951219512,
+          "marker_pixels": 4098,
+          "marker_fp": 1
+        },
+        "semantic": {
+          "placed": 197,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.97421875,
+          "marker_pixels": 4098,
+          "marker_fp": 2
+        },
+        "semantic_retry": {
+          "placed": 188,
+          "n": 200,
+          "retries": 200,
+          "iou": 0.97421875,
+          "marker_pixels": 4098,
+          "marker_fp": 2
+        }
+      }
+    }
+  },
+  "marker_effect": {
+    "close/color": {
+      "legacy": {
+        "delta": -0.01,
+        "low": -0.025,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 2,
+        "ties": 198
+      },
+      "table": {
+        "delta": -0.18,
+        "low": -0.23,
+        "high": -0.13,
+        "wins": 0,
+        "losses": 36,
+        "ties": 164
+      },
+      "recovery": {
+        "delta": -0.2,
+        "low": -0.25,
+        "high": -0.15,
+        "wins": 0,
+        "losses": 40,
+        "ties": 160
+      },
+      "binary": {
+        "delta": -0.005,
+        "low": -0.015,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 1,
+        "ties": 199
+      },
+      "binary_retry": {
+        "delta": -0.005,
+        "low": -0.015,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 1,
+        "ties": 199
+      },
+      "semantic": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 200
+      },
+      "semantic_retry": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 200
+      }
+    },
+    "close/warm": {
+      "legacy": {
+        "delta": -0.03,
+        "low": -0.055,
+        "high": -0.01,
+        "wins": 0,
+        "losses": 6,
+        "ties": 194
+      },
+      "table": {
+        "delta": -0.17,
+        "low": -0.22,
+        "high": -0.12,
+        "wins": 1,
+        "losses": 35,
+        "ties": 164
+      },
+      "recovery": {
+        "delta": -0.205,
+        "low": -0.255,
+        "high": -0.155,
+        "wins": 0,
+        "losses": 41,
+        "ties": 159
+      },
+      "binary": {
+        "delta": -0.005,
+        "low": -0.015,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 1,
+        "ties": 199
+      },
+      "binary_retry": {
+        "delta": -0.005,
+        "low": -0.015,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 1,
+        "ties": 199
+      },
+      "semantic": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 200
+      },
+      "semantic_retry": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 200
+      }
+    },
+    "open/color": {
+      "legacy": {
+        "delta": -0.01,
+        "low": -0.025,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 2,
+        "ties": 198
+      },
+      "table": {
+        "delta": -0.17,
+        "low": -0.225,
+        "high": -0.12,
+        "wins": 2,
+        "losses": 36,
+        "ties": 162
+      },
+      "recovery": {
+        "delta": -0.245,
+        "low": -0.305,
+        "high": -0.19,
+        "wins": 0,
+        "losses": 49,
+        "ties": 151
+      },
+      "binary": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 200
+      },
+      "binary_retry": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 200
+      },
+      "semantic": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 200
+      },
+      "semantic_retry": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 200
+      }
+    },
+    "open/warm": {
+      "legacy": {
+        "delta": -0.035,
+        "low": -0.06,
+        "high": -0.015,
+        "wins": 0,
+        "losses": 7,
+        "ties": 193
+      },
+      "table": {
+        "delta": -0.165,
+        "low": -0.22,
+        "high": -0.115,
+        "wins": 1,
+        "losses": 34,
+        "ties": 165
+      },
+      "recovery": {
+        "delta": -0.24,
+        "low": -0.3,
+        "high": -0.185,
+        "wins": 0,
+        "losses": 48,
+        "ties": 152
+      },
+      "binary": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 200
+      },
+      "binary_retry": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 200
+      },
+      "semantic": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 200
+      },
+      "semantic_retry": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 200
+      }
+    }
+  },
+  "pose_average": {
+    "legacy": 0.580625,
+    "table": 0.811875,
+    "recovery": 0.8375,
+    "binary": 0.9825,
+    "binary_retry": 0.96125,
+    "semantic": 0.98375,
+    "semantic_retry": 0.9625
+  }
+}

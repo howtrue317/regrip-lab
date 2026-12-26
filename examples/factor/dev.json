@@ -1,0 +1,12 @@
+{
+  "split": "dev",
+  "probes": 400,
+  "poses": 200,
+  "views": [
+    "warm",
+    "warm_marker",
+    "color",
+    "color_marker"
+  ],
+  "sha256": "4290487938c58364bd778357c58a8ca0cd3fff10315aadfbcfe0864276346439"
+}

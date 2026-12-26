@@ -100,3 +100,20 @@ One method decision for each of 4,800 views × 8 policies. Exactly equal actions
 **Adverse result.** Although both 50 mm controls stayed within the stated guard, the compound warm challenge lost 18.33 points versus legacy. Switching only the unsupported-mask retry rule also lost 14 placements versus `gap`. In 182 warm failures, the median predicted mask contained 67.5 false positive pixels. At seed 370000 the CNN detects all 63 object pixels and an extra 45. A colored goal marker is often present in these frames. The compound challenge changed both marker and gripper behavior, so it cannot isolate either effect.
 
 **External audit.** [Decomposing the frozen scores](../../results/field/audit.json) shows that 86,127 of 115,290 possible UR10 failure/success pairs cross the two collections. Window AUROC on these cross-collection pairs is 0.7737. Within collections it is only 0.4629. UR5 test inputs include at least ten unavoidable label errors for a deterministic RGB-only predictor on those exact images. This does not set a ceiling for methods that also use task intent.
+
+## 08 · Factorial development and second freeze
+
+We fixed the [follow-up design](FACTORIAL.md) after seeing the previous regression. We excluded the original open-only pose stratum and explicitly crossed command with five pose strata. The 2,400 new training poses contain 1,200 standard and 1,200 open probes. Exactly 1,009 show the marker. For both models, the two views of one training pose share the same object silhouette. The paired loss penalizes disagreement between their object probabilities. The network has 20,930 parameters for two classes or 20,939 for three. We trained for 14 epochs. The semantic head uses an extra goal class only in training and returns a visible-object probability at inference.
+
+[Development scores](../../results/factor/dev.json) · [Rows](../../results/factor/dev.csv) · [New lock](../../results/factor/frozen.json)
+
+| Method | Worst cell (200) | Mean over eight conditions |
+|---|---:|---:|
+| Original red rule | 34 | 58.06% |
+| First frozen CNN and conditional retry | 135 | 83.75% |
+| Binary, conditional retry | 188 | 96.13% |
+| Semantic, conditional retry | 188 | 96.25% |
+| Binary, original unsupported-mask fallback | 196 | 98.25% |
+| Semantic, original unsupported-mask fallback | 196 | 98.38% |
+
+Under missed closure and warm paint, altering the goal marker lowered the first model from 186 to 138 placements. Of the 4,098 marker pixels in that condition, it labeled 3,138 as part of the object. The new binary model labeled one. The semantic model labeled two. Both reached 197 placements with either marker. The first-stage conditional retry rule lost placements with both new heads. The locked choice is semantic without that rule. It won by two placements over binary in 1,600 views. The paired training, scene coverage, architecture and labeled marker class changed together versus the first model. Only the same-backbone binary comparison can isolate the benefit of explicit marker supervision.
