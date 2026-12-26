@@ -1,0 +1,704 @@
+{
+  "lock_sha256": "81c159c8a28fba6e6fa988542640baa1708bdee04722dbeb6a34f58147af31f2",
+  "ur10": {
+    "test": {
+      "n": 683,
+      "failures": 305,
+      "groups": 683,
+      "excluded": {}
+    },
+    "splits": {
+      "all": {
+        "methods": {
+          "jaw": {
+            "n": 683,
+            "failures": 305,
+            "tp": 81,
+            "fp": 76,
+            "fn": 224,
+            "tn": 302,
+            "recall": 0.26557377049180325,
+            "specificity": 0.798941798941799,
+            "balanced_accuracy": 0.5322577847168011,
+            "auroc": 0.5051955937201839
+          },
+          "jaw_motion": {
+            "n": 683,
+            "failures": 305,
+            "tp": 63,
+            "fp": 80,
+            "fn": 242,
+            "tn": 298,
+            "recall": 0.20655737704918034,
+            "specificity": 0.7883597883597884,
+            "balanced_accuracy": 0.49745858270448434,
+            "auroc": 0.5203660334807876
+          },
+          "jaw_tracking": {
+            "n": 683,
+            "failures": 305,
+            "tp": 138,
+            "fp": 301,
+            "fn": 167,
+            "tn": 77,
+            "recall": 0.4524590163934426,
+            "specificity": 0.20370370370370372,
+            "balanced_accuracy": 0.32808136004857313,
+            "auroc": 0.3752363604822621
+          },
+          "tracking_only": {
+            "n": 683,
+            "failures": 305,
+            "tp": 116,
+            "fp": 243,
+            "fn": 189,
+            "tn": 135,
+            "recall": 0.380327868852459,
+            "specificity": 0.3571428571428571,
+            "balanced_accuracy": 0.3687353629976581,
+            "auroc": 0.36866163587475065
+          },
+          "closure": {
+            "n": 683,
+            "failures": 305,
+            "tp": 285,
+            "fp": 336,
+            "fn": 20,
+            "tn": 42,
+            "recall": 0.9344262295081968,
+            "specificity": 0.11111111111111116,
+            "balanced_accuracy": 0.5227686703096539,
+            "auroc": 0.5039639170786712
+          },
+          "closure_arm": {
+            "n": 683,
+            "failures": 305,
+            "tp": 266,
+            "fp": 264,
+            "fn": 39,
+            "tn": 114,
+            "recall": 0.8721311475409836,
+            "specificity": 0.3015873015873016,
+            "balanced_accuracy": 0.5868592245641426,
+            "auroc": 0.6670483129499523
+          },
+          "window": {
+            "n": 683,
+            "failures": 305,
+            "tp": 263,
+            "fp": 217,
+            "fn": 42,
+            "tn": 161,
+            "recall": 0.8622950819672132,
+            "specificity": 0.42592592592592593,
+            "balanced_accuracy": 0.6441105039465695,
+            "auroc": 0.6951079885506115
+          },
+          "settle": {
+            "n": 683,
+            "failures": 305,
+            "tp": 229,
+            "fp": 149,
+            "fn": 76,
+            "tn": 229,
+            "recall": 0.7508196721311475,
+            "specificity": 0.6058201058201058,
+            "balanced_accuracy": 0.6783198889756267,
+            "auroc": 0.7232023592679331
+          }
+        },
+        "paired": {
+          "groups": 683,
+          "draws": 5000,
+          "valid_draws": 5000,
+          "seed": 137,
+          "corrected": 210,
+          "regressed": 169,
+          "delta": 0.11185271922976842,
+          "low": 0.06965009455104423,
+          "high": 0.15525076346921662
+        }
+      },
+      "recovery": {
+        "methods": {
+          "jaw": {
+            "n": 284,
+            "failures": 1,
+            "tp": 1,
+            "fp": 42,
+            "fn": 0,
+            "tn": 241,
+            "recall": 1.0,
+            "specificity": 0.8515901060070672,
+            "balanced_accuracy": 0.9257950530035336,
+            "auroc": 0.8657243816254417
+          },
+          "jaw_motion": {
+            "n": 284,
+            "failures": 1,
+            "tp": 0,
+            "fp": 58,
+            "fn": 1,
+            "tn": 225,
+            "recall": 0.0,
+            "specificity": 0.7950530035335689,
+            "balanced_accuracy": 0.39752650176678445,
+            "auroc": 0.6325088339222615
+          },
+          "jaw_tracking": {
+            "n": 284,
+            "failures": 1,
+            "tp": 0,
+            "fp": 246,
+            "fn": 1,
+            "tn": 37,
+            "recall": 0.0,
+            "specificity": 0.1307420494699647,
+            "balanced_accuracy": 0.06537102473498235,
+            "auroc": 0.06007067137809187
+          },
+          "tracking_only": {
+            "n": 284,
+            "failures": 1,
+            "tp": 0,
+            "fp": 194,
+            "fn": 1,
+            "tn": 89,
+            "recall": 0.0,
+            "specificity": 0.31448763250883394,
+            "balanced_accuracy": 0.15724381625441697,
+            "auroc": 0.045936395759717315
+          },
+          "closure": {
+            "n": 284,
+            "failures": 1,
+            "tp": 1,
+            "fp": 261,
+            "fn": 0,
+            "tn": 22,
+            "recall": 1.0,
+            "specificity": 0.07773851590106007,
+            "balanced_accuracy": 0.5388692579505301,
+            "auroc": 0.19081272084805653
+          },
+          "closure_arm": {
+            "n": 284,
+            "failures": 1,
+            "tp": 1,
+            "fp": 191,
+            "fn": 0,
+            "tn": 92,
+            "recall": 1.0,
+            "specificity": 0.3250883392226148,
+            "balanced_accuracy": 0.6625441696113075,
+            "auroc": 0.6183745583038869
+          },
+          "window": {
+            "n": 284,
+            "failures": 1,
+            "tp": 1,
+            "fp": 131,
+            "fn": 0,
+            "tn": 152,
+            "recall": 1.0,
+            "specificity": 0.5371024734982333,
+            "balanced_accuracy": 0.7685512367491166,
+            "auroc": 0.9293286219081273
+          },
+          "settle": {
+            "n": 284,
+            "failures": 1,
+            "tp": 1,
+            "fp": 83,
+            "fn": 0,
+            "tn": 200,
+            "recall": 1.0,
+            "specificity": 0.7067137809187279,
+            "balanced_accuracy": 0.853356890459364,
+            "auroc": 0.9752650176678446
+          }
+        },
+        "paired": {
+          "groups": 284,
+          "draws": 5000,
+          "valid_draws": 3148,
+          "seed": 137,
+          "corrected": 21,
+          "regressed": 110,
+          "delta": -0.15724381625441697,
+          "low": -0.19148936170212766,
+          "high": -0.12190812720848057
+        }
+      },
+      "tail": {
+        "methods": {
+          "jaw": {
+            "n": 399,
+            "failures": 304,
+            "tp": 80,
+            "fp": 34,
+            "fn": 224,
+            "tn": 61,
+            "recall": 0.2631578947368421,
+            "specificity": 0.6421052631578947,
+            "balanced_accuracy": 0.4526315789473684,
+            "auroc": 0.4577735457063712
+          },
+          "jaw_motion": {
+            "n": 399,
+            "failures": 304,
+            "tp": 63,
+            "fp": 22,
+            "fn": 241,
+            "tn": 73,
+            "recall": 0.20723684210526316,
+            "specificity": 0.7684210526315789,
+            "balanced_accuracy": 0.48782894736842103,
+            "auroc": 0.5495498614958448
+          },
+          "jaw_tracking": {
+            "n": 399,
+            "failures": 304,
+            "tp": 138,
+            "fp": 55,
+            "fn": 166,
+            "tn": 40,
+            "recall": 0.45394736842105265,
+            "specificity": 0.42105263157894735,
+            "balanced_accuracy": 0.4375,
+            "auroc": 0.4006232686980609
+          },
+          "tracking_only": {
+            "n": 399,
+            "failures": 304,
+            "tp": 116,
+            "fp": 49,
+            "fn": 188,
+            "tn": 46,
+            "recall": 0.3815789473684211,
+            "specificity": 0.4842105263157894,
+            "balanced_accuracy": 0.4328947368421052,
+            "auroc": 0.40183518005540164
+          },
+          "closure": {
+            "n": 399,
+            "failures": 304,
+            "tp": 284,
+            "fp": 75,
+            "fn": 20,
+            "tn": 20,
+            "recall": 0.9342105263157895,
+            "specificity": 0.21052631578947367,
+            "balanced_accuracy": 0.5723684210526316,
+            "auroc": 0.5738919667590028
+          },
+          "closure_arm": {
+            "n": 399,
+            "failures": 304,
+            "tp": 265,
+            "fp": 73,
+            "fn": 39,
+            "tn": 22,
+            "recall": 0.8717105263157895,
+            "specificity": 0.2315789473684211,
+            "balanced_accuracy": 0.5516447368421054,
+            "auroc": 0.5750346260387812
+          },
+          "window": {
+            "n": 399,
+            "failures": 304,
+            "tp": 262,
+            "fp": 86,
+            "fn": 42,
+            "tn": 9,
+            "recall": 0.8618421052631579,
+            "specificity": 0.09473684210526312,
+            "balanced_accuracy": 0.4782894736842105,
+            "auroc": 0.4583795013850416
+          },
+          "settle": {
+            "n": 399,
+            "failures": 304,
+            "tp": 228,
+            "fp": 66,
+            "fn": 76,
+            "tn": 29,
+            "recall": 0.75,
+            "specificity": 0.3052631578947368,
+            "balanced_accuracy": 0.5276315789473685,
+            "auroc": 0.5087603878116344
+          }
+        },
+        "paired": {
+          "groups": 399,
+          "draws": 5000,
+          "valid_draws": 5000,
+          "seed": 137,
+          "corrected": 189,
+          "regressed": 59,
+          "delta": 0.025657894736842102,
+          "low": -0.034976595586596326,
+          "high": 0.08744507140717066
+        }
+      }
+    },
+    "prediction_sha256": "fa5f6a2fa959de4147745bb546faebc245bf5d47c6c9a90d107a86ec791c0692"
+  },
+  "ur5": {
+    "test": {
+      "n": 140,
+      "failures": 71,
+      "groups": 23,
+      "rgb_arrays": 510,
+      "repeated_rgb_arrays": 36,
+      "rows_with_prior_frame": 21,
+      "distinct_bundles": 118,
+      "conflicting_bundles": 10
+    },
+    "splits": {
+      "all": {
+        "methods": {
+          "end0": {
+            "n": 140,
+            "failures": 71,
+            "tp": 36,
+            "fp": 25,
+            "fn": 35,
+            "tn": 44,
+            "recall": 0.5070422535211268,
+            "specificity": 0.6376811594202898,
+            "balanced_accuracy": 0.5723617064707083,
+            "auroc": 0.6031843233312921
+          },
+          "end1": {
+            "n": 140,
+            "failures": 71,
+            "tp": 66,
+            "fp": 53,
+            "fn": 5,
+            "tn": 16,
+            "recall": 0.9295774647887324,
+            "specificity": 0.23188405797101452,
+            "balanced_accuracy": 0.5807307613798735,
+            "auroc": 0.6137987344355991
+          },
+          "end2": {
+            "n": 140,
+            "failures": 71,
+            "tp": 19,
+            "fp": 13,
+            "fn": 52,
+            "tn": 56,
+            "recall": 0.2676056338028169,
+            "specificity": 0.8115942028985508,
+            "balanced_accuracy": 0.5395999183506839,
+            "auroc": 0.5839967340273525
+          },
+          "end_all": {
+            "n": 140,
+            "failures": 71,
+            "tp": 32,
+            "fp": 15,
+            "fn": 39,
+            "tn": 54,
+            "recall": 0.4507042253521127,
+            "specificity": 0.782608695652174,
+            "balanced_accuracy": 0.6166564605021433,
+            "auroc": 0.6366605429679526
+          },
+          "rgb_delta": {
+            "n": 140,
+            "failures": 71,
+            "tp": 26,
+            "fp": 28,
+            "fn": 45,
+            "tn": 41,
+            "recall": 0.36619718309859156,
+            "specificity": 0.5942028985507246,
+            "balanced_accuracy": 0.48020004082465806,
+            "auroc": 0.4669320269442743
+          },
+          "change": {
+            "n": 140,
+            "failures": 71,
+            "tp": 27,
+            "fp": 26,
+            "fn": 44,
+            "tn": 43,
+            "recall": 0.38028169014084506,
+            "specificity": 0.6231884057971014,
+            "balanced_accuracy": 0.5017350479689733,
+            "auroc": 0.5246989181465606
+          },
+          "change_unit": {
+            "n": 140,
+            "failures": 71,
+            "tp": 23,
+            "fp": 20,
+            "fn": 48,
+            "tn": 49,
+            "recall": 0.323943661971831,
+            "specificity": 0.7101449275362319,
+            "balanced_accuracy": 0.5170442947540315,
+            "auroc": 0.5132680138803838
+          },
+          "change_mean": {
+            "n": 140,
+            "failures": 71,
+            "tp": 25,
+            "fp": 15,
+            "fn": 46,
+            "tn": 54,
+            "recall": 0.352112676056338,
+            "specificity": 0.782608695652174,
+            "balanced_accuracy": 0.5673606858542559,
+            "auroc": 0.5542967952643396
+          },
+          "temporal": {
+            "n": 140,
+            "failures": 71,
+            "tp": 30,
+            "fp": 15,
+            "fn": 41,
+            "tn": 54,
+            "recall": 0.4225352112676056,
+            "specificity": 0.782608695652174,
+            "balanced_accuracy": 0.6025719534598898,
+            "auroc": 0.6173708920187794
+          },
+          "patch_map": {
+            "n": 140,
+            "failures": 71,
+            "tp": 59,
+            "fp": 50,
+            "fn": 12,
+            "tn": 19,
+            "recall": 0.8309859154929577,
+            "specificity": 0.2753623188405797,
+            "balanced_accuracy": 0.5531741171667688,
+            "auroc": 0.570626658501735
+          },
+          "local": {
+            "n": 140,
+            "failures": 71,
+            "tp": 50,
+            "fp": 47,
+            "fn": 21,
+            "tn": 22,
+            "recall": 0.704225352112676,
+            "specificity": 0.3188405797101449,
+            "balanced_accuracy": 0.5115329659114105,
+            "auroc": 0.5457236170647071
+          },
+          "local_mean": {
+            "n": 140,
+            "failures": 71,
+            "tp": 43,
+            "fp": 40,
+            "fn": 28,
+            "tn": 29,
+            "recall": 0.6056338028169014,
+            "specificity": 0.42028985507246375,
+            "balanced_accuracy": 0.5129618289446826,
+            "auroc": 0.5638905899163095
+          },
+          "context": {
+            "n": 140,
+            "failures": 71,
+            "tp": 45,
+            "fp": 42,
+            "fn": 26,
+            "tn": 27,
+            "recall": 0.6338028169014085,
+            "specificity": 0.3913043478260869,
+            "balanced_accuracy": 0.5125535823637477,
+            "auroc": 0.572463768115942
+          }
+        },
+        "paired": {
+          "groups": 23,
+          "draws": 5000,
+          "valid_draws": 5000,
+          "seed": 137,
+          "corrected": 22,
+          "regressed": 30,
+          "delta": -0.055317411716676874,
+          "low": -0.12666745036572624,
+          "high": 0.010417239010989007
+        }
+      },
+      "strict": {
+        "methods": {
+          "end0": {
+            "n": 102,
+            "failures": 50,
+            "tp": 29,
+            "fp": 21,
+            "fn": 21,
+            "tn": 31,
+            "recall": 0.58,
+            "specificity": 0.5961538461538461,
+            "balanced_accuracy": 0.588076923076923,
+            "auroc": 0.6582692307692307
+          },
+          "end1": {
+            "n": 102,
+            "failures": 50,
+            "tp": 50,
+            "fp": 44,
+            "fn": 0,
+            "tn": 8,
+            "recall": 1.0,
+            "specificity": 0.15384615384615385,
+            "balanced_accuracy": 0.5769230769230769,
+            "auroc": 0.6494230769230769
+          },
+          "end2": {
+            "n": 102,
+            "failures": 50,
+            "tp": 17,
+            "fp": 9,
+            "fn": 33,
+            "tn": 43,
+            "recall": 0.34,
+            "specificity": 0.8269230769230769,
+            "balanced_accuracy": 0.5834615384615385,
+            "auroc": 0.6609615384615385
+          },
+          "end_all": {
+            "n": 102,
+            "failures": 50,
+            "tp": 26,
+            "fp": 10,
+            "fn": 24,
+            "tn": 42,
+            "recall": 0.52,
+            "specificity": 0.8076923076923077,
+            "balanced_accuracy": 0.6638461538461539,
+            "auroc": 0.7086538461538462
+          },
+          "rgb_delta": {
+            "n": 102,
+            "failures": 50,
+            "tp": 21,
+            "fp": 20,
+            "fn": 29,
+            "tn": 32,
+            "recall": 0.42,
+            "specificity": 0.6153846153846154,
+            "balanced_accuracy": 0.5176923076923077,
+            "auroc": 0.48653846153846153
+          },
+          "change": {
+            "n": 102,
+            "failures": 50,
+            "tp": 22,
+            "fp": 19,
+            "fn": 28,
+            "tn": 33,
+            "recall": 0.44,
+            "specificity": 0.6346153846153846,
+            "balanced_accuracy": 0.5373076923076923,
+            "auroc": 0.5538461538461539
+          },
+          "change_unit": {
+            "n": 102,
+            "failures": 50,
+            "tp": 20,
+            "fp": 14,
+            "fn": 30,
+            "tn": 38,
+            "recall": 0.4,
+            "specificity": 0.7307692307692308,
+            "balanced_accuracy": 0.5653846153846154,
+            "auroc": 0.561923076923077
+          },
+          "change_mean": {
+            "n": 102,
+            "failures": 50,
+            "tp": 21,
+            "fp": 12,
+            "fn": 29,
+            "tn": 40,
+            "recall": 0.42,
+            "specificity": 0.7692307692307692,
+            "balanced_accuracy": 0.5946153846153845,
+            "auroc": 0.5842307692307692
+          },
+          "temporal": {
+            "n": 102,
+            "failures": 50,
+            "tp": 25,
+            "fp": 12,
+            "fn": 25,
+            "tn": 40,
+            "recall": 0.5,
+            "specificity": 0.7692307692307692,
+            "balanced_accuracy": 0.6346153846153846,
+            "auroc": 0.6826923076923077
+          },
+          "patch_map": {
+            "n": 102,
+            "failures": 50,
+            "tp": 43,
+            "fp": 38,
+            "fn": 7,
+            "tn": 14,
+            "recall": 0.86,
+            "specificity": 0.2692307692307693,
+            "balanced_accuracy": 0.5646153846153846,
+            "auroc": 0.551923076923077
+          },
+          "local": {
+            "n": 102,
+            "failures": 50,
+            "tp": 39,
+            "fp": 41,
+            "fn": 11,
+            "tn": 11,
+            "recall": 0.78,
+            "specificity": 0.21153846153846156,
+            "balanced_accuracy": 0.4957692307692308,
+            "auroc": 0.566923076923077
+          },
+          "local_mean": {
+            "n": 102,
+            "failures": 50,
+            "tp": 36,
+            "fp": 35,
+            "fn": 14,
+            "tn": 17,
+            "recall": 0.72,
+            "specificity": 0.32692307692307687,
+            "balanced_accuracy": 0.5234615384615384,
+            "auroc": 0.6026923076923076
+          },
+          "context": {
+            "n": 102,
+            "failures": 50,
+            "tp": 37,
+            "fp": 36,
+            "fn": 13,
+            "tn": 16,
+            "recall": 0.74,
+            "specificity": 0.3076923076923077,
+            "balanced_accuracy": 0.5238461538461539,
+            "auroc": 0.6111538461538462
+          }
+        },
+        "paired": {
+          "groups": 21,
+          "draws": 5000,
+          "valid_draws": 5000,
+          "seed": 137,
+          "corrected": 19,
+          "regressed": 21,
+          "delta": -0.022692307692307692,
+          "low": -0.13637280058651025,
+          "high": 0.0471709534469368
+        }
+      }
+    },
+    "prediction_sha256": "a696f3b8174c14283f2fc9b5ad2d07396108f1b9e6d5609c6491f4b28716f1df"
+  }
+}
