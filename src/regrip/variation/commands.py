@@ -8,6 +8,16 @@ RESIDUAL = Path("examples/weights/residual.npz")
 
 
 def register(sub):
+    p = sub.add_parser("second", help="Measure optional opposite-camera reads on a separate cohort")
+    p.add_argument("stage", choices=["collect", "develop", "freeze", "test"])
+    p.add_argument(
+        "--split", choices=["dev", "test", "all"], default="all", help="Partition for collect"
+    )
+    p.add_argument("--root", type=Path, default=Path("."))
+    p.add_argument("--data", type=Path, default=Path("examples/second"))
+    p.add_argument("--out", type=Path)
+    p.add_argument("--lock", type=Path, default=Path("results/second/frozen.json"))
+    p.set_defaults(run=second_view)
     for cmd, doc in [
         ("vary", "Width, paint and command ablations"),
         ("factor", "Factorial object, goal marker and probe study"),
@@ -36,6 +46,22 @@ def register(sub):
                 "--workers", type=int, default=1, help="Simulator processes for evaluation"
             )
         p.set_defaults(run=run)
+
+
+def second_view(a):
+    from . import second
+
+    if a.stage == "collect":
+        for split in chosen(a.split, second.SPLITS):
+            second.collect(a.out or Path("runs/second/data"), split)
+        return
+    out = a.out or Path("runs/second/reports")
+    if out.resolve() == a.data.resolve():
+        raise SystemExit("Choose different sensor and results folders.")
+    if a.stage == "freeze":
+        print("Locked", second.freeze(out / "dev.json", out / "frozen.json")["selected"])
+    else:
+        second.evaluate(a.root, a.data, "dev" if a.stage == "develop" else "test", out, a.lock)
 
 
 def run(a):

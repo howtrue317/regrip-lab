@@ -28,11 +28,11 @@ class Camera:
         self.renderer.scene.flags[mj.mjtRndFlag.mjRND_SHADOW] = 0
         return self.renderer.render().copy()
 
-    def observe(self, cell) -> np.ndarray:
+    def observe(self, cell, *, azimuth_offset=0.0) -> np.ndarray:
         # A simulated inspection camera tracking the gripper, not the object.
         self.cam.lookat[:] = [*cell.obs[:2], cell.table + 0.032]
         self.cam.distance = 0.344
-        self.cam.azimuth = 90 + cell.case.yaw
+        self.cam.azimuth = 90 + cell.case.yaw + azimuth_offset
         self.cam.elevation = -55 + cell.case.pitch
         return self._view(cell)
 
