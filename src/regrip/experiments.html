@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="在 600 个位置上切换物块颜色、放置标记和夹爪命令，检查 ReGrip Lab 的 4,800 项仿真结果、失败回放和外部数据验证。">
+<title>ReGrip Lab 02 · 物块、标记与重抓</title>
+<style>
+:root{--ink:#102132;--navy:#0b1522;--text:#44586a;--teal:#00695c;--mint:#62dfc5;--line:#d2ddde;--pale:#edf3f2;--paper:#f6f8f7;--white:#fff;--amber:#ffb563;--purple:#8e97fc;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure,fieldset{margin:0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button,input,select{border-radius:7px;padding:7px 12px;border:1px solid var(--line);background:white;min-height:38px}
+button:hover,select:hover,a:hover{filter:brightness(.9)}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #269cce;outline-offset:3px}
+a{color:var(--teal);text-underline-offset:4px}a,button,select{touch-action:manipulation}header{background:var(--navy);color:white}.wrap{width:min(1180px,100%);margin:auto;padding:0 34px}
+.mono,.eyebrow,.number,code{font-family:var(--mono)}.eyebrow{font-size:12px;letter-spacing:.09em;color:var(--teal);font-weight:700}
+.line,nav,.brand,.tools,.picks,.seg,.clipFoot,.legend,.end{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.line,.clipFoot,.end{justify-content:space-between}
+nav{padding:21px 0;border-bottom:1px solid #293c4c}.brand{font-weight:770;font-size:19px;letter-spacing:.07em;gap:7px}.brand span,header .eyebrow{color:var(--mint)}.brand small{font:12px var(--mono);padding:4px 7px;border:1px solid #445664;border-radius:4px;color:#b9cddc;margin-left:5px}
+nav a,header a{color:#cae0ea;text-decoration:none;font-size:14px}nav a:hover,header a:hover{text-decoration:underline;color:white}
+.hero{display:grid;grid-template-columns:.87fr 1.33fr;gap:40px;align-items:center;padding:38px 0 43px}
+h1{font-size:clamp(32px,3.35vw,48px);line-height:1.24;letter-spacing:-.04em;margin:13px 0 18px}.hero p{color:#c6d4df}.hero strong{color:white}
+.hero .score{display:flex;gap:14px;align-items:baseline;font:700 clamp(25px,2.65vw,39px)/1.2 var(--mono);letter-spacing:-.055em;margin:24px 0 7px}
+.score b{color:var(--mint)}.score span{color:#7799ab;font-size:.7em}.hero .sub{font-size:13px;color:#adc2d1;line-height:1.65}
+video{display:block;width:100%;aspect-ratio:1200/672;background:#0b1320;border-radius:10px;border:1px solid #2b4355}
+.picks{gap:7px;margin-bottom:12px}.picks button{padding:6px 11px;font-size:13px;font-weight:630;line-height:1.45;color:#c5d7e4;background:#152538;border-color:#34516b;min-height:35px}
+.picks button[aria-pressed=true]{background:var(--mint);color:var(--navy);border-color:var(--mint)}
+.clipFoot{color:#c3d4df;font-size:13px;margin-top:10px;gap:4px 12px}.clipFoot a{font-size:13px;color:var(--mint)}#clipText{min-height:22px}
+main section{padding:42px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(24px,2.6vw,32px);line-height:1.37;letter-spacing:-.028em;margin:4px 0 10px}h3{font-size:19px;line-height:1.4}
+.desc,.note{color:var(--text)}.desc{max-width:880px}.note{font-size:13px;line-height:1.75}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:23px}
+.tests{display:grid;grid-template-columns:.85fr 1.65fr;gap:22px;margin:21px 0 16px}
+.controls{display:grid;gap:17px}fieldset{min-width:0;padding:0;border:0}legend{font-size:13px;font-weight:640;margin:0 0 5px;color:var(--text);padding:0}.seg{background:var(--pale);color:var(--text);padding:4px;border-radius:9px;gap:3px;flex-wrap:nowrap}.seg button{flex:1;border:1px solid transparent;background:none;font-size:14px;white-space:nowrap;padding:5px 8px}.seg button[aria-pressed=true]{background:white;color:var(--teal);font-weight:700;border-color:#d7e2e2;box-shadow:0 1px 3px #0c30340d}
+.chart{display:flex;flex-direction:column;justify-content:center;gap:13px}.bar{display:grid;grid-template-columns:90px 1fr 88px 69px;gap:12px;align-items:center;font-size:14px}.rail{height:12px;background:var(--pale);border-radius:3px;overflow:hidden}.rail i{display:block;background:#8096aa;height:100%;border-radius:3px}.bar.selected{color:var(--teal);font-weight:720}.selected i{background:#008774}.bar .number{text-align:right;font-size:13px}.stamp{color:var(--teal);font-size:13px;font-weight:650}.statline{padding-top:11px;border-top:1px solid var(--line);font-size:14px;color:var(--text)}
+details{background:#eef3f2;border-radius:10px;padding:14px 19px;margin-top:15px}summary{font-size:14px;font-weight:640;cursor:pointer}details p{font-size:14px;color:var(--text);margin-top:10px}.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}td{font-variant-numeric:tabular-nums}th{color:var(--text);font-weight:600}tr.current{color:var(--teal);font-weight:680}
+#inspect{margin-top:28px;scroll-margin-top:12px}.tools{gap:8px}.tools input{max-width:100px;font-size:15px;font-family:var(--mono);letter-spacing:.02em}.tools select,.tools button{font-size:14px}.tools form{display:flex;gap:6px}.tools button{font-weight:590}.tools button.main{background:var(--ink);border-color:var(--ink);color:#fff}
+#counter{min-width:82px;text-align:center;color:var(--text);font-size:13px}.notice{color:#8f4106;margin-top:10px}.strip{margin-top:17px;background:#0f1e2b;color:#f7fbfe;border-radius:13px;padding:21px 25px 24px}
+#caseName{font-weight:690;font-size:18px}.legend{color:#b8cbd9;font-size:12px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:19px 0 11px}
+canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border:1px solid #405566;border-radius:8px}figcaption{margin-top:9px;font-size:14px;color:white;font-weight:620}figcaption small{display:block;font-size:12px;color:#b5ccdb;font-weight:400}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 0 0;border-top:1px solid #354b5e}.pair h4{margin:0;font-size:15px}.pair p{font:13px/1.75 var(--mono);color:#c7d7e6;margin-top:3px}.mint{color:var(--mint)}.amber{color:var(--amber)}.feedback{margin-top:13px;color:#bed2df;font-size:14px}.strip a{color:var(--mint)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:19px 0 13px}.grid2 h3{margin:4px 0 10px}.grid2 p{color:var(--text);font-size:14px}.metric{font:bold 26px/1.45 var(--mono);margin:7px 0;color:var(--ink);letter-spacing:-.025em}.attribute{border-left:3px solid #2a937f;padding:1px 0 1px 13px;margin:16px 0 0;color:#385061;font-size:14px}.sensors{display:grid;grid-template-columns:.87fr 1.15fr;gap:32px;align-items:center}
+#sensorTable{margin:12px 0}.end{padding:25px 0 45px;color:var(--text);font-size:13px}.end a{font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:960px){.hero{grid-template-columns:1fr 1.24fr;gap:22px}.wrap{padding:0 22px}.tests{gap:13px;grid-template-columns:1fr 1.5fr}.panel{padding:16px}.bar{grid-template-columns:75px 1fr 76px 60px;gap:6px}.bar .number{font-size:12px}.sensors{gap:17px}.hero h1{font-size:34px}}
+@media(max-width:810px){.hero,.tests,.sensors{grid-template-columns:1fr}.hero{padding:27px 0}.hero .score{margin-top:15px}.hero p{max-width:610px}.controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.picks{margin:0 0 10px}.hero h1{font-size:36px}.views{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.strip{padding:18px}.grid2{grid-template-columns:1fr}.tools{margin-top:5px}.end{gap:15px}}
+@media(max-width:580px){.wrap{padding:0 16px}.brand{font-size:16px}nav{padding:15px 0;gap:8px}nav a{font-size:13px}.hero h1{font-size:32px}.hero .score{font-size:30px}.hero .sub{font-size:12px}.hero p{font-size:14px}.controls{grid-template-columns:1fr;gap:10px}.seg button{font-size:14px}.picks{display:grid;grid-template-columns:1fr 1fr}.picks button{font-size:13px;min-height:39px}.clipFoot{gap:5px}main section{padding:30px 0}.views{gap:13px}.chart{gap:15px}.bar{font-size:13px;grid-template-columns:66px 1fr 66px 52px}.bar .number{font-size:11px}.bar b{font-size:12px}.line{gap:9px}.strip{padding:14px}.pair p{font-size:12px}.tools{gap:6px}.tools input{max-width:96px}.tools select{min-width:138px}.tools button{padding:7px 10px}#counter{min-width:70px}#caseName{font-size:15px}.legend{gap:8px;font-size:11px}figcaption{font-size:13px}.metric{font-size:23px}th,td{font-size:13px;padding:8px 5px}.nav-doc{display:none}.tools input,.tools select{font-size:16px}}
+.sensors>*{min-width:0}
+.twoview{grid-column:1/-1;display:grid;grid-template-columns:1fr 150px 150px;align-items:center;gap:20px;background:#e8f0ef;padding:18px 23px;border-radius:12px}
+.twoview img{width:100%;aspect-ratio:1;display:block;image-rendering:pixelated;border-radius:6px;background:#0f1e2b}.twoview figcaption{color:var(--text);font-weight:500;font-size:13px}
+.twoview .tools{margin-top:12px}.twoview p{font-size:14px;color:var(--text);margin-top:6px}
+@media(max-width:720px){.twoview{grid-template-columns:1fr 1fr;gap:12px;padding:15px}.twoview>div{grid-column:1/-1}.twoview figcaption{font-size:12px}.twoview select{font-size:14px}}
+@media(max-width:365px){.sensors .panel{padding:11px}#sensorTable :is(th,td){font-size:12px;padding:8px 3px}.sensors .stamp{font-size:12px}.brand{letter-spacing:.02em}}
+</style></head>
+<body>
+<header><div class="wrap">
+<nav><div class="brand">REGRIP <span>LAB</span> <small>02</small></div><div class="line">
+<a href="index.html">原版实验</a><a class="nav-doc" href="https://github.com/howtrue317/regrip-lab/blob/main/docs/research/LOG.md">实验日志</a><a href="https://github.com/howtrue317/regrip-lab">GitHub ↗</a></div></nav>
+<div class="hero"><div><div class="eyebrow">MUJOCO / FETCH · SIMULATION</div>
+<h1>颜色变了，机械臂<br>还能抓准吗？</h1>
+<p>放置标记一换色，第一版视觉模型就容易把它当成物块。把同一位置的两种画面配对训练后，重新测了 <strong>600 个新位置</strong>，每个位置切换 8 种条件。</p>
+<div class="score"><span id="before" style="color:#e7eff5;font-size:1em"></span><span>→</span><b id="after"></b></div>
+<div class="sub" id="headline"></div>
+</div>
+<div><div class="picks" role="group" aria-label="切换仿真回放" id="clips"></div>
+<video id="video" controls muted playsinline preload="none" aria-label="从同一试抓检查点执行两条抓放轨迹"></video>
+<div class="clipFoot"><span id="clipText" aria-live="polite"></span><a id="clipData" href="#">轨迹记录 ↗</a></div>
+</div></div></div></header>
+<main class="wrap">
+<section id="compare">
+<div class="eyebrow">01 / CONTROLLED COMPARISON</div>
+<h2>保持位置不变，切换一个条件</h2>
+<p class="desc">每组都用相同的 600 个位置。切换夹爪命令会重做试抓，切换颜色只改变画面。所有策略最多重抓一次。放开后连续 5 步稳定停在目标 24 毫米内才算成功。</p>
+<div class="tests">
+<div class="controls panel" id="controls">
+<fieldset><legend>试抓时的夹爪</legend><div class="seg" data-choice="hand"><button data-value="close">正常闭合</button><button data-value="open">未闭合</button></div></fieldset>
+<fieldset><legend>物块颜色</legend><div class="seg" data-choice="block"><button data-value="warm">原色</button><button data-value="color">随机换色</button></div></fieldset>
+<fieldset><legend>放置标记颜色</legend><div class="seg" data-choice="marker"><button data-value="plain">青色</button><button data-value="changed">随机换色</button></div></fieldset>
+</div>
+<div class="chart panel" aria-live="polite"><div class="line"><h3>稳定放置成功率</h3><span class="stamp" id="scope"></span></div><div id="bars" style="display:grid;gap:13px"></div><div class="statline" id="contrast"></div></div>
+</div>
+<p class="note">“首版网络”指第一次锁定的卷积分割方案。“配对训练”使用同一姿态的不同配色，联合学习物块、标记和背景。推理时只看一张 64 × 64 图像、相机安装角和 20 步夹爪记录。</p>
+<details><summary>查看八组原始计数、同架构对照和常规复测</summary>
+<div class="scroll"><table id="matrix"><thead><tr><th>夹爪 / 物块 / 标记</th><th>红色规则</th><th>首版网络</th><th>配对二分类</th><th>配对三分类</th></tr></thead><tbody></tbody></table></div>
+<p id="ablation"></p><p id="clean"></p>
+<p>总结果按 600 个位置做配对重采样。每次抽样保留同一位置的 8 项结果，按物块宽度、偏移类型分层，共抽样 4,000 次。区间没有包含重新训练引起的波动。</p></details>
+<div id="inspect">
+<div class="line"><h3>逐个位置检查</h3><div class="tools">
+<select id="filter" aria-label="按首版网络与新版的成败筛选"><option value="all">全部位置</option><option value="win">新版挽回</option><option value="loss">新版退步</option><option value="miss">新版失败</option><option value="both">两版都成功</option></select>
+<button type="button" id="prev" aria-label="上一个场景">←</button><span id="counter" class="mono"></span><button type="button" id="next" aria-label="下一个场景">→</button>
+<form id="search"><input id="seed" inputmode="numeric" maxlength="6" aria-label="场景编号" placeholder="输入编号"><button class="main" type="submit">定位</button></form></div></div>
+<p id="notice" class="notice" role="status" hidden></p>
+<div class="strip" id="strip">
+<div class="line"><div id="caseName"></div><div class="legend"><span><i style="background:var(--mint)"></i>物块</span><span><i style="background:var(--amber)"></i>误检标记</span><span><i style="background:var(--purple)"></i>标记真值</span></div></div>
+<div class="views">
+<figure><canvas width="64" height="64" id="rgb" aria-label="试抓后相机画面"></canvas><figcaption>相机输入<small>仅供策略观察的 RGB 图像</small></figcaption></figure>
+<figure><canvas width="64" height="64" id="old" aria-label="第一版预测区域"></canvas><figcaption>首版网络<small id="oldArea"></small></figcaption></figure>
+<figure><canvas width="64" height="64" id="new" aria-label="配对训练模型预测区域"></canvas><figcaption>配对训练<small id="newArea"></small></figcaption></figure>
+<figure><canvas width="64" height="64" id="truth" aria-label="渲染器目标和标记真值"></canvas><figcaption>仿真真值<small id="gtArea"></small></figcaption></figure>
+</div>
+<div class="pair"><div id="a"></div><div id="b"></div></div>
+<div class="feedback line"><span id="feedback"></span><a id="share" href="#">此场景链接 ↗</a></div>
+</div></div>
+</section>
+<section class="sensors" id="second"><div>
+<div class="eyebrow">02 / SECOND VIEW</div><h2>看不清时，再看一眼</h2>
+<p class="desc">主相机看到的目标少于 7 个像素，且策略准备重抓时，按需读取对侧相机。两路虚拟相机相差 180°，机械臂不会移动到新的观察位。</p>
+<p class="attribute" id="sensorResult"></p></div>
+<div class="panel"><div class="line"><h3>独立补拍实验</h3><span class="stamp">1,200 个新位置</span></div><table id="sensorTable"><thead><tr><th>读图方式</th><th>额外读图</th><th>成功次数</th><th>成功率</th></tr></thead><tbody></tbody></table>
+<p class="note">单独的传感器预算实验。采集时保存两路画面，表中按策略实际请求计数。未模拟相机切换延迟，不能与上面的单帧结果相加。</p></div>
+<div class="twoview"><div><h3 id="otherTitle"></h3><p id="otherReason" aria-live="polite"></p>
+<div class="tools"><select id="otherFilter" aria-label="筛选补拍结果"><option value="win">补拍挽回</option><option value="keep">保留原动作</option><option value="all">全部补拍</option></select>
+<button id="otherPrev" aria-label="上一次补拍">←</button><span class="mono" id="otherIndex"></span><button id="otherNext" aria-label="下一次补拍">→</button></div></div>
+<figure><img id="front" alt="主相机在试抓后的画面"><figcaption id="frontText"></figcaption></figure>
+<figure><img id="back" alt="同一物理状态的对侧画面"><figcaption id="backText"></figcaption></figure></div>
+</section>
+<section><div class="eyebrow">03 / REAL ROBOT LOGS</div><h2>真机日志能验证什么？</h2>
+<p class="desc">这两项离线任务预测记录中的失败，指标为平衡准确率，即失败召回率和成功识别率的平均值。它们无法验证仿真控制器在真机上的放置成功率。</p>
+<div class="grid2"><article class="panel"><div class="eyebrow">UR10 · 683 条留出轨迹</div><h3>闭合动作能预警失败吗？</h3><div class="metric" id="ur10"></div><p>单次读数对比闭合后的时间窗口。恢复采集组 284 条里只有 1 条最终失败，后续 399 条有 304 条失败。后续组的平衡准确率只有 <strong id="tail"></strong>。汇总提升受采集方式影响。</p><p style="margin-top:13px"><a href="https://huggingface.co/datasets/benudavis/cluttered_grasp">查看开放数据 ↗</a></p></article>
+<article class="panel"><div class="eyebrow">UR5-FAIL · 140 条官方测试样本</div><h3>三路图像变化能判断任务完成吗？</h3><div class="metric" id="ur5"></div><p>单视角末帧对比多视角前后变化。验证集选出的方案在测试集退步。排除跨集合复用图像及重复组合后，102 条样本上仍然从 <strong id="strict"></strong>。仅凭图像无法区分十组存在标签冲突的样本。</p><p style="margin-top:13px"><a href="https://huggingface.co/datasets/paulpacaud/ur5fail_test_dataset">查看开放数据 ↗</a></p></article></div>
+<p class="note">这两个模型均保留为诊断工具。仿真控制使用独立训练的局部视觉模型，真实日志、图像和基础模型权重均未打包。</p>
+</section>
+<footer class="end"><span>ReGrip Lab · Fetch 单物块仿真 · 仅用于研究</span><div class="line"><a href="index.html">回到原版演示</a><a href="https://github.com/howtrue317/regrip-lab/blob/main/docs/research/LOG.md">实验日志 ↗</a><a href="https://github.com/howtrue317/regrip-lab/tree/main/results">逐条结果 ↗</a></div></footer>
+</main>
+<script id="payload" type="application/json">@@PAYLOAD@@</script>
+<script>
+
+"use strict";
+const $=id=>document.getElementById(id);
+const D=JSON.parse($("payload").textContent);
+const pct=x=>(100*x).toFixed(2)+"%";
+const point=x=>(x>0?"+":"")+(x*100).toFixed(2);
+const num=x=>Number(x).toLocaleString("en-US");
+const interval=p=>"["+point(p.low)+", "+point(p.high)+"]";
+const fmt=(title,txt)=>"<td>"+title+"</td><td>"+txt+"</td>";
+const names={nominal:"居中",shallow:"抓得过浅","offset-x":"横向偏移","offset-y":"纵向偏移",diagonal:"对角偏移"};
+const clipNames={marker:"分清绿色标记",thin:"夹住窄物块",miss:"遮挡后退步",threshold:"超出 0.19 mm"};
+const clipInfo={marker:"两版都重抓，只有新版放稳",thin:"夹住后直接搬运",miss:"新版失去有效视觉信息",threshold:"原版与首版网络的临界案例"};
+const stats=D.factor;
+const models={legacy:"红色规则",table:"颜色查表",recovery:"首版网络",semantic:"配对训练"};
+const path="media/factors/";
+let state={hand:"open",block:"color",marker:"changed"},pose=388452;
+let current=[],order=[],index=0,atlasKey="",sheet=null;
+const condition=()=>state.hand+"/"+state.block+(state.marker==="changed"?"_marker":"");
+function decode(key) {
+  const [hand,view]=key.split("/");
+  state={hand,block:view.startsWith("warm")?"warm":"color",marker:view.endsWith("_marker")?"changed":"plain"};
+}
+function tag(key) {
+  const [hand,view]=key.split("/");
+  return [hand==="close"?"闭合":"未闭合",view.startsWith("warm")?"原色":"换色",view.endsWith("_marker")?"换色":"青色"].join(" / ");
+}
+function putHash(str) {
+  try {history.replaceState(null,"","#"+str)} catch {}
+}
+function showClip(key,user) {
+  const item=D.clips[key],v=$("video");
+  v.pause(); v.poster=path+key+".png";v.src=path+key+".mp4";v.load();
+  for(const btn of $("clips").children) btn.setAttribute("aria-pressed",String(btn.dataset.clip===key));
+  const mm=item.methods.map(m=>item.results[m].distance_mm.toFixed(1)).join(" → ");
+  $("clipText").textContent="#"+item.seed+" · "+mm+" mm · "+clipInfo[key];
+  $("clipData").href=path+key+".json";
+  if(item.source==="factor"){
+    pose=item.seed; decode(item.hand+"/"+item.view);$("filter").value="all";refresh();
+  }
+  if(user)putHash("clip-"+key);
+}
+for(const [key,title] of Object.entries(clipNames)){
+ const button=document.createElement("button");
+ button.dataset.clip=key;button.textContent=title;
+ button.onclick=()=>showClip(key,true);$("clips").append(button);
+}
+const pick=stats.pose_paired.recovery;
+$("before").textContent=pct(stats.pose_average.recovery);
+$("after").textContent=pct(stats.pose_average.semantic);
+$("headline").textContent="首版网络 → 配对训练 · 4,683 / 4,800 次放置成功。提高 "+point(pick.delta)+" 个百分点，配对 95% 区间 "+interval(pick)+"。";
+for(const [key,cell] of Object.entries(stats.cells)) {
+  const row=document.createElement("tr");row.dataset.condition=key;
+  row.innerHTML="<td>"+tag(key)+"</td>"+["legacy","recovery","binary","semantic"].map(m=>"<td>"+cell.methods[m].placed+" / 600</td>").join("");
+  $("matrix").tBodies[0].append(row);
+}
+const binary=stats.pose_paired.binary;
+$("ablation").textContent="同样的配对训练下，二分类成功 4,685 次，三分类成功 4,683 次。差值 "+point(binary.delta)+" 个百分点，95% 区间 "+interval(binary)+"。三分类是开发集预选方案，测试没有显示增加类别带来明确收益。";
+function checks(k){const c=D.clean[k];return c.legacy.placed+" → "+c.semantic.placed+" / 600"}
+$("clean").textContent="另外两组 50 毫米原色物块复测中，红色规则与新版的成功次数分别为常规 "+checks("regular")+"，相机与摩擦变化 "+checks("shifted")+"。";
+function refresh(){
+ const key=condition(),d=stats.cells[key];
+ for(const group of document.querySelectorAll(".seg")){
+   for(const btn of group.children){
+     btn.setAttribute("aria-pressed",String(state[group.dataset.choice]===btn.dataset.value));
+   }
+ }
+ for(const tr of $("matrix").tBodies[0].rows) tr.classList.toggle("current",tr.dataset.condition===key);
+ $("scope").textContent=tag(key);
+ $("bars").innerHTML=Object.entries(models).map(([k,name])=>{
+   const m=d.methods[k],s=pct(m.placed/m.n);
+   return '<div class="bar '+(k==="semantic"?"selected":"")+'"><span>'+name+'</span><div class="rail"><i style="width:'+s+'"></i></div><span class="number">'+m.placed+" / "+m.n+'</span><b style="text-align:right">'+s+'</b></div>';
+ }).join("");
+ const p=d.paired.recovery;
+ $("contrast").textContent="与首版网络相比，挽回 "+p.wins+" 次，退步 "+p.losses+" 次。差值 "+point(p.delta)+" 个百分点，95% 区间 "+interval(p)+"。";
+ current=D.rows[key].map((values,i)=>Object.assign({i},Object.fromEntries(D.fields.map((k,j)=>[k,values[j]]))));
+ filterRows();
+}
+function filterRows(){
+ const f=$("filter").value;
+ order=current.filter(r=>({all:true,win:!r.recovery_ok&&r.semantic_ok,loss:r.recovery_ok&&!r.semantic_ok,miss:!r.semantic_ok,both:r.recovery_ok&&r.semantic_ok})[f]);
+ index=Math.max(0,order.findIndex(r=>r.seed===pose));
+ $("strip").hidden=!order.length;
+ status(order.length?"":"这个条件下没有符合筛选的记录。可切换条件或选择全部位置。");
+ $("prev").disabled=$("next").disabled=order.length<2;
+ $("counter").textContent=order.length?"":"0 / 0";
+ if(order.length) showRow();
+}
+function status(txt){$("notice").textContent=txt;$("notice").hidden=!txt}
+const imageKeys=["rgb","old","new","truth"];
+function draw(r){
+ const chosen=condition().replace("/","-");
+ const paint=()=>{
+   if(atlasKey!==chosen||r.seed!==pose||!sheet.naturalWidth) return;
+   for(let j=0;j<4;j++){
+     const ctx=$(imageKeys[j]).getContext("2d");
+     ctx.imageSmoothingEnabled=false;
+     ctx.drawImage(sheet,((r.i%D.cols)*4+j)*64,Math.floor(r.i/D.cols)*64,64,64,0,0,64,64);
+     $(imageKeys[j]).dataset.seed=r.seed;
+   }
+ };
+ if(atlasKey!==chosen){
+   atlasKey=chosen;sheet=new Image();
+   for(const k of imageKeys){$(k).getContext("2d").clearRect(0,0,64,64);$(k).dataset.seed=""}
+   sheet.onerror=()=>{if(atlasKey===chosen)status("图片未载入，请检查 media/factors 目录或刷新页面。")};
+   sheet.src=path+chosen+".png";
+ }
+ if(sheet.complete&&sheet.naturalWidth) paint();else sheet.onload=paint;
+}
+function outcome(r,method,title){
+ const ok=r[method+"_ok"],dx=r[method+"_dx"],dy=r[method+"_dy"],mm=r[method+"_mm"];
+ const act=dx===null?"直接搬运":"重抓 ΔXY ("+dx.toFixed(1)+", "+dy.toFixed(1)+") mm";
+ return '<h4>'+title+' · <span class="'+(ok?"mint":"amber")+'">'+(ok?"已放稳":"失败")+'</span></h4><p>'+act+" · 最终误差 "+mm.toFixed(1)+" mm</p>";
+}
+function showRow(){
+ const r=order[index];if(!r)return;
+ pose=r.seed;status("");
+ $("caseName").textContent="#"+pose+" · "+r.width+" mm · "+names[r.group];
+ $("seed").value=pose;$("counter").textContent=(index+1)+" / "+order.length;
+ $("oldArea").textContent=r.cnn_area+" px · 误检标记 "+r.cnn_fp_marker+" px";
+ $("newArea").textContent=r.semantic_area+" px · 误检标记 "+r.semantic_fp_marker+" px";
+ $("gtArea").textContent="物块 "+r.obj+" px · 标记 "+r.marker+" px";
+ $("a").innerHTML=outcome(r,"recovery","首版网络");
+ $("b").innerHTML=outcome(r,"semantic","配对训练");
+ let txt="橙色表示被误认成物块的放置标记，真值仅用于事后核对。";
+ if(r.semantic_dx===null) txt="夹爪开度表明物块已夹住。新版选择直接搬运，无需重抓。";
+ else if(r.semantic_area<7) txt="新版预测不足 7 个像素，沿用固定的 (0, +80) 毫米补偿。";
+ else if(r.cnn_fp_marker>r.semantic_fp_marker) txt="被认成物块的标记像素从 "+r.cnn_fp_marker+" 降至 "+r.semantic_fp_marker+"。";
+ else if(!r.semantic_ok) txt="新版在这个位置失败，完整判定可在逐条结果中核对。";
+ $("feedback").textContent=txt;
+ $("share").href="#case-"+condition().replace("/","-")+"-"+pose;
+ draw(r);
+}
+for(const el of document.querySelectorAll(".seg button")){
+ el.onclick=()=>{state[el.parentElement.dataset.choice]=el.dataset.value;refresh();if(order.length)putHash($("share").hash.slice(1))};
+}
+$("filter").onchange=filterRows;
+for(const [id,delta] of [["next",1],["prev",-1]])$(id).onclick=()=>{
+ index=(index+delta+order.length)%order.length;showRow();
+};
+$("search").onsubmit=e=>{
+ e.preventDefault();const n=Number($("seed").value);
+ if(!current.some(r=>r.seed===n)){status("未找到该编号。输入此测试集的场景编号，例如 388452。");return}
+ $("filter").value="all";pose=n;filterRows();putHash($("share").hash.slice(1));
+};
+const extra=D.extra,sp=extra.scores[extra.selected];
+for(const [k,title] of [["single","仅主相机"],["both","重抓时读双路"],[extra.selected,"按需补看"]]){
+ const row=document.createElement("tr"),v=extra.scores[k];
+ if(k===extra.selected)row.className="current";
+ row.innerHTML=fmt(title,num(v.extra_reads))+"<td>"+num(v.placed)+"</td><td>"+pct(v.rate)+"</td>";
+ $("sensorTable").tBodies[0].append(row);
+}
+$("sensorResult").textContent="按需请求 "+sp.extra_reads+" 次，其中 "+sp.replaced+" 次采用对侧判断。与单相机相比挽回 "+sp.paired.wins+" 次，新增失败 "+sp.paired.losses+" 次。差值 "+point(sp.paired.delta)+" 个百分点，95% 区间 "+interval(sp.paired)+"。";
+let otherIndex=0;
+function showExtra(step){
+ const q=$("otherFilter").value;
+ const items=D.requested.filter(r=>q==="all"||(q==="win"?!r.single_ok&&r.sparse7_ok:!r.sparse7_replace));
+ otherIndex=step===0?0:(otherIndex+step+items.length)%items.length;
+ const r=items[otherIndex];
+ $("otherTitle").textContent="补拍 #"+r.seed+" · "+r.width+" mm";
+ $("otherIndex").textContent=(otherIndex+1)+" / "+items.length;
+ $("otherReason").textContent=(r.sparse7_replace?"对侧检测到足够的物块像素，采用旋转回原坐标的纠偏量。":"对侧的目标像素仍不足 7 个，保留原来的纠偏动作。")+"单相机"+(r.single_ok?"成功":"失败")+"，补拍后"+(r.sparse7_ok?"成功。":"失败。");
+ $("front").src=r.front;$("back").src=r.back;
+ $("frontText").textContent="主相机 · "+r.primary+" px";
+ $("backText").textContent="对侧 · "+r.opposite+" px";
+}
+$("otherFilter").onchange=()=>showExtra(0);
+$("otherPrev").onclick=()=>showExtra(-1);
+$("otherNext").onclick=()=>showExtra(1);
+showExtra(0);
+for(const k of ["ur10","ur5"])$(k).textContent=D.field[k].all.map(pct).join(" → ");
+$("tail").textContent=pct(D.field.ur10.tail[1]);
+$("strict").textContent=D.field.ur5.strict.map(pct).join(" 降至 ");
+function restore(){
+ const hash=location.hash.slice(1),pair=hash.match(/^case-(open|close)-(warm|color)([_]marker)?-(\d+)$/);
+ if(pair){
+   const key=pair[1]+"/"+pair[2]+(pair[3]||"");
+   if(D.rows[key].some(item=>item[0]===Number(pair[4]))){
+     pose=Number(pair[4]);decode(key);$("filter").value="all";refresh();
+     $("inspect").scrollIntoView({block:"start"});
+   }
+ }else if(hash.startsWith("clip-")&&Object.hasOwn(D.clips,hash.slice(5))){
+    showClip(hash.slice(5),false);
+ }
+}
+showClip("marker",false);
+restore();
+window.addEventListener("hashchange",restore);
+</script></body></html>

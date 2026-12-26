@@ -57,9 +57,13 @@ details{padding:12px 0}details p{padding-top:10px;font-size:14px;color:var(--mid
 #pairNote{display:flex;flex-direction:column;justify-content:center;gap:12px}
 #pairNote strong{font:700 30px var(--mono);color:var(--sea)}
 @media(max-width:560px){#coverage table{font-size:12px}#coverage th{font-size:11px}}
+.upgrade{display:inline-flex;color:var(--mint);padding:6px 9px;border:1px solid #416075;border-radius:7px;font-size:13px;letter-spacing:0;text-decoration:none;white-space:nowrap}
+.upgrade:hover{text-decoration:underline}
+@media(max-width:640px){nav small.mono{display:none}nav .upgrade{font-size:12px}}
 [hidden]{display:none!important}
 </style></head><body>
-<header><div><nav><div>REGRIP <b>LAB</b></div><small class="mono">MUJOCO &nbsp; / &nbsp; FETCH &nbsp; / &nbsp; 01</small></nav>
+<header><div><nav><div>REGRIP <b>LAB</b></div><small class="mono">MUJOCO &nbsp; / &nbsp; FETCH &nbsp; / &nbsp; 01</small><a class="upgrade" href="experiments.html" id="upgrade">新版 · 换色与补拍实验 ↗</a></nav>
+<script>if(location.protocol==="file:"&&!location.pathname.endsWith("/docs/index.html"))document.getElementById("upgrade").hidden=true</script>
 <div class="hero"><div><div class="chapter">GRASP RECOVERY</div><h1>抓偏之后，<br>机械臂该往哪移？</h1>
 <div id="demos" role="group" aria-label="选择回放场景"></div>
 <p id="clipNote" aria-live="polite"></p>

@@ -8,6 +8,11 @@ RESIDUAL = Path("examples/weights/residual.npz")
 
 
 def register(sub):
+    p = sub.add_parser("experiments", help="Rebuild the matched-scene explorer in docs/")
+    p.add_argument("--root", type=Path, default=Path("."))
+    p.add_argument("--cameras", action="store_true", help="Regenerate eight RGB and mask sheets")
+    p.add_argument("--videos", action="store_true", help="Replay the four simulator forks")
+    p.set_defaults(run=experiments)
     p = sub.add_parser("second", help="Measure optional opposite-camera reads on a separate cohort")
     p.add_argument("stage", choices=["collect", "develop", "freeze", "test"])
     p.add_argument(
@@ -46,6 +51,17 @@ def register(sub):
                 "--workers", type=int, default=1, help="Simulator processes for evaluation"
             )
         p.set_defaults(run=run)
+
+
+def experiments(a):
+    from .site import build
+
+    if a.videos:
+        from .replay import gallery
+
+        gallery(a.root, a.root / "results/factor/gallery.json", a.root / "docs/media/factors")
+    build(a.root, render=a.cameras)
+    print("Wrote", a.root / "docs/experiments.html")
 
 
 def second_view(a):
