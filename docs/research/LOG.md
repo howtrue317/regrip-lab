@@ -33,3 +33,22 @@ The UR10 window model scored 64.41% balanced accuracy versus 53.23% for the inst
 The UR5 change model scored 51.70% versus 57.24% on the 140 official test rows. Difference −5.53 points, cluster interval −12.67 to +1.04. Of 510 unique decoded frames, 36 also occurred in development. The strict 102-row subset yielded 56.54% versus 58.81%. Ten of the 118 distinct test bundles had conflicting labels. Neither the end-view concatenation on UR5 nor the settling rule on UR10, which look better in hindsight, can be promoted by reading test scores.
 
 **Decision.** Keep both as offline diagnostics. Neither is attached to the Fetch controller. Test a separate hypothesis with controlled physics. Restrict the image model to a localizable quantity, the visible target mask. Check whether finger evidence can improve the hold decision when object sizes change. Preserve the old baseline and count newly introduced errors. These tests do not transfer any UR10 coefficients or UR5 labels into MuJoCo.
+
+## 04 · Fetch pilot, before the holdouts
+
+Gymnasium-Robotics resets the mocap weld in the initial model. Simply recompiling a resized box lost this adjustment and displaced the arm. We restored the weld before collecting data. A nominal probe now lifts all four development widths (22, 36, 50, 62 mm). The original 50 mm cell follows its unmodified path. Width is the full extent along the closing direction. Body mass, X/Z extent and the reward test are fixed.
+
+The old pixel predicate found zero pixels in all 384 repainted renders. Conversely, an actual grip on a 22 mm block did not clear the original 26 mm lower bound. We trained a 6,041-parameter foreground model from scratch on 1,536 regular training scenes with two paints each, then evaluated the **same** 384 new shifted states under two appearances. The renderer ID mask is supervision and a retrospective diagnostic only. The same numeric v1 residual and servo serve every method. The relaxed gate lowers the gap floor to 8 mm. The settled version also demands five closing commands and less than 2 mm variation in the last five readings.
+
+| Development policy | Warm | Repaint |
+|---|---:|---:|
+| Original red + original gate | 360 | 75 |
+| Red + settled | 376 | 91 |
+| RGB histogram + settled | 159 | 136 |
+| CNN at 0.5 + original gate | 339 | 335 |
+| CNN at 0.5 + relaxed instantaneous | 352 | 348 |
+| CNN at 0.5 + settled | 352 | 348 |
+
+[Summary](../../results/variation/pilot/dev.json) · [Rows](../../results/variation/pilot/dev.csv) · [Training curve](../../examples/variation/pilot/visible.json)
+
+Predicted masks picked up the white fingertip boundary in novel camera views. In warm seed 322009 the object is completely hidden, yet the CNN predicted 43 pixels. On repaint 322038 it covered 85 true pixels and included 82 false ones. The network lost 30 previous warm successes. The temporal check and the simple relaxed gap produced exactly the same scores. We will rerender the same training states under more varied camera angles, test a higher pixel threshold and keep the red expert when it has enough support. Prefer the simpler instantaneous gate on ties. No new evaluation outcome has been inspected.
