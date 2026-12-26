@@ -182,6 +182,8 @@ The first four revised pointing scores are cross-fitted development estimates. T
 
 ## 6. Evidence and change history
 
+An independent export on the same host reproduced [65 files](../../results/target/reproduction.json) byte for byte. This includes both retrained models, their feature caches, the physical rollouts, decision tables, calibration fits and equal-budget schedules. The comparison reused the released synthetic training observations and already verified external descriptors. A fresh renderer, OS or numerical backend can give different bytes. See [the reproduction log](LOG.md#26--same-host-release-reproduction) for scope.
+
 | Selection point | Frozen record | Evaluation |
 |---|---|---|
 | [Three prompts](https://github.com/howtrue317/regrip-lab/commit/5c5740b) | [108 candidates](../../results/target/frozen.json) | [Primary](../../results/target/test.json) |

@@ -56,7 +56,7 @@ regrip verify                        # 核对全部版本及统计结果
 regrip target sequence               # 连续两次放置，需要离屏 OpenGL
 ```
 
-[完整复现指南](target/README.md) · [中文实验解读](target/NOTES.zh-CN.md) · [开源项目和数据来源](../THIRD_PARTY.md) · [原单物体实验](https://howtrue317.github.io/regrip-lab/experiments.html)
+[65 个文件的复算校验](../results/target/reproduction.json) · [完整复现指南](target/README.md) · [中文实验解读](target/NOTES.zh-CN.md) · [开源项目和数据来源](../THIRD_PARTY.md) · [原单物体实验](https://howtrue317.github.io/regrip-lab/experiments.html)
 
 首次抓空由脚本设置，底层控制器固定，相机已标定，策略在有限机位中选择。物体编号、真实分割掩码和物体坐标只用于生成任务、监督或判分。Apple M5 单线程下，按需补拍的平均决策耗时为 **1.27 毫秒**，固定双帧为 2.24 毫秒。[三轮计时](../results/target/timing/report.json)从内存中的图像开始，未计相机采集与机械臂运动。
 

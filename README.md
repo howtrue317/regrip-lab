@@ -56,7 +56,7 @@ regrip verify                        # check all releases and rebuild the statis
 regrip target sequence               # two live picks, needs offscreen OpenGL
 ```
 
-[Installation and full replay](docs/target/README.md) · [How the experiments changed](docs/target/LOG.md) · [Source projects and data](THIRD_PARTY.md) · [Earlier single-object demo](https://howtrue317.github.io/regrip-lab/experiments.html)
+[65-file reproduction check](results/target/reproduction.json) · [Installation and full replay](docs/target/README.md) · [How the experiments changed](docs/target/LOG.md) · [Source projects and data](THIRD_PARTY.md) · [Earlier single-object demo](https://howtrue317.github.io/regrip-lab/experiments.html)
 
 The scripted probe keeps the gripper open to induce a miss. The arm uses a fixed servo, known camera calibration and a small set of fixed views. The policy gets no object identifier, ground-truth mask or target position. Frame counts exclude acquisition delays and robot motion. In [32,400 single-thread CPU calls](results/target/timing/report.json) on an Apple M5, selective sensing averages **1.27 ms** per decision vs 2.24 ms for always reading both views. The timer starts with the images in memory.
 

@@ -375,6 +375,21 @@ def verify(root=Path(".")):
     root = Path(root)
     base = root / "examples/target"
     out = root / "results/target"
+    manifest = read(out / "reproduction.json")
+    groups = manifest["sha256"]
+    entries = [(Path(k), v) for files in groups.values() for k, v in files.items()]
+    expect(
+        len(entries) == len({k for k, _ in entries}) == manifest["matched_files"] == 65,
+        "Unexpected number of independent rerun records",
+    )
+    for path, sha in entries:
+        expect(
+            ".." not in path.parts
+            and path.parts[:2] in (("examples", "target"), ("results", "target"))
+            and digest(root / path) == sha,
+            f"Recomputed file changed: {path}",
+        )
+    print("Verified the 65-file same-host reproduction manifest.")
     verify_retrieval(out / "bop")
     verify_development(out)
     seen = verify_data(base)
