@@ -10,9 +10,11 @@ def main(argv=None):
     cli = argparse.ArgumentParser(prog="regrip", description="Grasp recovery experiments in MuJoCo")
     sub = cli.add_subparsers(dest="cmd", required=True)
     from .field.commands import register as field_commands
+    from .target.commands import register as target_commands
     from .variation.commands import register as variation_commands
 
     field_commands(sub)
+    target_commands(sub)
     variation_commands(sub)
     for name, description in [
         ("export-h5", "Export train-only, time-aligned HDF5 episodes"),

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "regrip-lab"
-version = "0.2.0"
-description = "Paired grasp recovery, selective second views and real-robot log diagnostics"
+version = "0.3.0"
+description = "Multi-object grasp recovery, active vision and paired MuJoCo rollouts"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
