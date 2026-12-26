@@ -11,7 +11,7 @@ import numpy as np
 from . import chain, route
 from .retrieval import read_records
 
-CLIPS = ("rescue", "color", "sequence", "third", "loss")
+CLIPS = ("rescue", "color", "sequence", "third", "four", "loss")
 REASONS = ("ok", "no_lift", "miss", "disturbed", "wrong_lift", "held", "unstable")
 STRATA = ("apart_clear", "apart_screen", "near_clear", "near_screen")
 
@@ -75,6 +75,38 @@ def stages(out):
     return items
 
 
+def four_objects(out):
+    src = out / "four"
+    rows = read_records(src / "test.csv")
+    paths = read_records(src / "test_decisions.csv")
+    items = []
+    for r, path in zip(rows, paths, strict=True):
+        views = [
+            [
+                int(r["n" + k]),
+                float(r["risk" + k]),
+                REASONS.index(r["reason" + k]),
+                round(float(r["miss" + k]), 2),
+                round(float(r["shift" + k]), 2),
+            ]
+            for k in "0123"
+        ]
+        items.append(
+            [
+                r["chip"],
+                int(r["screen_a"]),
+                int(r["screen_b"]),
+                int(r["near"]),
+                views,
+                *[
+                    [int(path[key]), path[key + "_path"]]
+                    for key in ("original", "revised", "sweep")
+                ],
+            ]
+        )
+    return dict(items=items, stats=read(src / "test.json"))
+
+
 def playback(root):
     with np.load(root / "examples/target/walk.npz", allow_pickle=False) as z:
         raw = z["step"].astype("<i2").tobytes()
@@ -100,6 +132,8 @@ def payload(root):
         walk=playback(root),
         stats=read(out / "test.json"),
         chain=read(out / "chain/test.json")["scores"],
+        four=four_objects(out),
+        transfer=read(out / "point/tless.json"),
         field={k: field_study(out, k) for k in ("lmo", "ycbv", "hope_val", "hb")},
         clips={key: read(media / f"{key}.json") for key in CLIPS},
     )

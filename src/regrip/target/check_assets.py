@@ -96,6 +96,30 @@ def sprites(home, base, out):
                 expect(np.array_equal(block, rgb[start : start + 100]), "RGB sheet mismatch")
 
 
+def four_sprites(home, out):
+    atlas = read(home / "four-atlas.json")
+    scores = read(out / "four/test.json")["scores"]
+    for name in ("original", "revised"):
+        expect(
+            atlas["callbacks"][name]
+            == dict(attempts=2400, clean=scores[name]["clean"], reads=scores[name]["reads"]),
+            "Four-object live policy count mismatch",
+        )
+    source = out / "four/test_rgb.npz"
+    expect(digest(source) == atlas["source"], "Four-object camera bank changed")
+    with np.load(source, allow_pickle=False) as z:
+        rgb = z["rgb"]
+    for i in range(6):
+        file = home / f"four-{i:02d}.png"
+        expect(digest(file) == atlas["sheets"][file.name], "Four-object sheet digest mismatch")
+        with Image.open(file) as image:
+            block = np.array(image).reshape(10, 64, 10, 4, 64, 3).transpose(0, 2, 3, 1, 4, 5)
+        expect(
+            np.array_equal(block.reshape(-1, 4, 64, 64, 3), rgb[i * 100 : i * 100 + 100]),
+            "Four-object RGB sheet mismatch",
+        )
+
+
 def traces(base, out):
     meta = read(out / "walk.json")
     path = base / "walk.npz"
@@ -146,7 +170,8 @@ def films(home, out):
             x = z[a["method"] + "_xyz"]
             y = z[b["method"] + "_xyz"]
             expect(
-                x.shape == y.shape == (meta["steps"], 3, 3) and np.array_equal(x[:31], y[:31]),
+                x.shape == y.shape == (meta["steps"], 4 if name == "four" else 3, 3)
+                and np.array_equal(x[:31], y[:31]),
                 "Initial movie states do not match",
             )
             for method in meta["series"]:
@@ -156,7 +181,25 @@ def films(home, out):
                         expect(
                             int(z[field].sum()) == sensor["pixels"], "Movie segmentation mismatch"
                         )
-        if meta["query"] is None:
+        if name == "four":
+            idx = (meta["seed"] - 8080000) * 4 + meta["query"]
+            r = read_records(out / "four/test.csv")[idx]
+            path = read_records(out / "four/test_decisions.csv")[idx]
+            for method in meta["series"]:
+                m = method["method"]
+                s = method["stages"][0]
+                k = path[m]
+                expect(
+                    s["chip"] == r["chip"]
+                    and s["selected"] == int(k)
+                    and path[m + "_path"]
+                    == "-".join(str(sensor["index"]) for sensor in s["sensors"])
+                    and bool(int(r["ok" + k])) == method["success"]
+                    and s["reason"] == r["reason" + k]
+                    and abs(s["miss"] - float(r["miss" + k])) < 1e-4,
+                    "Four-object movie differs from trajectory",
+                )
+        elif meta["query"] is None:
             matches = [
                 r for r in read_records(out / "chain/test.csv") if int(r["seed"]) == meta["seed"]
             ]
@@ -195,11 +238,19 @@ def check(root=Path(".")):
     pointing(out / "point")
     traces(base, out)
     sprites(media, base, out)
+    four_sprites(media, out)
     films(media, out)
     body = (root / "docs/targets.html").read_text(encoding="utf8")
     raw = body.split('id="receipts">', 1)[1].split("</script>", 1)[0]
+    from importlib.resources import files
+
     from .site import payload
 
+    template = files("regrip").joinpath("targets.html").read_text(encoding="utf8")
+    expect(
+        body == template.replace("@@TARGETS@@", raw),
+        "The published page is behind the template. Run regrip target site.",
+    )
     saved, current = json.loads(raw), payload(root)
 
     # Compression libraries need not choose the same deflate blocks across platforms.
@@ -210,7 +261,7 @@ def check(root=Path(".")):
         trace_bytes(saved) == trace_bytes(current) and saved == current,
         "Explorer differs from release data",
     )
-    print("Verified playback, all 14,400 view masks, five video receipts and the static site.")
+    print("Verified playback, 14,400 masks, 2,400 transfer views, six videos and the site.")
 
 
 if __name__ == "__main__":

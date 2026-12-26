@@ -1,0 +1,132 @@
+{
+  "environment": {
+    "cpu": "Apple M5",
+    "arch": "arm64",
+    "os": "Darwin",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "torch": "2.16.0",
+    "intraop_threads": 1,
+    "batch": 1,
+    "timer": "perf_counter_ns",
+    "inputs": "in-memory RGB, mount, trace, swatch"
+  },
+  "shuffle_seed": 3826,
+  "repeats": 3,
+  "warmup_per_mode": 48,
+  "queries": 3600,
+  "decisions": "1ec93e45b16bab74bcaced69db35f90968bdf3824718b45ed54e02f339dba200",
+  "source": "34d290be7160f021a93c7eac6e671a7d09ec3f8380394ef72680f8de0b12fdd8",
+  "sha256": "62345dee764b28c5b377d93568ca305c9d4d92e76702dad21070f1af7e58ec94",
+  "total": {
+    "single": {
+      "calls": 10800,
+      "mean_ms": 1.1167,
+      "p50_ms": 1.0877,
+      "p95_ms": 1.2861,
+      "p99_ms": 1.7238
+    },
+    "active": {
+      "calls": 10800,
+      "mean_ms": 1.2709,
+      "p50_ms": 1.0954,
+      "p95_ms": 2.2,
+      "p99_ms": 2.476
+    },
+    "always": {
+      "calls": 10800,
+      "mean_ms": 2.241,
+      "p50_ms": 2.1821,
+      "p95_ms": 2.5832,
+      "p99_ms": 3.2647
+    }
+  },
+  "conditional": {
+    "0": {
+      "calls": 9309,
+      "mean_ms": 1.1171,
+      "p50_ms": 1.0889,
+      "p95_ms": 1.2764,
+      "p99_ms": 1.7147
+    },
+    "1": {
+      "calls": 1491,
+      "mean_ms": 2.231,
+      "p50_ms": 2.1715,
+      "p95_ms": 2.5855,
+      "p99_ms": 3.2704
+    }
+  },
+  "passes": [
+    {
+      "single": {
+        "calls": 3600,
+        "mean_ms": 1.148,
+        "p50_ms": 1.0903,
+        "p95_ms": 1.5319,
+        "p99_ms": 1.8672
+      },
+      "active": {
+        "calls": 3600,
+        "mean_ms": 1.3061,
+        "p50_ms": 1.0979,
+        "p95_ms": 2.226,
+        "p99_ms": 2.998
+      },
+      "always": {
+        "calls": 3600,
+        "mean_ms": 2.2934,
+        "p50_ms": 2.1854,
+        "p95_ms": 3.034,
+        "p99_ms": 3.4563
+      }
+    },
+    {
+      "single": {
+        "calls": 3600,
+        "mean_ms": 1.1067,
+        "p50_ms": 1.0871,
+        "p95_ms": 1.2215,
+        "p99_ms": 1.4682
+      },
+      "active": {
+        "calls": 3600,
+        "mean_ms": 1.2561,
+        "p50_ms": 1.0957,
+        "p95_ms": 2.1942,
+        "p99_ms": 2.3403
+      },
+      "always": {
+        "calls": 3600,
+        "mean_ms": 2.2241,
+        "p50_ms": 2.184,
+        "p95_ms": 2.4218,
+        "p99_ms": 2.9268
+      }
+    },
+    {
+      "single": {
+        "calls": 3600,
+        "mean_ms": 1.0955,
+        "p50_ms": 1.0857,
+        "p95_ms": 1.197,
+        "p99_ms": 1.3124
+      },
+      "active": {
+        "calls": 3600,
+        "mean_ms": 1.2504,
+        "p50_ms": 1.0934,
+        "p95_ms": 2.1927,
+        "p99_ms": 2.36
+      },
+      "always": {
+        "calls": 3600,
+        "mean_ms": 2.2056,
+        "p50_ms": 2.1774,
+        "p95_ms": 2.3618,
+        "p99_ms": 2.5987
+      }
+    }
+  ],
+  "mean_saving_vs_always_pct": 43.2909
+}

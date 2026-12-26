@@ -250,7 +250,128 @@ def verify_chain(out, seen):
     print("Verified 480 ordered two-pick missions across six sensing policies.")
 
 
+def strings(rows):
+    return [{k: str(v) for k, v in row.items()} for row in rows]
+
+
+def verify_four(out, seen):
+    from . import four
+    from .quartet import SETS, WIDTHS, problem
+
+    config = read(out / "frozen.json")
+    expect(config == four.freeze(out, read_records(out / "dev.csv")), "Transfer freeze changed")
+    pilot = read(out / "pilot.json")
+    expect(
+        pilot["grid"] == config["grid"][:12]
+        and pilot["selected"] == four.BASE
+        and all(pilot[k] == config[k] for k in ("dev", "policy", "world", "cost")),
+        "Original acquisition development grid changed",
+    )
+    for split in ("dev", "test"):
+        path = out / f"{split}.csv"
+        raw = out / f"{split}_rgb.npz"
+        decisions = out / f"{split}_decisions.csv"
+        start, n = SETS[split]
+        rows = read_records(path)
+        seeds = range(start, start + n)
+        expect(len(rows) == 4 * n and not seen.intersection(seeds), "Invalid four-object split")
+        seen.update(seeds)
+        with np.load(raw, allow_pickle=False) as z:
+            rgb = z["rgb"]
+            expect(
+                rgb.shape == (n, 4, 64, 64, 3)
+                and rgb.dtype == np.uint8
+                and np.array_equal(z["seed"], list(seeds)),
+                "Wrong four-object sensor archive",
+            )
+        for i in range(n):
+            task, sides, _ = problem(split, i)
+            for j in range(4):
+                r = rows[4 * i + j]
+                expect(
+                    tuple(
+                        int(r[k])
+                        for k in ("seed", "query", "width", "screen_a", "screen_b", "near")
+                    )
+                    == (start + i, j, WIDTHS[j], *sides, int(task.near))
+                    and r["chip"] == task.colors[j].tobytes().hex(),
+                    "Wrong four-object setup",
+                )
+                for k in "01234":
+                    ok, placed, lifted, wrong = [
+                        int(r[what + k]) for what in ("ok", "placed", "lifted", "wrong")
+                    ]
+                    miss, shift = float(r["miss" + k]), float(r["shift" + k])
+                    expect(
+                        (not placed or (lifted and miss <= 24))
+                        and bool(ok)
+                        == (r["reason" + k] == "ok")
+                        == bool(placed and not wrong and shift <= 20)
+                        and 0 <= miss < 1000
+                        and 0 <= shift < 1000,
+                        "Four-object verdict mismatch",
+                    )
+                    if k != "4":
+                        expect(
+                            0 <= int(r["n" + k]) <= 4096 and np.isfinite(float(r["risk" + k])),
+                            "Invalid visual evidence",
+                        )
+        plans = four.plans(rows, config["selected"])
+        expect(strings(plans) == read_records(decisions), "Four-object requests differ")
+        expected = dict(
+            split=split,
+            sha256=digest(path),
+            cameras=digest(raw),
+            paths=digest(decisions),
+            **four.metrics(rows, plans),
+        )
+        expect(read(path.with_suffix(".json")) == expected, "Transfer report mismatch")
+    print("Verified 2,400 held-out four-object instructions, 12,000 branches and both grids.")
+
+
+def verify_transfer(out):
+    from . import confidence, transfer
+
+    locked, cross = confidence.freeze(out)
+    expect(read(out / "confidence.json") == locked, "Fitted confidence selection changed")
+    expect(read_records(out / "cross.csv") == strings(cross), "Cross-fitted decisions changed")
+    report = read(out / "tless.json")
+    expected, decisions = transfer.summarize(out, locked, report["features"])
+    expect(expected == report and len(decisions) == 2018, "Unexpected T-LESS transfer")
+    expect(
+        strings(decisions) == read_records(out / "tless_decisions.csv"), "T-LESS decisions differ"
+    )
+    tasks, refs, test = set(), set(), set()
+    for r in read_records(out / "tless.csv"):
+        key = r["scene"], r["first"], r["target"]
+        expect(
+            key not in tasks and int(r["first"]) < int(r["second"]),
+            "Duplicate or unordered request",
+        )
+        tasks.add(key)
+        test.update((r["scene"], r[t]) for t in ("first", "second"))
+        if r["ref"] == "unavailable":
+            continue
+        scene, frame, _ = r["ref"].split("/")
+        refs.add((scene, frame))
+        expect(scene == r["scene"] and int(frame) < int(r["first"]), "T-LESS reference leakage")
+        for m in transfer.point.METHODS:
+            for v in ("1", "2"):
+                hit = int(r[m + "_hit" + v])
+                expect(
+                    0 <= int(r[m + "_p" + v]) < transfer.point.W * transfer.point.H
+                    and hit in (0, 1)
+                    and (not hit or int(r["pixels" + v]) > 0),
+                    "Invalid T-LESS prediction",
+                )
+    expect(not refs.intersection(test) and len(report["by_scene"]) == 20, "T-LESS folds overlap")
+    print("Verified 4,424 cross-fitted predictions and 2,018 independent T-LESS queries.")
+
+
 def verify(root=Path(".")):
+    from . import timing
+    from .check_assets import check
+
     root = Path(root)
     base = root / "examples/target"
     out = root / "results/target"
@@ -259,6 +380,15 @@ def verify(root=Path(".")):
     seen = verify_data(base)
     verify_primary(out, base)
     verify_chain(out / "chain", seen)
+    verify_four(out / "four", seen)
+    verify_transfer(out / "point")
+    local = read(out / "timing/report.json")
+    expect(
+        local == timing.summary(out / "timing/calls.csv", out, local["environment"]),
+        "CPU timing table differs from raw events",
+    )
+    print("Verified the order, views, actions and duration summaries for 32,400 CPU calls.")
+    check(root)
 
 
 if __name__ == "__main__":
