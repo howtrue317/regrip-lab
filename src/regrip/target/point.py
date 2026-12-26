@@ -15,7 +15,7 @@ from .encode import SETS, archive, normalize
 from .point_rgb import H, W
 from .retrieval import READ_COST, folds, read_records, write_records
 
-METHODS = ("copy", "hsv", "prototype", "contrast", "mix")
+METHODS = ("copy", "hsv", "prototype", "contrast", "mix", "local", "reject", "hybrid")
 CUTS = (0.005, 0.01, 0.02, 0.035, 0.05, 0.075, 0.10, 0.15)
 V, U = np.mgrid[:H, :W]
 
@@ -46,7 +46,15 @@ def signature(rgb, tokens, mask):
     )
     hist = 2 * hist + np.roll(hist, -1, axis=0) + np.roll(hist, 1, axis=0)
     hist = np.sqrt(hist / max(float(hist.max()), 1))
-    return prior, positive, normalize(positive - background * 0.5), hist
+    # Keep positive patches and hard background lookalikes from the reference.
+    pos = tokens[area >= min(0.5, float(area.max()))]
+    neg = tokens[area == 0]
+    if len(neg) == 0:
+        raise ValueError("No background available in reference")
+    close = np.argsort(neg @ positive, kind="stable")[-64:]
+    uniform = np.linspace(0, len(neg) - 1, min(64, len(neg)), dtype=int)
+    neg = neg[np.unique(np.r_[close, uniform])]
+    return prior, positive, normalize(positive - background * 0.5), hist, pos, neg
 
 
 def peak(values):
@@ -62,14 +70,25 @@ def predict(reference, rgb, tokens):
     """No query annotation, candidate center, object ID or prior score as input."""
     import cv2
 
-    prior, pos, contrast, hist = reference
+    prior, pos, contrast, hist, positive, negative = reference
     color = cv2.calcBackProject(
         [cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)], [0, 1, 2], hist, [0, 180, 0, 256, 0, 256], 255
     )
     hue = cv2.resize(color.astype(np.float32) / 255.0, (W, H), interpolation=cv2.INTER_AREA)
     proto = tokens @ pos
     centered = tokens @ contrast
-    maps = (hue, proto, centered, 0.8 * centered + 0.2 * hue)
+    x = tokens.reshape(-1, tokens.shape[-1])
+    local = (x @ positive.T).max(1).reshape(H, W)
+    reject = local - 0.8 * (x @ negative.T).max(1).reshape(H, W)
+    maps = (
+        hue,
+        proto,
+        centered,
+        0.8 * centered + 0.2 * hue,
+        local,
+        reject,
+        0.45 * reject + 0.40 * centered + 0.15 * hue,
+    )
     out = {"copy": (prior, 0.0, 0.0)}
     for name, m in zip(METHODS[1:], maps, strict=True):
         smooth = cv2.GaussianBlur(m, (3, 3), 0.65)
