@@ -4,16 +4,52 @@
 用 MuJoCo 重放同一次试抓，比较固定动作、连续几何纠偏和学习残差。</p>
 
 <p align="center">
-  <a href="https://howtrue317.github.io/regrip-lab/"><strong>在线演示与逐场景分析 ↗</strong></a> ·
+  <a href="https://howtrue317.github.io/regrip-lab/experiments.html"><strong>在线演示 · 浏览 4,800 项测试 ↗</strong></a> ·
   <a href="../README.md">English</a> ·
   <a href="PROTOCOL.md">实验设计</a> ·
   <a href="REPRODUCE.md">复现指南</a> ·
-  <a href="../results/audit.csv">原始结果</a>
+  <a href="../results/factor/factor.csv">逐条结果</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/howtrue317/regrip-lab/actions/workflows/checks.yml"><img src="https://github.com/howtrue317/regrip-lab/actions/workflows/checks.yml/badge.svg?branch=main" alt="GitHub Actions 自动化测试"></a>
 </p>
+
+**单帧策略在 4,800 项仿真测试中成功放置 4,683 次。** 首版卷积网络成功 3,990 次。新版从 83.13% 提升到 **97.56%**，配对提升 **14.44 个百分点**，95% 区间为 +12.75 至 +16.15。测试包含 600 个新位置，每个位置切换 8 种条件。统计时每个位置的 8 条结果一起抽样。
+
+[![同一画面中有绿色物块和浅绿色标记。首版模型把 214 个放置标记像素认成物块，物块放置误差为 180.9 毫米。新版避开了标记，最终误差为 5.7 毫米。](media/decision-388452.png)](https://howtrue317.github.io/regrip-lab/experiments.html#clip-marker)
+
+[播放成功案例](https://howtrue317.github.io/regrip-lab/experiments.html#clip-marker) · [播放退步案例](https://howtrue317.github.io/regrip-lab/experiments.html#clip-miss) · [检查这一帧的误检](https://howtrue317.github.io/regrip-lab/experiments.html#case-open-color_marker-388452) · [中文实验记录与下一步](research/NOTES.zh-CN.md) · [复现实验](research/README.md)
+
+## v0.2 实验如何改进策略
+
+**从一次退步定位问题。** 当夹爪没有闭合且放置标记换色时，首版视觉模型在原色物块上只成功 418/600，旧红色规则能成功 528 次。保留[这次失败](../results/variation/compound.json)后，重新采样位置，逐一切换夹爪命令、物块颜色和标记颜色，观察是哪项变化影响了放置。
+
+**用同一姿态的不同配色训练。** [20,939 参数的卷积网络](../src/regrip/variation/semantic.py)既学习区分背景、物块和放置标记，也约束两张图的物块预测保持一致。部署到仿真时，[策略](../src/regrip/variation/policy.py)只看一张 64 × 64 RGB 图像、相机安装角和最近 20 步夹爪记录。几何投影和学习残差给出连续 XY 纠偏量，最多重抓一次。仿真物体编号只用于训练标签和事后核对。
+
+| 新版测试 | 首版卷积网络 | 配对训练模型 | 原始记录 |
+|---|---:|---:|---|
+| 600 个位置，各 8 种条件 | 3,990 / 4,800 | **4,683 / 4,800** | [配对统计](../results/factor/factor.json) |
+| 其中，夹爪未闭合且物块与标记都换色 | 398 / 600 | **582 / 600** | [逐条动作](../results/factor/factor.csv) |
+| 常规 50 毫米物块独立复测 | **589 / 600** | 588 / 600 | [明细](../results/factor/regular.json) |
+| 视角、摩擦等变化的 50 毫米物块独立复测 | 598 / 600 | **600 / 600** | [明细](../results/factor/shifted.json) |
+
+4,800 项测试中，新版挽回 **699** 次，新增 **6** 次失败。同样使用配对训练的二分类模型成功 **4,685** 次。三分类在开发集胜出，测试时按[预先锁定的方案](../results/factor/frozen.json)报告。这些结果支持整套改动，无法证明单独增加一个标记类别有额外收益。
+
+**按需读取另一侧相机。** [独立的 1,200 个位置](../results/second/test.json)中，单视角成功 1,169 次，目标像素不足时按需补看成功 **1,187 次，只多读 72 帧**。每次重抓都读取两路图像的对照成功 1,185 次，多读 1,080 帧。这里的触发条件是主相机预测少于 7 个物块像素。实验没有模拟硬件切换延迟。[逐个查看 72 次补拍](https://howtrue317.github.io/regrip-lab/experiments.html#second)。
+
+**两项真机日志验证。** [UR10](https://huggingface.co/datasets/benudavis/cluttered_grasp) 的混合采集批次放大了时间窗口模型的表面提升。[UR5-Fail](https://huggingface.co/datasets/paulpacaud/ur5fail_test_dataset) 中，多视角变化模型的测试平衡准确率从 57.24% 降到 51.70%。两项模型都只用于离线诊断。尚未进行真机闭环验证。[实验设计](research/DESIGN.md) · [实验日志及退步记录](research/LOG.md) · [冻结结果](../results/field/holdout.json)
+
+```bash
+python -m pip install -e ".[dev]"
+regrip verify                        # 离线复算发布统计
+regrip factor test --workers 4         # 用 CPU 重跑配对抓放
+regrip second test                    # 单独复测按需补拍
+```
+
+## 初版实验 · v0.1
+
+以下保留原有红色方块实验与独立的种子划分。[打开旧版演示](https://howtrue317.github.io/regrip-lab/)。
 
 [![相同试抓下的两次重放。左边按固定步长重抓失败，右边同时修正两个方向后成功放置。](media/replay.gif)](https://howtrue317.github.io/regrip-lab/#demo-510005)
 
@@ -138,6 +174,6 @@ regrip export-h5 --count 6 --out runs/episodes.h5
 
 ## 适用范围与开源来源
 
-实验为单方块桌面仿真。首抓提议来自带噪声的仿真真值，工作台高度已知，目标颜色明显，底层动作由脚本执行。结果只适用于本实验的采样和评分规则。尚未验证真机、多物体、开放类别识别和语言条件控制。
+实验为单方块桌面仿真。首抓提议来自带噪声的仿真真值，工作台高度已知，场景中只有一个待抓物块，底层动作由脚本执行。结果只适用于本实验的采样和评分规则。尚未验证真机控制、多物体、开放类别识别和语言条件控制。
 
 项目基于 [Gymnasium-Robotics](https://github.com/Farama-Foundation/Gymnasium-Robotics) 的 FetchPickAndPlace 环境扩展，使用 [MuJoCo](https://github.com/google-deepmind/mujoco) 与 [PyTorch](https://github.com/pytorch/pytorch)。[MIT 许可](../LICENSE) · [第三方资产说明](../THIRD_PARTY.md) · [测试用例](../tests/)

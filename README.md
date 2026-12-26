@@ -4,16 +4,52 @@
 A paired MuJoCo benchmark for visual grasp recovery with a Fetch arm.</p>
 
 <p align="center">
-  <a href="https://howtrue317.github.io/regrip-lab/"><strong>Open interactive demo ↗</strong></a> ·
+  <a href="https://howtrue317.github.io/regrip-lab/experiments.html"><strong>Interactive demo · 4,800 trials ↗</strong></a> ·
   <a href="docs/README.zh-CN.md"><strong>中文说明</strong></a> ·
   <a href="docs/PROTOCOL.md">Protocol</a> ·
   <a href="docs/REPRODUCE.md">Reproduce</a> ·
-  <a href="results/audit.csv">Raw results</a>
+  <a href="results/factor/factor.csv">Trial log</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/howtrue317/regrip-lab/actions/workflows/checks.yml"><img src="https://github.com/howtrue317/regrip-lab/actions/workflows/checks.yml/badge.svg?branch=main" alt="GitHub Actions CPU checks"></a>
 </p>
+
+**4,683 successful placements in 4,800 paired MuJoCo trials.** The first CNN finished 3,990. The new single-frame policy gained **14.44 percentage points** (83.13% → 97.56%, paired 95% interval +12.75 to +16.15). We used 600 new positions, each under eight conditions. All eight outcomes for one position travel together during resampling.
+
+[![A green block and a green goal. The first network includes 214 goal pixels in its grasp mask and misses by 180.9 mm. The paired model excludes the marker and finishes 5.7 mm away.](docs/media/decision-388452.png)](https://howtrue317.github.io/regrip-lab/experiments.html#clip-marker)
+
+[Watch the recovery](https://howtrue317.github.io/regrip-lab/experiments.html#clip-marker) · [Watch a regression](https://howtrue317.github.io/regrip-lab/experiments.html#clip-miss) · [Inspect the input and masks](https://howtrue317.github.io/regrip-lab/experiments.html#case-open-color_marker-388452) · [Reproduce v0.2](docs/research/README.md)
+
+## What changed in v0.2
+
+**The first visual model mistook the goal for the block.** On a compound challenge it placed only 418/600 warm blocks, below the original red rule's 528. We kept the [failed run](results/variation/compound.json), then isolated three factors on fresh poses. Each position crosses the gripper command, object paint and marker paint. From each probe the simulator restores exactly the same state before trying a different correction.
+
+**Learn what to localize.** A [20,939-parameter CNN](src/regrip/variation/semantic.py) sees two differently painted views per training pose. Its loss rewards overlap with the visible block and agreement across appearances. At inference, [one 64 × 64 RGB frame, mount angles and a 20-step hand trace](src/regrip/variation/policy.py) drive a calibrated XY correction. Renderer IDs supply labels during training and later diagnostics. The arm still gets at most one retry.
+
+| New evaluation | First CNN | Paired model | Evidence |
+|---|---:|---:|---|
+| All eight conditions at 600 positions | 3,990 / 4,800 | **4,683 / 4,800** | [Paired statistics](results/factor/factor.json) |
+| Missed close, both colors randomized¹ | 398 / 600 | **582 / 600** | [Per-view records](results/factor/factor.csv) |
+| Standard 50 mm, regular | **589 / 600** | 588 / 600 | [Table](results/factor/regular.json) |
+| Standard 50 mm, shifted | 598 / 600 | **600 / 600** | [Table](results/factor/shifted.json) |
+
+¹ One of the eight conditions above. Across all 4,800 trials, the paired model recovered **699** misses and introduced **6**. A binary version trained the same way reached **4,685**. The data support the overall intervention. They do not isolate a gain from the extra marker class. We kept the [development-selected model](results/factor/frozen.json).
+
+**When is another camera worth reading?** On [1,200 separate test poses](results/second/test.json), the single-view policy placed 1,169 blocks. Requesting the opposite view on low-support retries produced **1,187 placements with 72 extra reads**. Reading both on every retry gave 1,185 with 1,080 extra reads. This simulated camera experiment does not model latency. [Browse the 72 observations](https://howtrue317.github.io/regrip-lab/experiments.html#second).
+
+**Two real-robot checks.** [UR10 logs](https://huggingface.co/datasets/benudavis/cluttered_grasp) exposed collection bias. [UR5-Fail](https://huggingface.co/datasets/paulpacaud/ur5fail_test_dataset) exposed ambiguous image-only labels and a drop from 57.24% to 51.70% test balanced accuracy. Both heads remain offline diagnostics. Hardware deployment is untested. [Protocol](docs/research/DESIGN.md) · [All results and rejected changes](docs/research/LOG.md) · [Frozen scores](results/field/holdout.json)
+
+```bash
+python -m pip install -e ".[dev]"
+regrip verify                         # Rebuild the published statistics offline
+regrip factor test --workers 4          # Run the paired physics comparisons on CPU
+regrip second test                     # Evaluate the optional opposite camera
+```
+
+## Original benchmark · v0.1
+
+The following results use the earlier red-block protocol and its own seed partitions. [Open the original explorer](https://howtrue317.github.io/regrip-lab/).
 
 [![Two Fetch arms replay the same pickup. A fixed X offset misses. The continuous XY correction places the cube.](docs/media/replay.gif)](https://howtrue317.github.io/regrip-lab/#demo-510005)
 
@@ -136,6 +172,6 @@ regrip export-h5 --count 6 --out runs/episodes.h5
 
 ## Scope and attribution
 
-The initial pick proposal comes from a noisy simulator pose. The table height is known, the cube has a distinctive color and low-level motion is scripted. Results apply to this balanced simulation protocol. Hardware, cluttered scenes, general object recognition and language-conditioned control remain untested.
+The initial pick proposal comes from a noisy simulator pose. The table height is known, the scene contains one box and low-level motion is scripted. Results apply to this balanced simulation protocol. Hardware, cluttered scenes, general object recognition and language-conditioned control remain untested.
 
 ReGrip Lab extends [Gymnasium-Robotics](https://github.com/Farama-Foundation/Gymnasium-Robotics) FetchPickAndPlace in [MuJoCo](https://github.com/google-deepmind/mujoco) with [PyTorch](https://github.com/pytorch/pytorch) models. [MIT license](LICENSE) · [Upstream assets and notices](THIRD_PARTY.md) · [Tests](tests/)

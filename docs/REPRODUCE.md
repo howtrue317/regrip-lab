@@ -1,5 +1,7 @@
 # Reproduce the release
 
+For the paired paint study, optional opposite sensor and external UR10 and UR5-Fail checks, see the [v0.2 reproduction guide](research/README.md). The original v0.1 pipeline remains below.
+
 [Open the interactive report](https://howtrue317.github.io/regrip-lab/) · [Inspect a recovery](https://howtrue317.github.io/regrip-lab/#demo-510129) · [Inspect a regression](https://howtrue317.github.io/regrip-lab/#demo-410200)
 
 Use the repository root as the working directory. Python 3.12 on macOS arm64 was used for the recorded run. Other systems may differ in rendering, floating-point contact dynamics and installable wheels. The following commands use a POSIX shell.

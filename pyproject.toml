@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "regrip-lab"
-version = "0.1.0"
-description = "Counterfactual grasp recovery under camera and contact shift in MuJoCo"
+version = "0.2.0"
+description = "Paired grasp recovery, selective second views and real-robot log diagnostics"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
