@@ -1,0 +1,67 @@
+{
+  "seed": 8080150,
+  "query": 1,
+  "steps": 106,
+  "fps": 15,
+  "series": [
+    {
+      "method": "original",
+      "success": false,
+      "stages": [
+        {
+          "stage": 1,
+          "target": 1,
+          "chip": "8146bd",
+          "selected": 0,
+          "miss": 146.05486947089693,
+          "reason": "disturbed",
+          "sensors": [
+            {
+              "view": 0,
+              "index": 0,
+              "pixels": 65
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "revised",
+      "success": true,
+      "stages": [
+        {
+          "stage": 1,
+          "target": 1,
+          "chip": "8146bd",
+          "selected": 3,
+          "miss": 1.328173539760552,
+          "reason": "ok",
+          "sensors": [
+            {
+              "view": 0,
+              "index": 0,
+              "pixels": 65
+            },
+            {
+              "view": 180,
+              "index": 1,
+              "pixels": 31
+            },
+            {
+              "view": 90,
+              "index": 3,
+              "pixels": 141
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "observer": "Baffle translucent in spectator view only. Camera chips show original RGB.",
+  "frames": 153,
+  "artifacts": {
+    ".png": "7e0fede4c9696b9bdf18cad3922cc8625e5f882a3bd52ba6d2c81af8ec86803c",
+    ".mp4": "7f6fb6d211f0da2ee8a90a06b8b971bde6f0f8ab397c08bd36a5d11dc1407039",
+    ".npz": "e54344c303d81b22128e02c5639696ddd6e2e43f2c4fa81bc792e32519d5ba37"
+  }
+}

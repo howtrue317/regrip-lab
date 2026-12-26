@@ -13,6 +13,7 @@ from ..vision import Camera
 from . import chain
 from .perception import color_match
 from .policy import TargetPolicy
+from .quartet import Quartet
 from .retrieval import read_records
 from .router import VIEWS
 from .traces import agree
@@ -24,6 +25,7 @@ CLIPS = {
     "loss": (8030841, 1, "single", "active", 140),
     "sequence": (8060056, None, "front", "active", 135),
     "third": (8060028, None, "active", "escalate", 135),
+    "four": (8080150, 1, "original", "revised", 135),
 }
 NAMES = {
     "single": "Front only",
@@ -31,6 +33,8 @@ NAMES = {
     "color": "Color threshold",
     "active": "Selective view",
     "escalate": "Up to three views",
+    "original": "Area only",
+    "revised": "Area + uncertainty",
 }
 REASONS = {
     "ok": "Placed",
@@ -69,13 +73,17 @@ class Recorder:
         orbit.azimuth = self.az
         orbit.elevation = -38
         # Make only the observer's screen translucent. Restore before the policy reads it.
-        panel = c.model.geom("screen").rgba
-        opacity = panel[3]
+        panels = [c.model.geom("screen").rgba]
+        if isinstance(c, Quartet):
+            panels.append(c.model.geom("screen2").rgba)
+        opacity = [p[3] for p in panels]
         try:
-            panel[3] *= 0.17
+            for p in panels:
+                p[3] *= 0.17
             view = self.cam._view(c)
         finally:
-            panel[3] = opacity
+            for p, alpha in zip(panels, opacity, strict=True):
+                p[3] = alpha
         self.frames.append((view, phase, len(self.stages) - 1))
 
 
@@ -83,7 +91,22 @@ def record(c, cam, observer, policy, key, mode, root):
     seed, j, _, _, az = CLIPS[key]
     show = Recorder(observer, az)
     res = root / "results/target"
-    if j is None:
+    if key == "four":
+        from .four_live import Logs, replay
+        from .quartet import SETS
+
+        _, _, score = replay(
+            c,
+            lambda a: cam.observe(c, azimuth_offset=a),
+            policy,
+            Logs(root),
+            seed - SETS["test"][0],
+            j,
+            mode,
+            show,
+        )
+        ok = score.clean
+    elif j is None:
         t = chain.mission("test", seed - chain.SETS["test"][0])
         row = chain.rollout(c, cam, policy, t, mode, show)
         official = next(
@@ -265,7 +288,8 @@ def render(root, key):
     out.mkdir(parents=True, exist_ok=True)
     seed, j, a, b, _ = CLIPS[key]
     policy = TargetPolicy(root)
-    with Trio() as cell, Camera(cell) as cam, Camera(cell, width=596, height=400) as observer:
+    world = Quartet if key == "four" else Trio
+    with world() as cell, Camera(cell) as cam, Camera(cell, width=596, height=400) as observer:
         left, s1, p1 = record(cell, cam, observer, policy, key, a, root)
         right, s2, p2 = record(cell, cam, observer, policy, key, b, root)
     np.testing.assert_array_equal(p1[a + "_xyz"][:31], p2[b + "_xyz"][:31])

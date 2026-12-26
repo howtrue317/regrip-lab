@@ -4,15 +4,14 @@ from pathlib import Path
 
 
 def register(sub):
-    p = sub.add_parser("target", help="Inspect and replay a three-object or two-pick decision")
-    p.add_argument("stage", choices=("demo", "sequence", "verify", "site"))
-    p.add_argument("--seed", type=int, help="Layout seed. Default 8030921 or 8060056 (sequence)")
+    p = sub.add_parser("target", help="Replay a three-object, four-object or two-pick decision")
+    p.add_argument("stage", choices=("demo", "sequence", "four", "verify", "site"))
+    p.add_argument("--seed", type=int, help="Default 8030921, 8060056 (sequence) or 8080150 (four)")
     p.add_argument(
         "--object",
         dest="target",
         type=int,
-        choices=(1, 2, 3),
-        default=1,
+        choices=(1, 2, 3, 4),
         help="One-based prompt number, as in the browser",
     )
     p.add_argument("--simulate", action="store_true", help="Re-execute both demo actions in MuJoCo")
@@ -106,7 +105,11 @@ def sequence(seed):
 
 def run(a):
     if a.stage == "demo":
-        demo(a.seed if a.seed is not None else 8030921, a.target, a.simulate)
+        demo(a.seed if a.seed is not None else 8030921, a.target or 1, a.simulate)
+    elif a.stage == "four":
+        from .four_live import demo as four_demo
+
+        four_demo(a.seed if a.seed is not None else 8080150, a.target or 2)
     elif a.stage == "sequence":
         sequence(a.seed if a.seed is not None else 8060056)
     elif a.stage == "site":

@@ -1,0 +1,23 @@
+{
+  "sheets": {
+    "four-00.png": "4203d97e6c7ba896a2bec121cab7630602f22e85038fb5e06482178bb85c03b5",
+    "four-01.png": "4d32e20501303b6eca58b0c77b54350742b9fa18fcb32b684be195b33e9de156",
+    "four-02.png": "85c20196f00db5f7768af77c6f6e8bb97b54786565aacf2246d55a52f56781e0",
+    "four-03.png": "d0fbab4b302ca6ed0c140f0454977748f3b3d03f0d0e896af127f4b7f89eb649",
+    "four-04.png": "d82d8cb3aa0148aa38fdb2379eaaf1198280612e3d5a37fa2788ea550556e02e",
+    "four-05.png": "72b3be4dd08cdbd812983786ca50742db24542c167da628750cb44803a6799d6"
+  },
+  "source": "ebc0b921fb92f66b2ec6f19c63ad2be8fc4723b23b9211e11ef894a644b73d60",
+  "callbacks": {
+    "original": {
+      "attempts": 2400,
+      "clean": 2320,
+      "reads": 483
+    },
+    "revised": {
+      "attempts": 2400,
+      "clean": 2385,
+      "reads": 873
+    }
+  }
+}
