@@ -1,0 +1,122 @@
+{
+  "grid": [
+    {
+      "gate": "support",
+      "next_view": "back",
+      "limit": 2,
+      "clean": 565,
+      "reads": 121,
+      "third": 0,
+      "utility": 560.16
+    },
+    {
+      "gate": "support",
+      "next_view": "back",
+      "limit": 3,
+      "clean": 565,
+      "reads": 147,
+      "third": 26,
+      "utility": 559.12
+    },
+    {
+      "gate": "support",
+      "next_view": "near",
+      "limit": 2,
+      "clean": 552,
+      "reads": 121,
+      "third": 0,
+      "utility": 547.16
+    },
+    {
+      "gate": "support",
+      "next_view": "near",
+      "limit": 3,
+      "clean": 564,
+      "reads": 142,
+      "third": 21,
+      "utility": 558.32
+    },
+    {
+      "gate": "risk",
+      "next_view": "back",
+      "limit": 2,
+      "clean": 570,
+      "reads": 266,
+      "third": 0,
+      "utility": 559.36
+    },
+    {
+      "gate": "risk",
+      "next_view": "back",
+      "limit": 3,
+      "clean": 572,
+      "reads": 383,
+      "third": 117,
+      "utility": 556.68
+    },
+    {
+      "gate": "risk",
+      "next_view": "near",
+      "limit": 2,
+      "clean": 557,
+      "reads": 266,
+      "third": 0,
+      "utility": 546.36
+    },
+    {
+      "gate": "risk",
+      "next_view": "near",
+      "limit": 3,
+      "clean": 574,
+      "reads": 395,
+      "third": 129,
+      "utility": 558.2
+    },
+    {
+      "gate": "either",
+      "next_view": "back",
+      "limit": 2,
+      "clean": 570,
+      "reads": 269,
+      "third": 0,
+      "utility": 559.24
+    },
+    {
+      "gate": "either",
+      "next_view": "back",
+      "limit": 3,
+      "clean": 572,
+      "reads": 387,
+      "third": 118,
+      "utility": 556.52
+    },
+    {
+      "gate": "either",
+      "next_view": "near",
+      "limit": 2,
+      "clean": 557,
+      "reads": 269,
+      "third": 0,
+      "utility": 546.24
+    },
+    {
+      "gate": "either",
+      "next_view": "near",
+      "limit": 3,
+      "clean": 574,
+      "reads": 400,
+      "third": 131,
+      "utility": 558.0
+    }
+  ],
+  "selected": {
+    "gate": "support",
+    "next_view": "back",
+    "limit": 2
+  },
+  "cost": 0.04,
+  "source": "ec5b90bf3cd12f90866532f58f46ffc0e4fb77722beff734985c67f37a37deb9",
+  "world": "1ad765a452f40fbbbebbc0521905cdb8387940c5356b399cd0de608941277c84",
+  "policy": "c2935d67d5f718e4917adfdd78709c7db7d68f47c5546349f5f481a8f1a131e3",
+  "dev": "94f39b01bea7f935ca6bead2093c8f82da334c7a839893598c89b28594ad70a0"
+}

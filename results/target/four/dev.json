@@ -1,0 +1,162 @@
+{
+  "split": "dev",
+  "sha256": "94f39b01bea7f935ca6bead2093c8f82da334c7a839893598c89b28594ad70a0",
+  "cameras": "b2ce592eb4f5161c49a6b6993e3161a7a2a14766f88e62746252b8d4bc5fa4f2",
+  "paths": "e1210f45530dad941472839b8fbb06c0193023ae0bcdbb5294bfe4c3f297b060",
+  "n": 576,
+  "scores": {
+    "front": {
+      "clean": 503,
+      "placed": 512,
+      "disturbed": 34,
+      "wrong": 0,
+      "all_four": 90,
+      "reads": 0,
+      "third": 0,
+      "per_width": [
+        131,
+        119,
+        123,
+        130
+      ],
+      "utility": 503.0
+    },
+    "back": {
+      "clean": 515,
+      "placed": 520,
+      "disturbed": 31,
+      "wrong": 0,
+      "all_four": 99,
+      "reads": 0,
+      "third": 0,
+      "per_width": [
+        130,
+        129,
+        128,
+        128
+      ],
+      "utility": 515.0
+    },
+    "right": {
+      "clean": 497,
+      "placed": 497,
+      "disturbed": 32,
+      "wrong": 0,
+      "all_four": 89,
+      "reads": 0,
+      "third": 0,
+      "per_width": [
+        127,
+        123,
+        121,
+        126
+      ],
+      "utility": 497.0
+    },
+    "left": {
+      "clean": 491,
+      "placed": 491,
+      "disturbed": 26,
+      "wrong": 0,
+      "all_four": 88,
+      "reads": 0,
+      "third": 0,
+      "per_width": [
+        117,
+        122,
+        124,
+        128
+      ],
+      "utility": 491.0
+    },
+    "oracle": {
+      "clean": 576,
+      "placed": 576,
+      "disturbed": 0,
+      "wrong": 0,
+      "all_four": 144,
+      "reads": 0,
+      "third": 0,
+      "per_width": [
+        144,
+        144,
+        144,
+        144
+      ],
+      "utility": 576.0
+    },
+    "pair": {
+      "clean": 570,
+      "placed": 570,
+      "disturbed": 1,
+      "wrong": 0,
+      "all_four": 138,
+      "reads": 576,
+      "third": 0,
+      "per_width": [
+        144,
+        144,
+        139,
+        143
+      ],
+      "utility": 546.96
+    },
+    "sweep": {
+      "clean": 576,
+      "placed": 576,
+      "disturbed": 0,
+      "wrong": 0,
+      "all_four": 144,
+      "reads": 1728,
+      "third": 576,
+      "per_width": [
+        144,
+        144,
+        144,
+        144
+      ],
+      "utility": 506.88
+    },
+    "original": {
+      "clean": 565,
+      "placed": 567,
+      "disturbed": 3,
+      "wrong": 0,
+      "all_four": 135,
+      "reads": 121,
+      "third": 0,
+      "per_width": [
+        142,
+        140,
+        141,
+        142
+      ],
+      "utility": 560.16
+    },
+    "revised": {
+      "clean": 565,
+      "placed": 567,
+      "disturbed": 3,
+      "wrong": 0,
+      "all_four": 135,
+      "reads": 121,
+      "third": 0,
+      "per_width": [
+        142,
+        140,
+        141,
+        142
+      ],
+      "utility": 560.16
+    }
+  },
+  "revised_minus_original": {
+    "wins": 0,
+    "losses": 0,
+    "delta_pp": 0.0,
+    "ci_pp": [
+      0.0,
+      0.0
+    ]
+  }
+}
