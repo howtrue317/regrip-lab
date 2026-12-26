@@ -1,0 +1,180 @@
+{
+  "dataset": "lmo",
+  "meta": {
+    "dataset": "lmo",
+    "regions": 1498,
+    "version": "bop-visible-100-224-v1",
+    "model": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "archive": "42d7a15f317476ca3980ee7ec0344b691cbadc796835f0b14f72c89a1dcec421",
+    "opencv": "4.11.0",
+    "torch": "2.16.0",
+    "sha256": "aad09ce380f64d9f2e98b18b695edb91f42f202aa6a938e1e7e5e993748e39ea"
+  },
+  "sha256": "04070d89365e67a79f0a7c689c5613720753c23183b6b90dbb294ac34fea30c3",
+  "selected": {
+    "method": "ensemble",
+    "rule": "affinity",
+    "cut": 0.05
+  },
+  "scores": {
+    "box_hsv": {
+      "n": 661,
+      "correct": 530,
+      "accuracy": 0.8018154311649016,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "hsv": {
+      "n": 661,
+      "correct": 577,
+      "accuracy": 0.8729198184568835,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "box_cls": {
+      "n": 661,
+      "correct": 519,
+      "accuracy": 0.7851739788199698,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "cls": {
+      "n": 661,
+      "correct": 562,
+      "accuracy": 0.8502269288956127,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "patch": {
+      "n": 661,
+      "correct": 543,
+      "accuracy": 0.8214826021180031,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "ensemble": {
+      "n": 661,
+      "correct": 601,
+      "accuracy": 0.9092284417549168,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "always": {
+      "n": 661,
+      "correct": 625,
+      "accuracy": 0.9455370650529501,
+      "reads": 661,
+      "swaps": 298,
+      "rescued": 36,
+      "regressed": 12
+    },
+    "active": {
+      "n": 661,
+      "correct": 622,
+      "accuracy": 0.9409984871406959,
+      "reads": 92,
+      "swaps": 69,
+      "rescued": 25,
+      "regressed": 4
+    }
+  },
+  "queries": 661,
+  "no_reference": 0,
+  "by_visibility": {
+    "heavy": {
+      "single": {
+        "n": 75,
+        "correct": 40,
+        "accuracy": 0.5333333333333333,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 75,
+        "correct": 52,
+        "accuracy": 0.6933333333333334,
+        "reads": 37,
+        "swaps": 31,
+        "rescued": 13,
+        "regressed": 1
+      }
+    },
+    "partial": {
+      "single": {
+        "n": 149,
+        "correct": 138,
+        "accuracy": 0.9261744966442953,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 149,
+        "correct": 141,
+        "accuracy": 0.9463087248322147,
+        "reads": 26,
+        "swaps": 22,
+        "rescued": 6,
+        "regressed": 3
+      }
+    },
+    "clear": {
+      "single": {
+        "n": 437,
+        "correct": 423,
+        "accuracy": 0.9679633867276888,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 437,
+        "correct": 429,
+        "accuracy": 0.9816933638443935,
+        "reads": 29,
+        "swaps": 16,
+        "rescued": 6,
+        "regressed": 0
+      }
+    }
+  },
+  "missing_second": 53,
+  "by_scene": {
+    "2": {
+      "single": {
+        "n": 661,
+        "correct": 601,
+        "accuracy": 0.9092284417549168,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 661,
+        "correct": 622,
+        "accuracy": 0.9409984871406959,
+        "reads": 92,
+        "swaps": 69,
+        "rescued": 25,
+        "regressed": 4
+      }
+    }
+  }
+}
