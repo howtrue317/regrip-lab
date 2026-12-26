@@ -21,6 +21,12 @@ GRID = [
     dict(gate=g, next_view=a, limit=m)
     for g, a, m in product(("support", "risk", "either"), ("back", "near"), (2, 3))
 ]
+# Development round two. A confident area alone missed fragmented regions.
+GRID.extend(
+    dict(gate="guard", next_view="back", limit=m, risk_cut=r, far=f)
+    for r in (6, 10, 15, 25, 40)
+    for m, f in ((2, False), (3, False), (3, True))
+)
 STATIC = ("front", "back", "right", "left")
 CONTROL = {
     "pair": dict(gate="all", next_view="back", limit=2),
@@ -28,14 +34,14 @@ CONTROL = {
 }
 
 
-def select(get, *, gate, next_view, limit):
+def select(get, *, gate, next_view, limit, risk_cut=3.0, far=False):
     """Each subsequent observation is conditional on all evidence acquired so far."""
 
     def weak(c):
         if gate == "all":
             return True
-        if gate == "either":
-            return c.risk > 3 or c.support < 55
+        if gate in ("either", "guard"):
+            return c.risk > risk_cut or c.support < 55
         return (c.risk > 3) if gate == "risk" else (c.support < 55)
 
     first = get(0)
@@ -47,6 +53,8 @@ def select(get, *, gate, next_view, limit):
         if limit >= 3 and weak(second):
             best = min(seen, key=lambda c: c.risk)
             side = alternative(best, "near", "raw") if view == 1 else 1
+            if far and view == 1:
+                side = 5 - side
             seen.append(get(side))
             if limit == 4 and weak(seen[-1]):
                 seen.append(get(next(k for k in range(4) if k not in {c.view for c in seen})))
@@ -142,7 +150,9 @@ def freeze(out, rows):
     picked = max(grid, key=lambda r: (r["utility"], -r["reads"]))
     return dict(
         grid=grid,
-        selected={k: picked[k] for k in BASE},
+        selected={
+            k: picked[k] for k in ("gate", "next_view", "limit", "risk_cut", "far") if k in picked
+        },
         cost=COST,
         source=digest(__file__),
         world=digest(Path(__file__).with_name("quartet.py")),

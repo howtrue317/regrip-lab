@@ -2,7 +2,7 @@
   "split": "dev",
   "sha256": "94f39b01bea7f935ca6bead2093c8f82da334c7a839893598c89b28594ad70a0",
   "cameras": "b2ce592eb4f5161c49a6b6993e3161a7a2a14766f88e62746252b8d4bc5fa4f2",
-  "paths": "e1210f45530dad941472839b8fbb06c0193023ae0bcdbb5294bfe4c3f297b060",
+  "paths": "a683571d2ce3df80d312c4c1f75bcf5f9b430dee0919e21d8383c532b373dba1",
   "n": 576,
   "scores": {
     "front": {
@@ -134,29 +134,29 @@
       "utility": 560.16
     },
     "revised": {
-      "clean": 565,
-      "placed": 567,
-      "disturbed": 3,
+      "clean": 573,
+      "placed": 573,
+      "disturbed": 0,
       "wrong": 0,
-      "all_four": 135,
-      "reads": 121,
-      "third": 0,
+      "all_four": 142,
+      "reads": 209,
+      "third": 41,
       "per_width": [
-        142,
-        140,
-        141,
-        142
+        143,
+        143,
+        143,
+        144
       ],
-      "utility": 560.16
+      "utility": 564.64
     }
   },
   "revised_minus_original": {
-    "wins": 0,
+    "wins": 8,
     "losses": 0,
-    "delta_pp": 0.0,
+    "delta_pp": 1.3889,
     "ci_pp": [
-      0.0,
-      0.0
+      0.5208,
+      2.4306
     ]
   }
 }
