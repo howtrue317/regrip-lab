@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 581" width="1080" height="581" role="img">
+<title>The residual changed 11 of 1,200 outcomes</title><desc>Distance to goal for every changed outcome. Lower is better.</desc>
+<rect width="1080" height="581" fill="#F6F9FA" rx="16"/>
+<g font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="30" y="43" font-size="27" font-weight="700" text-anchor="start" fill="#132D42">The residual changed 11 of 1,200 outcomes</text>
+<text x="30" y="76" font-size="18" font-weight="400" text-anchor="start" fill="#4A6379">Final distance to target (mm)</text>
+<circle cx="550" cy="70" r="5.4" fill="white" stroke="#4A6379" stroke-width="2.5"/>
+<text x="566" y="76" font-size="17" font-weight="400" text-anchor="start" fill="#4A6379">Geometry</text>
+<circle cx="709" cy="70" r="5.4" fill="#007765" stroke="#007765" stroke-width="2.5"/>
+<text x="725" y="76" font-size="17" font-weight="400" text-anchor="start" fill="#4A6379">Recovered</text>
+<circle cx="883" cy="70" r="5.4" fill="#AF431F" stroke="#AF431F" stroke-width="2.5"/>
+<text x="899" y="76" font-size="17" font-weight="400" text-anchor="start" fill="#4A6379">Regressed</text>
+<line x1="30" y1="96" x2="1050" y2="96" stroke="#D8E1E6" stroke-width="1"/>
+<text x="30" y="127" font-size="16" font-weight="600" text-anchor="start" fill="#4A6379">Split</text>
+<text x="141" y="127" font-size="16" font-weight="600" text-anchor="start" fill="#4A6379">Seed</text>
+<text x="1040" y="127" font-size="16" font-weight="600" text-anchor="end" fill="#4A6379">Before → after</text>
+<text x="235.0" y="127" font-size="16" font-weight="400" text-anchor="middle" fill="#4A6379">0</text>
+<line x1="235.0" y1="139" x2="235.0" y2="552" stroke="#D8E1E6" stroke-width="1"/>
+<text x="379.0" y="127" font-size="16" font-weight="400" text-anchor="middle" fill="#4A6379">8</text>
+<line x1="379.0" y1="139" x2="379.0" y2="552" stroke="#D8E1E6" stroke-width="1"/>
+<text x="523.0" y="127" font-size="16" font-weight="400" text-anchor="middle" fill="#4A6379">16</text>
+<line x1="523.0" y1="139" x2="523.0" y2="552" stroke="#D8E1E6" stroke-width="1"/>
+<text x="667.0" y="127" font-size="16" font-weight="700" text-anchor="middle" fill="#132D42">24 mm limit</text>
+<path d="M667.0 139 V552" stroke="#516578" stroke-dasharray="5 5" stroke-width="1.8"/>
+<text x="811.0" y="127" font-size="16" font-weight="400" text-anchor="middle" fill="#4A6379">32</text>
+<line x1="811.0" y1="139" x2="811.0" y2="552" stroke="#D8E1E6" stroke-width="1"/>
+<text x="30" y="170" font-size="15" font-weight="700" text-anchor="start" fill="#132D42">SHIFTED</text>
+<text x="141" y="171" font-size="17" font-weight="400" text-anchor="start" fill="#132D42">510007</text>
+<line x1="766.79" y1="165" x2="337.31" y2="165" stroke="#007765" stroke-width="2.8"/>
+<circle cx="766.79" cy="165" r="5.4" fill="white" stroke="#4A6379" stroke-width="2.5"/>
+<circle cx="337.31" cy="165" r="5.4" fill="#007765" stroke="#007765" stroke-width="2.5"/>
+<text x="1040" y="171" font-size="18" font-weight="600" text-anchor="end" fill="#007765">29.5 → 5.7</text>
+<text x="141" y="204" font-size="17" font-weight="400" text-anchor="start" fill="#132D42">510091</text>
+<line x1="673.8" y1="198" x2="299.12" y2="198" stroke="#007765" stroke-width="2.8"/>
+<circle cx="673.8" cy="198" r="5.4" fill="white" stroke="#4A6379" stroke-width="2.5"/>
+<circle cx="299.12" cy="198" r="5.4" fill="#007765" stroke="#007765" stroke-width="2.5"/>
+<text x="1040" y="204" font-size="18" font-weight="600" text-anchor="end" fill="#007765">24.4 → 3.6</text>
+<text x="141" y="237" font-size="17" font-weight="400" text-anchor="start" fill="#132D42">510129</text>
+<line x1="722.98" y1="231" x2="300.79" y2="231" stroke="#007765" stroke-width="2.8"/>
+<circle cx="722.98" cy="231" r="5.4" fill="white" stroke="#4A6379" stroke-width="2.5"/>
+<circle cx="300.79" cy="231" r="5.4" fill="#007765" stroke="#007765" stroke-width="2.5"/>
+<text x="1040" y="237" font-size="18" font-weight="600" text-anchor="end" fill="#007765">27.1 → 3.7</text>
+<text x="141" y="270" font-size="17" font-weight="400" text-anchor="start" fill="#132D42">510279</text>
+<line x1="693.6" y1="264" x2="658.56" y2="264" stroke="#007765" stroke-width="2.8"/>
+<circle cx="693.6" cy="264" r="5.4" fill="white" stroke="#4A6379" stroke-width="2.5"/>
+<circle cx="658.56" cy="264" r="5.4" fill="#007765" stroke="#007765" stroke-width="2.5"/>
+<text x="1040" y="270" font-size="18" font-weight="600" text-anchor="end" fill="#007765">25.5 → 23.5</text>
+<text x="141" y="303" font-size="17" font-weight="400" text-anchor="start" fill="#132D42">510481</text>
+<line x1="783.1" y1="297" x2="348.8" y2="297" stroke="#007765" stroke-width="2.8"/>
+<circle cx="783.1" cy="297" r="5.4" fill="white" stroke="#4A6379" stroke-width="2.5"/>
+<circle cx="348.8" cy="297" r="5.4" fill="#007765" stroke="#007765" stroke-width="2.5"/>
+<text x="1040" y="303" font-size="18" font-weight="600" text-anchor="end" fill="#007765">30.4 → 6.3</text>
+<text x="141" y="336" font-size="17" font-weight="400" text-anchor="start" fill="#132D42">510583</text>
+<line x1="723.75" y1="330" x2="302.93" y2="330" stroke="#007765" stroke-width="2.8"/>
+<circle cx="723.75" cy="330" r="5.4" fill="white" stroke="#4A6379" stroke-width="2.5"/>
+<circle cx="302.93" cy="330" r="5.4" fill="#007765" stroke="#007765" stroke-width="2.5"/>
+<text x="1040" y="336" font-size="18" font-weight="600" text-anchor="end" fill="#007765">27.2 → 3.8</text>
+<text x="141" y="369" font-size="17" font-weight="400" text-anchor="start" fill="#132D42">510595</text>
+<line x1="686.04" y1="363" x2="321.54" y2="363" stroke="#007765" stroke-width="2.8"/>
+<circle cx="686.04" cy="363" r="5.4" fill="white" stroke="#4A6379" stroke-width="2.5"/>
+<circle cx="321.54" cy="363" r="5.4" fill="#007765" stroke="#007765" stroke-width="2.5"/>
+<text x="1040" y="369" font-size="18" font-weight="600" text-anchor="end" fill="#007765">25.1 → 4.8</text>
+<line x1="30" y1="392" x2="1050" y2="392" stroke="#D8E1E6" stroke-width="1"/>
+<text x="30" y="423" font-size="15" font-weight="700" text-anchor="start" fill="#132D42">REGULAR</text>
+<text x="141" y="424" font-size="17" font-weight="400" text-anchor="start" fill="#132D42">410403</text>
+<line x1="674.9" y1="418" x2="352.38" y2="418" stroke="#007765" stroke-width="2.8"/>
+<circle cx="674.9" cy="418" r="5.4" fill="white" stroke="#4A6379" stroke-width="2.5"/>
+<circle cx="352.38" cy="418" r="5.4" fill="#007765" stroke="#007765" stroke-width="2.5"/>
+<text x="1040" y="424" font-size="18" font-weight="600" text-anchor="end" fill="#007765">24.4 → 6.5</text>
+<text x="141" y="457" font-size="17" font-weight="400" text-anchor="start" fill="#132D42">410547</text>
+<line x1="683.76" y1="451" x2="358.84" y2="451" stroke="#007765" stroke-width="2.8"/>
+<circle cx="683.76" cy="451" r="5.4" fill="white" stroke="#4A6379" stroke-width="2.5"/>
+<circle cx="358.84" cy="451" r="5.4" fill="#007765" stroke="#007765" stroke-width="2.5"/>
+<text x="1040" y="457" font-size="18" font-weight="600" text-anchor="end" fill="#007765">24.9 → 6.9</text>
+<text x="141" y="490" font-size="17" font-weight="400" text-anchor="start" fill="#132D42">410200</text>
+<line x1="286.03" y1="484" x2="716.07" y2="484" stroke="#AF431F" stroke-width="2.8"/>
+<circle cx="286.03" cy="484" r="5.4" fill="white" stroke="#4A6379" stroke-width="2.5"/>
+<circle cx="716.07" cy="484" r="5.4" fill="#AF431F" stroke="#AF431F" stroke-width="2.5"/>
+<text x="1040" y="490" font-size="18" font-weight="600" text-anchor="end" fill="#AF431F">2.8 → 26.7</text>
+<text x="141" y="523" font-size="17" font-weight="400" text-anchor="start" fill="#132D42">410255</text>
+<line x1="636.02" y1="517" x2="711.87" y2="517" stroke="#AF431F" stroke-width="2.8"/>
+<circle cx="636.02" cy="517" r="5.4" fill="white" stroke="#4A6379" stroke-width="2.5"/>
+<circle cx="711.87" cy="517" r="5.4" fill="#AF431F" stroke="#AF431F" stroke-width="2.5"/>
+<text x="1040" y="523" font-size="18" font-weight="600" text-anchor="end" fill="#AF431F">22.3 → 26.5</text>
+</g></svg>

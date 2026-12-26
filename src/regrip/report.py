@@ -16,6 +16,24 @@ def b64(data):
     return base64.b64encode(data).decode("ascii")
 
 
+def clips(media):
+    """Bundle reference clips once. An older, single-clip media folder still works."""
+    library = {}
+    for seed, stem, poster in [
+        (510005, "replay", "result"),
+        (510129, "residual-510129", "residual-510129"),
+        (410200, "residual-410200", "residual-410200"),
+    ]:
+        movie = media / f"{stem}.mp4"
+        if seed != 510005 and not movie.exists():
+            continue
+        library[str(seed)] = {
+            "movie": "data:video/mp4;base64," + b64(movie.read_bytes()),
+            "poster": "data:image/png;base64," + b64((media / f"{poster}.png").read_bytes()),
+        }
+    return library
+
+
 def report(results, out, data=Path("examples/scenes"), demo=Path("docs/media")):
     results, out, media = Path(results), Path(out), Path(demo)
     stats = json.loads((results / "audit.json").read_text(encoding="utf-8"))
@@ -40,6 +58,7 @@ def report(results, out, data=Path("examples/scenes"), demo=Path("docs/media")):
         dict(
             stats=stats["splits"],
             rows=records,
+            clips=clips(media),
             camera=optional("sensitivity.json"),
             board=optional("calibration.json"),
             forecast=optional("forecast.json"),
@@ -49,10 +68,7 @@ def report(results, out, data=Path("examples/scenes"), demo=Path("docs/media")):
         ),
         separators=(",", ":"),
     ).replace("<", "\\u003c")
-    output = tmpl.replace("@@DATA@@", payload).replace(
-        "@@VIDEO@@", b64((media / "replay.mp4").read_bytes())
-    )
-    output = output.replace("@@POSTER@@", b64((media / "result.png").read_bytes()))
+    output = tmpl.replace("@@DATA@@", payload)
     out.parent.mkdir(exist_ok=True, parents=True)
     out.write_text(output, encoding="utf-8")
     print(f"Wrote {out} with {len(records):,} inspection frames")

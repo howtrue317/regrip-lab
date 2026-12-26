@@ -3,5 +3,5 @@
 *.mp4 binary
 *.npz binary
 *.png binary
-*.html -diff
+docs/index.html -diff
 *.csv -text

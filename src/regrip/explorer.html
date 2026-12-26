@@ -15,6 +15,11 @@ h1,h2,p{margin:0}h1{font-size:clamp(32px,3.35vw,47px);line-height:1.24;letter-sp
 .hero p{color:#c0cfde;font-size:15px;line-height:1.9;max-width:400px}
 .chapter{font-size:12px;color:var(--sea);letter-spacing:.1em;font-weight:700}
 .hero .chapter{color:var(--mint)}video{display:block;width:100%;border:1px solid #354454;border-radius:10px;background:#0b1320;aspect-ratio:1200/672}
+#demos{display:flex;flex-wrap:wrap;gap:6px;margin:17px 0 12px}
+#demos button{background:#132336;color:#dceaf4;border-color:#3d5167;padding:7px 10px;font-size:13px}
+#demos button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0b1320;font-weight:650}
+#demos button:hover{border-color:var(--mint)}
+#clipTitle{margin-top:16px}
 section{padding:40px 0;border-bottom:1px solid var(--line)}
 h2{font-size:25px;margin:5px 0 4px;letter-spacing:-.03em}
 .flex{flex-wrap:wrap} button,select,input{color:var(--ink);background:white;border:1px solid #cbd6da;border-radius:7px;font:inherit;font-size:14px;padding:9px 13px;cursor:pointer;max-width:100%}
@@ -56,9 +61,10 @@ details{padding:12px 0}details p{padding-top:10px;font-size:14px;color:var(--mid
 </style></head><body>
 <header><div><nav><div>REGRIP <b>LAB</b></div><small class="mono">MUJOCO &nbsp; / &nbsp; FETCH &nbsp; / &nbsp; 01</small></nav>
 <div class="hero"><div><div class="chapter">GRASP RECOVERY</div><h1>抓偏之后，<br>机械臂该往哪移？</h1>
-<p>同一次试抓，同一个物理状态。左侧按固定步长纠偏，右侧先看相机画面，再按毫米校正。橙色方块要落到青色目标区，并在松爪后保持稳定。</p>
-<div class="tag mono" style="margin-top:21px">SEED 510005 &nbsp; · &nbsp; 双轴偏移 &nbsp; · &nbsp; 0.5×</div></div>
-<video controls playsinline muted preload="none" aria-label="固定步长与连续校正的 MuJoCo 对照视频" poster="data:image/png;base64,@@POSTER@@" src="data:video/mp4;base64,@@VIDEO@@"></video></div></div></header>
+<div id="demos" role="group" aria-label="选择回放场景"></div>
+<p id="clipNote" aria-live="polite"></p>
+<div id="clipTitle" class="tag mono"></div></div>
+<video id="movie" controls playsinline muted preload="none" aria-label="同一试抓状态的两条 MuJoCo 轨迹"></video></div></div></header>
 <main>
 <section><div class="flex"><div><div class="chapter">01 / PAIRED EVALUATION</div><h2>同一批任务，六种策略</h2></div>
 <div class="tools"><div class="tabs"><button id="audit" aria-pressed="false">常规</button><button id="audit_shift" aria-pressed="true">分布变化</button></div>
@@ -70,9 +76,9 @@ details{padding:12px 0}details p{padding-top:10px;font-size:14px;color:var(--mid
 <p class="caption" id="explain"></p>
 </section>
 <section><div class="flex"><div><div class="chapter">02 / EPISODE INSPECTOR</div><h2>逐个查看成功与失败</h2></div>
-<div class="tools"><select id="filter" aria-label="查看案例"><option value="all">所有案例</option><option value="failed">最终失败</option><option value="won">残差挽回</option><option value="lost">残差反而失败</option><option value="beyond">六种固定动作都失败</option></select>
+<div class="tools"><select id="filter" aria-label="查看案例"><option value="all">所有案例</option><option value="failed">最终失败</option><option value="won">残差挽回</option><option value="lost">残差反而失败</option><option value="beyond">六种固定动作都失败</option><option value="avoidable">固定动作可成功，残差失败</option></select>
 <button id="prev" aria-label="上一个案例">←</button><span class="mono" id="counter"></span><button id="next" aria-label="下一个案例">→</button></div></div>
-<p class="caption">下图是模型决策前看到的 64 × 64 相机观测。顶部视频固定展示一个示例，切换案例仅更新此处的记录。</p>
+<p class="caption">下图是决策前的 64 × 64 相机观测。顶部回放对应预先录制的场景。翻页时仅切换观测与实测记录，可复制命令在本地重放。</p>
 <div class="linkrow" id="picks"><span class="caption">快速查看</span></div>
 <div id="casebody" class="card"><div><img id="frame" alt="决策相机画面" width="192"><small>跟随夹爪的斜视相机</small></div>
 <div><div id="caseTitle"></div><div id="caseRows"></div><code id="cmd"></code></div></div><p id="empty" hidden>当前筛选下没有案例。可以切换场景或筛选条件。</p>
@@ -126,12 +132,15 @@ function update(){
  el("interval").textContent=g?"分组用于定位问题，不单独推断显著性。":"配对 95% 区间为 "+pp(ci.low)+" 至 "+pp(ci.high)+" 个百分点。";
  const missed=subset.filter(r=>!Number(r.carry_ok));
  const solved=missed.filter(r=>+r.residual_ok).length;
- el("explain").textContent="直接搬运失败的 "+missed.length+" 个场景中，几何加残差挽回 "+solved+" 个。各类故障按实验设计采样，结果仅适用于该仿真协议。";
+ const beyond=subset.filter(r=>!+r.fixed_oracle_ok);
+ const gained=beyond.filter(r=>+r.residual_ok).length;
+ const lost=subset.filter(r=>+r.fixed_oracle_ok&&!+r.residual_ok).length;
+ el("explain").textContent="直接搬运会失败的 "+missed.length+" 个场景中，几何加残差挽回 "+solved+" 个。六个固定动作全部失败的 "+beyond.length+" 个场景中，该策略解决 "+gained+" 个。另有 "+lost+" 个场景存在能成功的固定动作，但该策略失败。";
  refill();
 }
 function refill(){
  const f=el("filter").value;
- cases=subset.filter(r=>({all:true,failed:!+r.residual_ok,won:+r.residual_ok&&!+r.plane_ok,lost:!+r.residual_ok&&+r.plane_ok,beyond:!+r.fixed_oracle_ok})[f]);
+ cases=subset.filter(r=>({all:true,failed:!+r.residual_ok,won:+r.residual_ok&&!+r.plane_ok,lost:!+r.residual_ok&&+r.plane_ok,beyond:!+r.fixed_oracle_ok,avoidable:+r.fixed_oracle_ok&&!+r.residual_ok})[f]);
  index=0;show()
 }
 function show(){
@@ -152,7 +161,8 @@ function show(){
    const cell=document.createElement("span");cell.textContent=s;cell.className=c;row.append(cell)
   } el("caseRows").append(row)
  }
- el("cmd").textContent="regrip replay --seed "+Number(r.seed)+" --video";
+ const comparison=r.plane_ok===r.residual_ok?"":" --compare geometry";
+ el("cmd").textContent="regrip replay --seed "+Number(r.seed)+comparison+" --video";
 }
 for(const s of Object.keys(data.stats))el(s).onclick=()=>{split=s;update()};
 el("group").onchange=update;el("filter").onchange=refill;
@@ -168,11 +178,44 @@ function calibration(){
  el("jig").textContent="在 "+b.n+" 个全新工况中，采用同一个残差模型。默认安装角度成功 "+b.hits.nominal+" 次，使用标定板后成功 "+b.hits.board+" 次，已知真实角度时成功 "+b.hits.known+" 次。标定时画面中只有四个亮点，视场、相机距离和工作台高度已知，估计参数仅有偏航角和俯仰角。";
 }
 el("angle").onchange=calibration;
+function inspect(rec){
+ split=rec.split;el("group").value="";el("filter").value="all";update();
+ index=cases.indexOf(rec);show();
+}
+const clips=[
+ ["510005","双轴偏移","同一次试抓，左侧沿 X 轴固定移动，右侧同时校正 X、Y 两轴。方块最终距目标 305.0 和 7.7 mm。这个案例只用连续几何也能成功。"],
+ ["510129","残差挽回","两侧使用同一组相机参数。左侧按几何估计重抓，放置误差 27.1 mm。右侧加入学习残差后，误差缩小至 3.7 mm，进入 24 mm 容差范围。"],
+ ["410200","修正过度","左侧只用几何就能成功，误差为 2.8 mm。右侧加入学习残差，误差增至 26.7 mm，超过 24 mm 阈值。这是常规组里新增的两次失败之一。"]
+].filter(([seed])=>data.clips[seed]);
+function displayClip(seed, jump){
+ const record=clips.find(c=>c[0]===seed)||clips[0];
+ const [key,title,note]=record, clip=data.clips[key], movie=el("movie");
+ if(movie.dataset.seed!==key){
+  movie.pause();movie.dataset.seed=key;
+  movie.poster=clip.poster;movie.src=clip.movie;movie.load();
+  movie.setAttribute("aria-label",title+" · MuJoCo 对照回放");
+  el("clipNote").textContent=note;
+  el("clipTitle").textContent="SEED "+key+"  ·  仿真回放  ·  0.5×";
+  for(const b of el("demos").children)b.setAttribute("aria-pressed",String(b.dataset.seed===key));
+ }
+ const rec=data.rows.find(r=>r.seed===key);
+ if(jump&&rec)inspect(rec);
+}
+function selectClip(seed){
+ displayClip(seed,true);
+ if(location.hash!=="#demo-"+seed)location.hash="demo-"+seed;
+}
+for(const [key,title] of clips){
+ const b=document.createElement("button");b.textContent=title;b.dataset.seed=key;
+ b.onclick=()=>selectClip(key);el("demos").append(b);
+}
+function linkedClip(){displayClip(location.hash.slice(6),true)}
+window.addEventListener("hashchange",linkedClip);
 for(const [seed,desc] of [[510005,"双轴偏移"],[510129,"残差挽回"],[410200,"残差退步"],[410063,"均未挽回"]]){
  const rec=data.rows.find(r=>+r.seed===seed);
  if(!rec)continue;
  const b=document.createElement("button"); b.textContent=seed+" · "+desc;
- b.onclick=()=>{split=rec.split;el("group").value="";el("filter").value="all";update();index=cases.indexOf(rec);show()};
+ b.onclick=()=>data.clips[rec.seed]?selectClip(rec.seed):inspect(rec);
  el("picks").append(b);
 }
 function forecast(){
@@ -217,5 +260,5 @@ function quality(){
  }
 }
 el("forecastSplit").onchange=forecast;el("horizon").onchange=forecast;
-calibration();update();forecast();quality();
+calibration();update();linkedClip();forecast();quality();
 </script></body></html>

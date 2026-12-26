@@ -1,5 +1,7 @@
 # Reproduce the release
 
+[Open the interactive report](https://howtrue317.github.io/regrip-lab/) · [Inspect a recovery](https://howtrue317.github.io/regrip-lab/#demo-510129) · [Inspect a regression](https://howtrue317.github.io/regrip-lab/#demo-410200)
+
 Use the repository root as the working directory. Python 3.12 on macOS arm64 was used for the recorded run. Other systems may differ in rendering, floating-point contact dynamics and installable wheels. The following commands use a POSIX shell.
 
 ## Install
@@ -27,9 +29,13 @@ regrip audit
 regrip sensitivity
 # Generate a self-contained HTML file from the release records
 regrip report --out runs/report.html
+# Rebuild the two README charts directly from results/audit.csv
+python scripts/plot_changes.py
 ```
 
-`verify` reads the release files under `examples/`, `results/` and `docs/`. It checks internal consistency and reruns the two-angle fit on twelve included exposures. It does not repeat every simulation. The other commands write to `runs/` by default. To explore a new audit use `regrip report --results runs/results --out runs/new.html`. Use `--data runs/data` for regenerated scenes. The report always embeds the reference example from `docs/media` unless you supply a directory with the same reference files. The seed in the report header refers to this example.
+`verify` reads the release files under `examples/`, `results/` and `docs/`. It checks internal consistency and reruns the two-angle fit on twelve included exposures. It does not repeat every simulation. Most CLI commands write to `runs/` by default. The chart script rewrites `docs/media/changes-{en,zh}.svg`.
+
+To explore a new audit use `regrip report --results runs/results --out runs/new.html`. Use `--data runs/data` for regenerated scenes. The top panel plays prerecorded reference clips from `docs/media`. Selecting a video also selects its seed in the results when present. Other scenes can be inspected using the filters, original decision image, per-policy results and replay command. For custom audits, the clips and their captions still describe the release run. An alternate `--demo` folder must provide the same reference `replay.mp4` and `result.png`. The two `residual-<seed>.mp4` / `.png` pairs are optional.
 
 ## Refit from the released observations
 
@@ -131,8 +137,8 @@ For a quick renderer test use `regrip collect --split train --count 12 --data ru
 
 ```bash
 regrip replay --seed 510005 --video --gif --out runs/diagonal
-regrip replay --seed 510129 --video --out runs/saved
-regrip replay --seed 410200 --video --out runs/regression
+regrip replay --seed 510129 --compare geometry --video --out runs/saved
+regrip replay --seed 410200 --compare geometry --video --out runs/regression
 regrip replay --seed 410063 --out runs/miss
 regrip replay --seed 610003 --mount nominal --out runs/nominal
 regrip replay --seed 610003 --mount board --out runs/board
@@ -144,7 +150,7 @@ regrip replay --seed 610003 --mount board --out runs/board
 - **410063** exposes an occluded or displaced pick that neither continuous method recovers.
 - **610003** demonstrates a change in task outcome from fitting the camera angles with a simulated plate. The default `--mount known` uses the configured angles.
 
-Video compares fixed color correction on the left with continuous geometry plus the residual on the right. See `replay.json` for all six policy outcomes. `trajectory.npz` records the end-effector XYZ, cube XYZ, two jaw positions and four action components per control step. For board mode it also stores the plate image. Physical positions are metres. The visual overlay reports final 3D distance in millimetres.
+The default `--compare fixed` puts the fixed color rule on the left. Use `--compare geometry` for the geometry-only controller instead. The right side always shows continuous geometry plus the residual. This switch changes only the rendered comparison. See `replay.json` for all six policy outcomes. `trajectory.npz` records the end-effector XYZ, cube XYZ, two jaw positions and four action components per control step. For board mode it also stores the plate image. Physical positions are metres. The visual overlay reports final 3D distance in millimetres.
 
 ## Data contract
 
@@ -170,4 +176,4 @@ python -m pytest -q -m "not render"
 REGRIP_RENDER=1 python -m pytest -q
 ```
 
-The GitHub Actions job runs the CPU checks. The three optical tests are explicit local checks. The version constraints are recorded for the tested Mac; the workflow has to run on GitHub to establish Linux CI status.
+The [GitHub Actions job](https://github.com/howtrue317/regrip-lab/actions/workflows/checks.yml) runs the CPU checks on Linux. The three optical tests run locally when enabled. The pinned constraints file describes the tested Mac.

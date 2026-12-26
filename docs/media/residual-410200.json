@@ -1,0 +1,94 @@
+{
+  "seed": 410200,
+  "mount": "known",
+  "yaw_deg": 0.8087842697865388,
+  "pitch_deg": 0.6598478353419202,
+  "split": "audit",
+  "stratum": "offset-x",
+  "goal_m": [
+    1.4146660300609264,
+    0.6479525459370891,
+    0.4248922232488584
+  ],
+  "decide_at": 31,
+  "color_action": "x+",
+  "fusion_action": "x+",
+  "fusion_scores": [
+    2.7815758585347794e-08,
+    6.25020435407464e-09,
+    0.997869610786438,
+    5.41150235733312e-10,
+    2.315854908374604e-05,
+    1.7296703447300388e-07
+  ],
+  "plane_mm": [
+    51.28201414564474,
+    15.591263397727161
+  ],
+  "residual_mm": [
+    50.112509741576744,
+    14.622760697398334
+  ],
+  "results": {
+    "carry": {
+      "success": false,
+      "distance_mm": 243.20739922300515,
+      "steps": 70,
+      "lifted": false,
+      "stable": true,
+      "released": true,
+      "path_m": 0.8293697943606549,
+      "failure": "not_lifted"
+    },
+    "retry": {
+      "success": false,
+      "distance_mm": 243.20739945188706,
+      "steps": 106,
+      "lifted": false,
+      "stable": true,
+      "released": true,
+      "path_m": 1.057044947498824,
+      "failure": "not_lifted"
+    },
+    "color": {
+      "success": true,
+      "distance_mm": 9.736531684190863,
+      "steps": 106,
+      "lifted": true,
+      "stable": true,
+      "released": true,
+      "path_m": 1.0401941954928366,
+      "failure": "ok"
+    },
+    "fusion": {
+      "success": true,
+      "distance_mm": 9.736531684190863,
+      "steps": 106,
+      "lifted": true,
+      "stable": true,
+      "released": true,
+      "path_m": 1.0401941954928366,
+      "failure": "ok"
+    },
+    "plane": {
+      "success": true,
+      "distance_mm": 2.8352188918478043,
+      "steps": 106,
+      "lifted": true,
+      "stable": true,
+      "released": true,
+      "path_m": 1.0480917981846067,
+      "failure": "ok"
+    },
+    "residual": {
+      "success": false,
+      "distance_mm": 26.725511508886967,
+      "steps": 106,
+      "lifted": true,
+      "stable": true,
+      "released": true,
+      "path_m": 1.047579555544335,
+      "failure": "off_target"
+    }
+  }
+}

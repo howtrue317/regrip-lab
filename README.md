@@ -1,99 +1,141 @@
-# ReGrip Lab
+<h1 align="center">ReGrip Lab</h1>
 
-**A paired MuJoCo benchmark for grasp recovery.** Given the same failed pickup, should a robot retry in place, move by a fixed offset, or estimate a continuous correction from an image?
+<p align="center"><strong>When a robot misses a grasp, where should it try again?</strong><br>
+A paired MuJoCo benchmark for visual grasp recovery with a Fetch arm.</p>
 
-[中文说明](docs/README.zh-CN.md) · [Experiment design](docs/PROTOCOL.md) · [Reproduction](docs/REPRODUCE.md) · [Offline explorer](docs/index.html) · [Score tables](results/)
+<p align="center">
+  <a href="https://howtrue317.github.io/regrip-lab/"><strong>Open interactive demo ↗</strong></a> ·
+  <a href="docs/README.zh-CN.md"><strong>中文说明</strong></a> ·
+  <a href="docs/PROTOCOL.md">Protocol</a> ·
+  <a href="docs/REPRODUCE.md">Reproduce</a> ·
+  <a href="results/audit.csv">Raw results</a>
+</p>
 
-![Two branches of a simulated Fetch arm. A fixed X step misses while the calibrated controller places the cube on the target.](docs/media/replay.gif)
+<p align="center">
+  <a href="https://github.com/howtrue317/regrip-lab/actions/workflows/checks.yml"><img src="https://github.com/howtrue317/regrip-lab/actions/workflows/checks.yml/badge.svg?branch=main" alt="GitHub Actions CPU checks"></a>
+</p>
 
-*One selected example, seed 510005. The left branch shifts 51 mm along −X. The right branch shifts approximately 59 mm along −X and 23 mm along +Y. Both start from the same simulator checkpoint. Pure continuous geometry also solves this example. [MP4](docs/media/replay.mp4) · [Episode record](docs/media/replay.json)*
+[![Two Fetch arms replay the same pickup. A fixed X offset misses. The continuous XY correction places the cube.](docs/media/replay.gif)](https://howtrue317.github.io/regrip-lab/#demo-510005)
 
-## What changed the outcome?
+**Same checkpoint, one retry.** The left arm moves 51 mm along −X and misses the target by **305.0 mm**. The right arm corrects both axes and finishes **7.7 mm** from the target. Geometry alone also succeeds here, at 3.3 mm. [Watch seed 510005](https://howtrue317.github.io/regrip-lab/#demo-510005) · [Inspect the six policies](docs/media/replay.json)
 
-The largest gain in the shift audit came from **geometric calibration and continuous actions**. The learned residual added seven successful placements in 600 shifted cases. Its net gain on the regular audit was zero.
+On **600 new scenes** with changes in viewpoint, friction, color and pickup error, calibrated geometry with a learned residual placed **591/600 cubes (98.50%)**. Of the 500 scenes where continuing the original carry would have failed, it recovered **491 (98.20%)**. Both rates describe this single-cube simulation.
 
-| One decision after a probe lift | Regular, 600 | Shifted, 600 |
-|---|---:|---:|
+## What the experiment adds
+
+1. **Replay every alternative from the same physics state.** The [simulator](src/regrip/sim.py) saves a checkpoint after a probe lift and restores it before every alternative. This gives **5,160 decision states and 30,960 fixed-action branches**. The shared history lets us ask which failures *any* of six actions could solve.
+2. **Separate action coverage from model quality.** A [vision and proprioception model](src/regrip/learning.py) scores six skills. A second controller [projects a color centroid onto the cube's center plane](src/regrip/geometry.py) and predicts a continuous XY correction. A small [residual network](src/regrip/residual.py) trained on 1,706 visible training examples can adjust each axis by at most **18 mm**.
+3. **Test what the robot can predict before it acts.** A [frozen encoder with action-conditioned prediction heads](src/regrip/forecast.py) estimates cube displacement and gripper opening at four horizons. A [one-step planner](src/regrip/planning.py) then turns predicted lift into an action so we can measure the gap between prediction and placement.
+
+## Where the gains came from
+
+Each policy makes one decision after the same 31-step probe. The two evaluation splits below use fresh seeds and include 100 scenes from each of [six strata](docs/PROTOCOL.md#scenes).
+
+| Decision after the probe | Regular · 600 | Shifted · 600 |
+|:--|--:|--:|
 | Continue carrying | 122 · 20.33% | 100 · 16.67% |
 | Always retry in place | 303 · 50.50% | 300 · 50.00% |
 | Color centroid + fixed offsets | 548 · 91.33% | 545 · 90.83% |
-| RGB + proprioception, six learned scores | 553 · 92.17% | 517 · 86.17% |
-| Back-projection + continuous XY | **583 · 97.17%** | 584 · 97.33% |
+| RGB + hand history, six learned scores | 553 · 92.17% | 517 · 86.17% |
+| Best of six fixed actions in hindsight¹ | 555 · 92.50% | 554 · 92.33% |
+| Calibrated continuous geometry | **583 · 97.17%** | 584 · 97.33% |
 | Same geometry + learned residual | **583 · 97.17%** | **591 · 98.50%** |
 
-Both continuous policies use the camera mount angles. The fixed policies do not. Only the **last two rows** isolate the extra value of the residual. On shifted scenes, the paired change was +1.17 percentage points (95% stratified bootstrap interval +0.33 to +2.00). On regular scenes it was 0.00 points (−0.67 to +0.67). See [per-scene outcomes](results/audit.csv) and [paired statistics](results/audit.json).
+¹ The hindsight row reads all six outcomes after execution. It bounds what a selector can achieve with those actions.
 
-This is a **single-cube simulation stress test** with six equally represented strata and a noisy, simulator-provided initial pick proposal. Motion primitives are scripted. The learning problems are supervised skill scoring and a bounded regression update. Results do not measure production reliability, end-to-end visual control, VLA training or hardware performance.
+**Why change the action space?** All six fixed actions failed in 46 shifted scenes. The continuous controller with the residual solved all 46, but missed nine other scenes where a fixed action would have worked. Moving from fixed offsets to continuous geometry also supplies the camera angles. The 39 additional placements over the color rule combine both changes.
 
-## Try it
+**What does the network add?** The last two rows hold camera information and motion primitives constant. On shifted scenes, the residual rescued seven placements and lost none, a gain of **1.17 percentage points** (paired 95% interval +0.33 to +2.00). On regular scenes it rescued two and lost two, a net **0.00 points** (−0.67 to +0.67). The intervals resample scenes within strata and exclude retraining variability.
 
-1. **Without installation**, download the repository, open `docs/index.html` locally and filter the 1,200 audit scenes. The video, thumbnails and score tables are embedded. GitHub's source viewer shows the HTML code.
-2. **With Python 3.12**, start in the repository root. The released data and weights are included, with no account, API key or GPU required.
+[![All 11 decisions where the residual changed the binary outcome, plotted by final distance. Nine improved and two regressed.](docs/media/changes-en.svg)](results/audit.csv)
+
+[Inspect all 1,200 scenes](https://howtrue317.github.io/regrip-lab/) · [Paired statistics](results/audit.json) · [Regenerate this chart](scripts/plot_changes.py)
+
+## See the residual help and hurt
+
+Both clips compare geometry alone on the left with the same geometry plus the residual on the right. Click a frame to open its replay and decision record.
+
+| [Recovered · seed 510129 ↗](https://howtrue317.github.io/regrip-lab/#demo-510129) | [Regressed · seed 410200 ↗](https://howtrue317.github.io/regrip-lab/#demo-410200) |
+|:--|:--|
+| [![A missed placement becomes a success](docs/media/residual-510129.png)](https://howtrue317.github.io/regrip-lab/#demo-510129) | [![A good placement becomes a miss](docs/media/residual-410200.png)](https://howtrue317.github.io/regrip-lab/#demo-410200) |
+| **27.1 → 3.7 mm** · [Decision log](docs/media/residual-510129.json) | **2.8 → 26.7 mm** · [Decision log](docs/media/residual-410200.json) |
+
+A successful episode requires a lift above 50 mm. During the last five control steps the gripper must be open, the cube must stay within 24 mm of the goal, and its displacement between consecutive steps must stay below 2 mm.
+
+## Reproduce the results
+
+**In a browser** · [Launch the explorer](https://howtrue317.github.io/regrip-lab/) or open `docs/index.html` from a checkout. The self-contained Chinese report embeds the three videos, decision frames and score tables.
+
+**On CPU** · Python 3.12, a POSIX shell and the bundled [data and numeric weights](examples/) are enough to check the release and rescore the learned models. No GPU, API key or training run is required.
 
 ```bash
+git clone https://github.com/howtrue317/regrip-lab.git
+cd regrip-lab
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev,video]"
 regrip verify
 regrip evaluate
+regrip forecast
+regrip plan
 python -m pytest -q -m "not render"
 ```
 
-3. **With an offscreen OpenGL context**, run the robot, generate an MP4 or reproduce the independent audit.
+**In MuJoCo** · `regrip audit` re-executes continuous controllers with recorded observations. Rendering new videos requires an offscreen OpenGL context.
 
 ```bash
-regrip replay --seed 510005 --video
-regrip replay --seed 610003 --mount board --out runs/calibrated
 regrip audit
+regrip replay --seed 510005 --video --out runs/diagonal
+regrip replay --seed 510129 --compare geometry --video --out runs/saved
+regrip replay --seed 410200 --compare geometry --video --out runs/regression
 ```
 
-The first replay writes `runs/replay/replay.mp4`, a decision log and full trajectories. [Setup, batch collection, training, and failure cases](docs/REPRODUCE.md).
+Each replay writes an MP4, `replay.json` and `trajectory.npz`. The [reproduction guide](docs/REPRODUCE.md) also covers collection, training, calibration and synchronized HDF5 export.
 
-## An observation that changed the design
+## Other experiments
 
-On the initial shifted split, three differently seeded RGB + proprioception models averaged **85.67%** (sample SD 1.17 points). The fixed color rule reached **92.00%**. This motivated a second study with new seeds and an expanded action set. [Training runs](results/seeds.json) · [Ablations](results/metrics.json).
+<details>
+<summary><strong>Calibration</strong> · How much does camera alignment matter?</summary>
 
-How sensitive is the improvement to camera calibration? On the shift audit, independent signed errors of 15° on both assumed angles reduced the residual controller from **98.50% to 87.17%**. On 600 additional shifted scenes, a simulated four-dot plate recovered the mount angles using a known camera radius, field of view, roll and anchor. The same controller placed **538/600** with nominal angles and **593/600** with estimated angles. This restricted problem covers two angles only. [Camera stress](results/sensitivity.csv) · [Plate results](results/calibration.csv).
+With independent signed 15° errors on the two assumed angles, shifted success fell from 98.50% to **87.17%**. On 600 additional scenes, a [four-dot plate](src/regrip/board.py) recovered the camera yaw and pitch. The same controller placed **538/600** with nominal angles and **593/600** with estimated angles. The fit assumes known camera distance, field of view, roll and anchor, with an unobstructed plate.
 
-## What happens after the command?
+[Camera sensitivity](results/sensitivity.csv) · [Plate trials](results/calibration.csv)
 
-A separate frozen-encoder study predicts **cube displacement and jaw opening** at 0.20, 0.60, 1.20 and 1.44 seconds. The predictor sees the current image, hand history and commanded destination. Three matched heads either miss the candidate action, see carry vs. regrasp, or see the full skill ID. Mean 3D displacement error over all six branches and four horizons, averaged over three training seeds:
+</details>
 
-| Initial evaluation set | No skill | Carry vs. regrasp | Six skill IDs |
-|---|---:|---:|---:|
+<details>
+<summary><strong>Prediction and planning</strong> · What changes when the model knows the action?</summary>
+
+With a common image, hand history and destination, the heads predict displacement and jaw opening at 0.20, 0.60, 1.20 and 1.44 seconds. Mean 3D cube displacement error across all six branches, four horizons and three training seeds is shown below.
+
+| Initial split | No action | Carry vs. regrasp | Full skill ID |
+|:--|--:|--:|--:|
 | Regular | 18.90 mm | 11.28 mm | **4.35 mm** |
 | Shifted | 16.48 mm | 10.90 mm | **4.66 mm** |
 
-Early on, the coarse code can be better. At 0.60 s on shifted scenes it scores **1.56 mm** vs. **2.07 mm** for the full code. At 1.44 s the full code reaches **8.26 mm**, or **14.65 mm** on branches where the cube moved at least 25 mm. These direct state predictions are evaluated offline, separately from the placement policies. [All controls and horizons](results/forecast.json) · [Method](docs/PROTOCOL.md#forecasting-short-term-state).
+At 0.60 s on shifted scenes the two-way code performs better (1.56 vs. 2.07 mm). At 1.44 s the full model averages 8.26 mm, rising to 14.65 mm when the cube moves at least 25 mm. Selecting retries by predicted lift at 1.44 s yields **546/600 (91.00%)** on the initial shift split, between direct skill scoring (517) and the color rule (552). The planner uses three heads and a commanded destination. These experiments use the earlier splits, separate from the audit above.
 
-### Does a good forecast lead to a good action?
+[Forecasts by horizon](results/forecast.json) · [Per-scene choices](results/plan.csv) · [Prediction protocol](docs/PROTOCOL.md#forecasting-short-term-state)
 
-A [separate offline planner](results/plan.json) carries a held cube or ranks the five retries by predicted vertical displacement at 1.44 s. On the original shift set it places **546/600** cubes (91.00%), versus 517 for the learned selector and 552 for the color rule. It uses three forecast heads and a commanded goal. See [decisions per branch](results/plan.csv). These initial splits have already been inspected. The independent audit at the top uses different seeds and a different decision policy.
+</details>
 
-## Can better labels solve every failure?
+<details>
+<summary><strong>Training data</strong> · Would a ranking loss fix the failures?</summary>
 
-A [training-only SQLite audit](results/quality.json) finds **171 of 2,400** states where every fixed action fails. Of these, 142 are Y-offset faults. The other outcomes yield 12,666 strictly ordered within-scene pairs. Adding a pairwise loss changed mean shifted success from 85.67% to 86.44%, with two of three seeds getting worse. [Matched ranking runs](results/ranking.json).
+A [SQLite analysis](src/regrip/curate.py) finds **12,666** strict win/loss pairs across 2,400 training states. All six actions failed in **171** states, including 142 Y-offset faults. Adding a supervised pairwise loss moved mean success on the initial shift split from 85.67% to 86.44%, but two of three paired training seeds got worse.
 
 ```bash
-regrip forecast  # score the bundled forward models
-regrip plan      # evaluate the one-step forecast-based policy
-regrip export-h5 # create six scenes of time-aligned state and action data
-regrip curate    # generate a SQLite database and strict preferences
+regrip curate
+regrip rank
+regrip export-h5 --count 6 --out runs/episodes.h5
 ```
 
-## Repository map
+[Coverage counts](results/quality.json) · [Matched ranking runs](results/ranking.json) · [HDF5 schema](docs/REPRODUCE.md#export-time-aligned-training-episodes)
 
-| Path | Contents |
-|---|---|
-| [src/regrip/sim.py](src/regrip/sim.py) | Fetch task, state branching and sustained placement checks |
-| [src/regrip/learning.py](src/regrip/learning.py) | CNN + temporal encoder, single-label and budget controls |
-| [src/regrip/geometry.py](src/regrip/geometry.py) · [residual.py](src/regrip/residual.py) | Camera back-projection and residual supervision |
-| [src/regrip/board.py](src/regrip/board.py) | Four-point mount fit and ambiguity rejection |
-| [src/regrip/forecast.py](src/regrip/forecast.py) · [futures.py](src/regrip/futures.py) | Action-conditioned dynamics, matched controls and trajectory validation |
-| [src/regrip/curate.py](src/regrip/curate.py) · [ranking.py](src/regrip/ranking.py) | Coverage queries and supervised pairwise comparisons |
-| [src/regrip/planning.py](src/regrip/planning.py) · [episodes.py](src/regrip/episodes.py) | Forecast-based choice and synchronized HDF5 data export |
-| [examples/](examples/) | Compressed observations, outcome matrices, numeric weights and training curves |
-| [results/](results/) | Independent decisions, calibration sensitivity and paired intervals |
-| [tests/](tests/) | Checkpoint invariance, input boundaries, scoring, release checks and live camera tests |
+</details>
 
-Built on [Gymnasium-Robotics](https://github.com/Farama-Foundation/Gymnasium-Robotics), [MuJoCo](https://github.com/google-deepmind/mujoco) and [PyTorch](https://github.com/pytorch/pytorch). The project imports the upstream environment and adds its own protocol. [MIT](LICENSE) · [Third-party notices and asset provenance](THIRD_PARTY.md).
+## Scope and attribution
+
+The initial pick proposal comes from a noisy simulator pose. The table height is known, the cube has a distinctive color and low-level motion is scripted. Results apply to this balanced simulation protocol. Hardware, cluttered scenes, general object recognition and language-conditioned control remain untested.
+
+ReGrip Lab extends [Gymnasium-Robotics](https://github.com/Farama-Foundation/Gymnasium-Robotics) FetchPickAndPlace in [MuJoCo](https://github.com/google-deepmind/mujoco) with [PyTorch](https://github.com/pytorch/pytorch) models. [MIT license](LICENSE) · [Upstream assets and notices](THIRD_PARTY.md) · [Tests](tests/)
