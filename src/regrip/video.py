@@ -41,7 +41,7 @@ def label(draw, pos, s, size=18, color=PALE, mode="normal", anchor="la"):
     draw.text(pos, s, font=font(size, mode), fill=color, anchor=anchor)
 
 
-def canvas(left, right, report, phase, t, n, decision, final, *, compare="fixed"):
+def canvas(left, right, report, phase, t, n, decision, final, *, compare="fixed", branches=None):
     im = Image.new("RGB", (1200, 672), INK)
     draw = ImageDraw.Draw(im)
     label(draw, (32, 22), "REGRIP", 30, PALE, "bold")
@@ -60,12 +60,14 @@ def canvas(left, right, report, phase, t, n, decision, final, *, compare="fixed"
     left_key, left_title = (
         ("plane", "Geometry only") if compare == "geometry" else ("color", "Fixed correction")
     )
-    for x, frame, name, title, accent in [
-        (32, left, left_key, left_title, GOLD),
-        (610, right, "residual", "Calibrated + residual", MINT),
+    if branches is None:
+        branches = ((left_key, left_title), ("residual", "Calibrated + residual"))
+    for x, frame, (name, title), accent in [
+        (32, left, branches[0], GOLD),
+        (610, right, branches[1], MINT),
     ]:
         label(draw, (x, 98), title, 23, PALE, "bold")
-        a = report["color_action"]
+        a = report.get("color_action")
         off = (
             (None if a == "carry" else 1000 * np.array(OFFSETS[ACTIONS.index(a)]))
             if name == "color"

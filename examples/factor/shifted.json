@@ -1,0 +1,9 @@
+{
+  "split": "shifted",
+  "probes": 600,
+  "poses": 600,
+  "views": [
+    "warm"
+  ],
+  "sha256": "a5aacc830997ac0dd1287f6de90842a4b8bae0c1085acf6f2062f8993e245891"
+}

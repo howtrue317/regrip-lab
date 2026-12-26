@@ -1,0 +1,6 @@
+{
+  "marker": {"source":"factor","split":"factor","seed":388452,"hand":"open","view":"color_marker","first":"recovery","second":"semantic"},
+  "thin": {"source":"factor","split":"factor","seed":388024,"hand":"close","view":"warm","first":"legacy","second":"semantic"},
+  "miss": {"source":"factor","split":"factor","seed":388213,"hand":"open","view":"color","first":"recovery","second":"semantic"},
+  "threshold": {"source":"variation","split":"regular","seed":46215,"hand":"stock","view":"warm","first":"legacy","second":"recovery"}
+}

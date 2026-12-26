@@ -1,0 +1,55 @@
+{
+  "seed": 388213,
+  "source": "factor",
+  "split": "factor",
+  "view": "color",
+  "hand": "open",
+  "width": 66,
+  "group": "offset-y",
+  "methods": [
+    "recovery",
+    "semantic"
+  ],
+  "records_sha256": "397caff3c3ee27558c7215270f6eea725a16e0ee09b2f52130efbb5c77a4b168",
+  "results": {
+    "recovery": {
+      "success": true,
+      "distance_mm": 8.227777459073458,
+      "steps": 106,
+      "lifted": true,
+      "stable": true,
+      "released": true,
+      "path_m": 1.1988844123891518,
+      "failure": "ok"
+    },
+    "semantic": {
+      "success": false,
+      "distance_mm": 242.33996017845428,
+      "steps": 106,
+      "lifted": false,
+      "stable": true,
+      "released": true,
+      "path_m": 1.3481857730875544,
+      "failure": "not_lifted"
+    }
+  },
+  "reasons": {
+    "recovery": "project",
+    "semantic": "occluded"
+  },
+  "decide_at": 31,
+  "identical_sensor": true,
+  "recovery_mm": [
+    5.836976886120958,
+    -135.0
+  ],
+  "semantic_mm": [
+    0.0,
+    80.0
+  ],
+  "artifacts": {
+    ".npz": "5ebfd411abbdb08ae2441059f87c9d06515a640e68f11398119b7e6ed9878196",
+    ".mp4": "f0d250ad042fc5babe44328a0105f639df22ec6c42f6b8670a0e465794fcf775",
+    ".png": "4a9fd3b41d8237319612de78a3a394a74001e5b5059c8b650f0153cf31d974da"
+  }
+}

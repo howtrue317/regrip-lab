@@ -1,0 +1,130 @@
+{
+  "split": "regular",
+  "poses": 600,
+  "probes": 600,
+  "views": 600,
+  "decisions": 4200,
+  "branches": 2104,
+  "weights": {
+    "binary": "0162f81b33d0436a21f5aaaf46caa660a8f8ed6b26128536478a62a6c83816e3",
+    "semantic": "6326ce5ba919e458da0b9f3564f11d9e6f6bb8d898388562c0b011b0b25e8e03",
+    "previous": "79ef228e5a69cc6b806e81609e14a3c6fee778bc1006ae6b91ce5a95bd202de5",
+    "residual": "270296fe22980c304e01cf3b0008026e044166f83c0f22c0fd156cb4c88342ab"
+  },
+  "lock_sha256": "5e22e2263cc42aa2650b25998f300501b6c34b6a66a1aa6ef646bf89342f50cb",
+  "selected": "semantic",
+  "sensor_sha256": "66f5e7485a7be377f6d0fc4e592e1a2645ecbff5f005a225f669a5568274ca82",
+  "records_sha256": "432146e9ae8bbccfc5de23083ae88c8a817df0db0692a5b82f9efb9cfcc59879",
+  "cells": {
+    "stock/warm": {
+      "methods": {
+        "legacy": {
+          "placed": 589,
+          "n": 600,
+          "retries": 470,
+          "iou": 0.942581720446253,
+          "marker_pixels": 15005,
+          "marker_fp": 0
+        },
+        "table": {
+          "placed": 588,
+          "n": 600,
+          "retries": 470,
+          "iou": 0.9418097222011039,
+          "marker_pixels": 15005,
+          "marker_fp": 12
+        },
+        "recovery": {
+          "placed": 589,
+          "n": 600,
+          "retries": 470,
+          "iou": 0.9164006414579681,
+          "marker_pixels": 15005,
+          "marker_fp": 0
+        },
+        "binary": {
+          "placed": 588,
+          "n": 600,
+          "retries": 470,
+          "iou": 0.9549780100219134,
+          "marker_pixels": 15005,
+          "marker_fp": 0
+        },
+        "binary_retry": {
+          "placed": 588,
+          "n": 600,
+          "retries": 470,
+          "iou": 0.9549780100219134,
+          "marker_pixels": 15005,
+          "marker_fp": 0
+        },
+        "semantic": {
+          "placed": 588,
+          "n": 600,
+          "retries": 470,
+          "iou": 0.9545962153314262,
+          "marker_pixels": 15005,
+          "marker_fp": 0
+        },
+        "semantic_retry": {
+          "placed": 588,
+          "n": 600,
+          "retries": 470,
+          "iou": 0.9545962153314262,
+          "marker_pixels": 15005,
+          "marker_fp": 0
+        }
+      },
+      "paired": {
+        "legacy": {
+          "delta": -0.0016666666666666668,
+          "low": -0.005,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 1,
+          "ties": 599
+        },
+        "table": {
+          "delta": 0.0,
+          "low": -0.005,
+          "high": 0.005,
+          "wins": 1,
+          "losses": 1,
+          "ties": 598
+        },
+        "recovery": {
+          "delta": -0.0016666666666666668,
+          "low": -0.005,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 1,
+          "ties": 599
+        },
+        "binary": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        },
+        "binary_retry": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        },
+        "semantic_retry": {
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 600
+        }
+      }
+    }
+  }
+}

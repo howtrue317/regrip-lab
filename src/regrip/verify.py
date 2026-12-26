@@ -212,7 +212,9 @@ def verify(root):
         f"{len(plates)} extra mount trials, model and scene checksums and release scores."
     )
     from .field.verify import verify as verify_field
+    from .variation.factor_verify import verify as verify_factor
     from .variation.verify import verify as verify_variation
 
     verify_field(res / "field")
     verify_variation(root, ids)
+    verify_factor(root, ids)

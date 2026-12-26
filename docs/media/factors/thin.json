@@ -1,0 +1,52 @@
+{
+  "seed": 388024,
+  "source": "factor",
+  "split": "factor",
+  "view": "warm",
+  "hand": "close",
+  "width": 24,
+  "group": "nominal",
+  "methods": [
+    "legacy",
+    "semantic"
+  ],
+  "records_sha256": "397caff3c3ee27558c7215270f6eea725a16e0ee09b2f52130efbb5c77a4b168",
+  "results": {
+    "legacy": {
+      "success": false,
+      "distance_mm": 237.71887448582285,
+      "steps": 106,
+      "lifted": true,
+      "stable": true,
+      "released": true,
+      "path_m": 0.9805002169246825,
+      "failure": "off_target"
+    },
+    "semantic": {
+      "success": true,
+      "distance_mm": 1.6063132981648927,
+      "steps": 70,
+      "lifted": true,
+      "stable": true,
+      "released": true,
+      "path_m": 0.7244957190546345,
+      "failure": "ok"
+    }
+  },
+  "reasons": {
+    "legacy": "project",
+    "semantic": "carry"
+  },
+  "decide_at": 31,
+  "identical_sensor": true,
+  "legacy_mm": [
+    4.692997241950685,
+    86.19797097015332
+  ],
+  "semantic_mm": null,
+  "artifacts": {
+    ".npz": "96bee164331c1fbdca7549f391c3afed667e6779249371738d3ca4ade9d898f3",
+    ".mp4": "eaf3e848640c9ed510965e07d8aebacf28ac5ac2e195cc37b55f68efc81fb006",
+    ".png": "68cb07d2751b742a61285b44bedd45c61e23a0eb62254229af753240e6da02c8"
+  }
+}

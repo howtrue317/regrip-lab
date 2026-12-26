@@ -117,3 +117,16 @@ We fixed the [follow-up design](FACTORIAL.md) after seeing the previous regressi
 | Semantic, original unsupported-mask fallback | 196 | 98.38% |
 
 Under missed closure and warm paint, altering the goal marker lowered the first model from 186 to 138 placements. Of the 4,098 marker pixels in that condition, it labeled 3,138 as part of the object. The new binary model labeled one. The semantic model labeled two. Both reached 197 placements with either marker. The first-stage conditional retry rule lost placements with both new heads. The locked choice is semantic without that rule. It won by two placements over binary in 1,600 views. The paired training, scene coverage, architecture and labeled marker class changed together versus the first model. Only the same-backbone binary comparison can isolate the benefit of explicit marker supervision.
+
+## 09 · Factorial test after lock a054d2c
+
+The frozen paired CNN placed **4,683/4,800** compared with 3,990/4,800 for the first model. The paired increase of **14.44 percentage points** has a 95% interval of +12.75 to +16.15 across 600 poses. There were 699 changed decisions from miss to success and 6 regressions. Summing over all eight outcomes of each pose yields 195 improved poses, two worse poses and 403 ties. All three counts describe **poses** at that aggregation. The rows are correlated. The same-backbone binary control reached 4,685. The difference of −0.04 points [−0.42, +0.31] does not establish that the explicit third class adds placement performance. Keep the frozen selection.
+
+| Standard 50 mm controls | Red rule | First CNN | Locked paired CNN |
+|---|---:|---:|---:|
+| [Regular](../../results/factor/regular.json) | 589 | 589 | 588 / 600 |
+| [Shifted](../../results/factor/shifted.json) | 595 | 598 | 600 / 600 |
+
+The improvement and both control checks meet the predeclared release rule. Under randomized marker paints, 37,702 of 50,256 visible marker pixels were classified as the object by the first model. The paired binary model classified 661 that way, and the paired semantic model 634. These are pixel counts, not independent trials. With a missed close and random object and goal, placements rose from 398 to 582 out of 600. [Factorial table](../../results/factor/factor.json) · [Row-level corrections](../../results/factor/factor.csv)
+
+**Residual failure.** 97 of the 117 remaining misses were Y-axis offsets. In 96 of the misses the predicted mask covered fewer than seven pixels. On 346 retries triggered with such sparse evidence, the original (+0,+80) fallback still placed 250 blocks. A second view could help, but unconditional replacement could lose some of those placements. We will test this as a separate sensor-budget experiment. The locked single-view results above will remain intact.
