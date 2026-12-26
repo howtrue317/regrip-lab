@@ -1,0 +1,400 @@
+{
+  "dataset": "ycbv",
+  "meta": {
+    "dataset": "ycbv",
+    "regions": 4125,
+    "version": "bop-visible-100-224-v1",
+    "model": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "archive": "c0c11251849877e7b2f373f6c7acf54739dc69d0fb2649c20050ca977bf5513d",
+    "opencv": "4.11.0",
+    "torch": "2.16.0",
+    "sha256": "c084e6bc954c98e2b672711173939d516baf1bd6483509c420254f27288710d7"
+  },
+  "sha256": "50808d3d3852916fbf2ebf89553109658ae7ead926320da1a6c9324ac428a6c2",
+  "selected": {
+    "method": "ensemble",
+    "rule": "affinity",
+    "cut": 0.05
+  },
+  "scores": {
+    "box_hsv": {
+      "n": 1760,
+      "correct": 1535,
+      "accuracy": 0.8721590909090909,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "hsv": {
+      "n": 1760,
+      "correct": 1705,
+      "accuracy": 0.96875,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "box_cls": {
+      "n": 1760,
+      "correct": 1635,
+      "accuracy": 0.9289772727272727,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "cls": {
+      "n": 1760,
+      "correct": 1707,
+      "accuracy": 0.9698863636363636,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "patch": {
+      "n": 1760,
+      "correct": 1711,
+      "accuracy": 0.9721590909090909,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "ensemble": {
+      "n": 1760,
+      "correct": 1716,
+      "accuracy": 0.975,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "always": {
+      "n": 1760,
+      "correct": 1724,
+      "accuracy": 0.9795454545454545,
+      "reads": 1760,
+      "swaps": 256,
+      "rescued": 12,
+      "regressed": 4
+    },
+    "active": {
+      "n": 1760,
+      "correct": 1715,
+      "accuracy": 0.9744318181818182,
+      "reads": 57,
+      "swaps": 15,
+      "rescued": 3,
+      "regressed": 4
+    }
+  },
+  "queries": 1760,
+  "no_reference": 0,
+  "by_visibility": {
+    "heavy": {
+      "single": {
+        "n": 21,
+        "correct": 14,
+        "accuracy": 0.6666666666666666,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 21,
+        "correct": 14,
+        "accuracy": 0.6666666666666666,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "partial": {
+      "single": {
+        "n": 329,
+        "correct": 321,
+        "accuracy": 0.9756838905775076,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 329,
+        "correct": 321,
+        "accuracy": 0.9756838905775076,
+        "reads": 15,
+        "swaps": 3,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "clear": {
+      "single": {
+        "n": 1410,
+        "correct": 1381,
+        "accuracy": 0.9794326241134752,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 1410,
+        "correct": 1380,
+        "accuracy": 0.9787234042553191,
+        "reads": 42,
+        "swaps": 12,
+        "rescued": 3,
+        "regressed": 4
+      }
+    }
+  },
+  "missing_second": 0,
+  "by_scene": {
+    "48": {
+      "single": {
+        "n": 160,
+        "correct": 139,
+        "accuracy": 0.86875,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 160,
+        "correct": 139,
+        "accuracy": 0.86875,
+        "reads": 23,
+        "swaps": 7,
+        "rescued": 1,
+        "regressed": 1
+      }
+    },
+    "49": {
+      "single": {
+        "n": 128,
+        "correct": 114,
+        "accuracy": 0.890625,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 128,
+        "correct": 114,
+        "accuracy": 0.890625,
+        "reads": 3,
+        "swaps": 1,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "50": {
+      "single": {
+        "n": 160,
+        "correct": 160,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 160,
+        "correct": 160,
+        "accuracy": 1.0,
+        "reads": 10,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "51": {
+      "single": {
+        "n": 160,
+        "correct": 160,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 160,
+        "correct": 160,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "52": {
+      "single": {
+        "n": 96,
+        "correct": 96,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 96,
+        "correct": 96,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "53": {
+      "single": {
+        "n": 96,
+        "correct": 95,
+        "accuracy": 0.9895833333333334,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 96,
+        "correct": 95,
+        "accuracy": 0.9895833333333334,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "54": {
+      "single": {
+        "n": 160,
+        "correct": 160,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 160,
+        "correct": 160,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "55": {
+      "single": {
+        "n": 192,
+        "correct": 192,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 192,
+        "correct": 192,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "56": {
+      "single": {
+        "n": 128,
+        "correct": 128,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 128,
+        "correct": 128,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "57": {
+      "single": {
+        "n": 160,
+        "correct": 160,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 160,
+        "correct": 160,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "58": {
+      "single": {
+        "n": 128,
+        "correct": 128,
+        "accuracy": 1.0,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 128,
+        "correct": 128,
+        "accuracy": 1.0,
+        "reads": 2,
+        "swaps": 2,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "59": {
+      "single": {
+        "n": 192,
+        "correct": 184,
+        "accuracy": 0.9583333333333334,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 192,
+        "correct": 183,
+        "accuracy": 0.953125,
+        "reads": 19,
+        "swaps": 5,
+        "rescued": 2,
+        "regressed": 3
+      }
+    }
+  }
+}

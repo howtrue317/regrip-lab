@@ -1,0 +1,360 @@
+{
+  "dataset": "hope_val",
+  "meta": {
+    "dataset": "hope_val",
+    "regions": 920,
+    "version": "bop-visible-100-224-v1",
+    "model": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "archive": "25c75bb2daad4ad7e143b3f8d5bdff793fadb65463492792e822dbb36245a49f",
+    "opencv": "4.11.0",
+    "torch": "2.16.0",
+    "sha256": "6c9c459258d3e21a28c53971dbd11c59dc15eedb8fe0212599efca368b39ef07"
+  },
+  "sha256": "eac389c07825085359e089cefac05bbf3ed6cb9dadae88f336f2849242cdec26",
+  "selected": {
+    "method": "ensemble",
+    "rule": "affinity",
+    "cut": 0.05
+  },
+  "scores": {
+    "box_hsv": {
+      "n": 310,
+      "correct": 116,
+      "accuracy": 0.3741935483870968,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "hsv": {
+      "n": 310,
+      "correct": 144,
+      "accuracy": 0.4645161290322581,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "box_cls": {
+      "n": 310,
+      "correct": 141,
+      "accuracy": 0.45483870967741935,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "cls": {
+      "n": 310,
+      "correct": 169,
+      "accuracy": 0.5451612903225806,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "patch": {
+      "n": 310,
+      "correct": 188,
+      "accuracy": 0.6064516129032258,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "ensemble": {
+      "n": 310,
+      "correct": 194,
+      "accuracy": 0.6258064516129033,
+      "reads": 0,
+      "swaps": 0,
+      "rescued": 0,
+      "regressed": 0
+    },
+    "always": {
+      "n": 310,
+      "correct": 211,
+      "accuracy": 0.6806451612903226,
+      "reads": 310,
+      "swaps": 145,
+      "rescued": 22,
+      "regressed": 5
+    },
+    "active": {
+      "n": 310,
+      "correct": 209,
+      "accuracy": 0.6741935483870968,
+      "reads": 136,
+      "swaps": 81,
+      "rescued": 18,
+      "regressed": 3
+    }
+  },
+  "queries": 310,
+  "no_reference": 0,
+  "by_visibility": {
+    "heavy": {
+      "single": {
+        "n": 6,
+        "correct": 2,
+        "accuracy": 0.3333333333333333,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 6,
+        "correct": 2,
+        "accuracy": 0.3333333333333333,
+        "reads": 3,
+        "swaps": 1,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "partial": {
+      "single": {
+        "n": 62,
+        "correct": 30,
+        "accuracy": 0.4838709677419355,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 62,
+        "correct": 31,
+        "accuracy": 0.5,
+        "reads": 31,
+        "swaps": 14,
+        "rescued": 2,
+        "regressed": 1
+      }
+    },
+    "clear": {
+      "single": {
+        "n": 242,
+        "correct": 162,
+        "accuracy": 0.6694214876033058,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 242,
+        "correct": 176,
+        "accuracy": 0.7272727272727273,
+        "reads": 102,
+        "swaps": 66,
+        "rescued": 16,
+        "regressed": 2
+      }
+    }
+  },
+  "missing_second": 0,
+  "by_scene": {
+    "1": {
+      "single": {
+        "n": 30,
+        "correct": 18,
+        "accuracy": 0.6,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 30,
+        "correct": 20,
+        "accuracy": 0.6666666666666666,
+        "reads": 13,
+        "swaps": 9,
+        "rescued": 2,
+        "regressed": 0
+      }
+    },
+    "2": {
+      "single": {
+        "n": 30,
+        "correct": 22,
+        "accuracy": 0.7333333333333333,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 30,
+        "correct": 26,
+        "accuracy": 0.8666666666666667,
+        "reads": 9,
+        "swaps": 7,
+        "rescued": 4,
+        "regressed": 0
+      }
+    },
+    "3": {
+      "single": {
+        "n": 30,
+        "correct": 21,
+        "accuracy": 0.7,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 30,
+        "correct": 22,
+        "accuracy": 0.7333333333333333,
+        "reads": 9,
+        "swaps": 8,
+        "rescued": 2,
+        "regressed": 1
+      }
+    },
+    "4": {
+      "single": {
+        "n": 36,
+        "correct": 20,
+        "accuracy": 0.5555555555555556,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 36,
+        "correct": 20,
+        "accuracy": 0.5555555555555556,
+        "reads": 16,
+        "swaps": 4,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "5": {
+      "single": {
+        "n": 30,
+        "correct": 23,
+        "accuracy": 0.7666666666666667,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 30,
+        "correct": 24,
+        "accuracy": 0.8,
+        "reads": 19,
+        "swaps": 8,
+        "rescued": 1,
+        "regressed": 0
+      }
+    },
+    "6": {
+      "single": {
+        "n": 34,
+        "correct": 21,
+        "accuracy": 0.6176470588235294,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 34,
+        "correct": 22,
+        "accuracy": 0.6470588235294118,
+        "reads": 12,
+        "swaps": 8,
+        "rescued": 2,
+        "regressed": 1
+      }
+    },
+    "7": {
+      "single": {
+        "n": 30,
+        "correct": 9,
+        "accuracy": 0.3,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 30,
+        "correct": 11,
+        "accuracy": 0.36666666666666664,
+        "reads": 14,
+        "swaps": 7,
+        "rescued": 2,
+        "regressed": 0
+      }
+    },
+    "8": {
+      "single": {
+        "n": 34,
+        "correct": 22,
+        "accuracy": 0.6470588235294118,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 34,
+        "correct": 24,
+        "accuracy": 0.7058823529411765,
+        "reads": 19,
+        "swaps": 12,
+        "rescued": 3,
+        "regressed": 1
+      }
+    },
+    "9": {
+      "single": {
+        "n": 30,
+        "correct": 21,
+        "accuracy": 0.7,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 30,
+        "correct": 22,
+        "accuracy": 0.7333333333333333,
+        "reads": 13,
+        "swaps": 9,
+        "rescued": 1,
+        "regressed": 0
+      }
+    },
+    "10": {
+      "single": {
+        "n": 26,
+        "correct": 17,
+        "accuracy": 0.6538461538461539,
+        "reads": 0,
+        "swaps": 0,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "active": {
+        "n": 26,
+        "correct": 18,
+        "accuracy": 0.6923076923076923,
+        "reads": 12,
+        "swaps": 9,
+        "rescued": 1,
+        "regressed": 0
+      }
+    }
+  }
+}
