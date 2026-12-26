@@ -8,8 +8,9 @@ import numpy as np
 
 from ..data import digest, write_json
 from ..evaluation import BOOTSTRAPS, paired_interval
-from .controller import PILOT, action, infer, segment
-from .scenes import PARTITIONS, BlockCell, case_at, load
+from .controller import COMPARISON, action, infer, segment
+from .lock import TEST, locked, paired_controls
+from .scenes import PARTITIONS, TRAINING, BlockCell, case_at, load
 
 
 def summarize(rows, methods):
@@ -60,7 +61,7 @@ def score_one(cell, cp, case, trace, rgb, prob, colors, truth, models, methods, 
         if variant.vision not in masks:
             masks[variant.vision] = segment(rgb, prob, colors, variant.vision)
         mask = masks[variant.vision]
-        offset = action(models, mask, case.yaw, case.pitch, trace, variant.gate)
+        offset = action(models, mask, case.yaw, case.pitch, trace, variant)
         key = None if offset is None else tuple(offset)
         if key not in cache:
             cell.restore(cp)
@@ -84,9 +85,13 @@ def score_one(cell, cp, case, trace, rgb, prob, colors, truth, models, methods, 
         )
 
 
-def evaluate(data, weights, residual, split, out, methods=PILOT):
-    if split in ("fit", "mount"):
+def evaluate(data, weights, residual, split, out, methods=COMPARISON, *, lock_file=None):
+    if split in TRAINING:
         raise ValueError("Training partition cannot be scored")
+    if split in TEST:
+        if methods != COMPARISON or lock_file is None:
+            raise ValueError("A frozen comparison is required")
+        weights = locked(weights, residual, lock_file)
     d = load(data, split)
     views = [k for k in ("warm", "repaint") if k in d]
     banks = {v: infer(weights, residual, d[v]) for v in views}
@@ -154,8 +159,11 @@ def evaluate(data, weights, residual, split, out, methods=PILOT):
         mask_sha256=digest(Path(weights) / "visible.npz"),
         residual_sha256=digest(residual),
         records_sha256=digest(dest),
-        variants={k: vars(v) for k, v in methods.items()},
+        variants={k: v.describe() for k, v in methods.items()},
         views=summary,
     )
+    if split in TEST:
+        result["lock_sha256"] = digest(lock_file)
+        result["paired_controls"] = paired_controls(records)
     write_json(dest.with_suffix(".json"), result)
     return result

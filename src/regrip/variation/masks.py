@@ -10,7 +10,7 @@ from torch.nn import functional as F
 
 from ..data import digest, save_npz, write_json
 from ..learning import configure
-from .scenes import load
+from .scenes import TRAINING, load
 
 SEED = 7821
 EPOCHS = 12
@@ -63,10 +63,11 @@ def loss(logits, target):
     )
 
 
-def fit(data, folder, threads=3, *, pilot=False):
+def fit(data, folder, threads=3, *, split="mount"):
+    if split not in TRAINING or threads < 1:
+        raise ValueError("Expected a training partition and a positive thread count")
     configure(SEED)
     torch.set_num_threads(threads)
-    split = "fit" if pilot else "mount"
     d = load(data, split)
     rgb = np.concatenate([d["warm"], d["repaint"]])
     mask = np.concatenate([d["mask"]] * 2)

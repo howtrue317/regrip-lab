@@ -13,6 +13,10 @@ from ..protocol import RELEASE_GAP
 class Variant:
     vision: str
     gate: str
+    open_retry: bool = False
+
+    def describe(self):
+        return {k: v for k, v in vars(self).items() if v is not False}
 
 
 PILOT = {
@@ -34,6 +38,17 @@ DEVELOPMENT = {
     "hybrid": Variant("hybrid", "relaxed"),
     "hybrid80": Variant("hybrid80", "relaxed"),
     "hybrid90": Variant("hybrid90", "relaxed"),
+}
+
+COMPARISON = {
+    "legacy": Variant("red", "legacy"),
+    "gate": Variant("red", "relaxed"),
+    "signal": Variant("red", "relaxed", True),
+    "table": Variant("table", "relaxed", True),
+    "mask": Variant("cnn", "legacy"),
+    "gap": Variant("cnn", "relaxed"),
+    "settled": Variant("cnn", "settled"),
+    "recovery": Variant("cnn", "relaxed", True),
 }
 
 
@@ -67,13 +82,21 @@ def segment(rgb, prob, colors, vision):
     raise ValueError("Unknown vision method")
 
 
-def action(net, mask, yaw, pitch, trace, gate):
+def action(net, mask, yaw, pitch, trace, variant):
     """Never request a second retry or change a motion primitive."""
     from ..residual import correct
 
-    if hold(trace, gate):
+    if hold(trace, variant.gate):
         return None
     raw, obs = project_mask(mask, yaw, pitch, trace)
+    if (
+        variant.open_retry
+        and obs[4] == 0
+        and (trace[-5:, 5] > 0).all()
+        and trace[-1, :2].sum() >= 1000 * RELEASE_GAP
+    ):
+        # No supported correction and the probe never closed. Try the proposal once.
+        return np.zeros(2)
     return clamp(raw, correct(net, obs) if obs[4] > 0 else None)
 
 

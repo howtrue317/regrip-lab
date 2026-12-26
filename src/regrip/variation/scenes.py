@@ -9,7 +9,7 @@ import mujoco as mj
 import numpy as np
 
 from ..data import digest, save_npz, write_json
-from ..protocol import GROUPS, make_case
+from ..protocol import GROUPS, Case, make_case
 from ..sim import Cell
 from ..vision import Camera
 
@@ -22,14 +22,24 @@ class Partition:
     widths: tuple[int, ...]
 
 
-# The two fit variants intentionally share physics. All other IDs are disjoint.
+@dataclass(frozen=True)
+class MissedClose(Case):
+    """Combine the original pose error with a second fault on the first close."""
+
+    @property
+    def open_loop_fault(self):
+        return True
+
+
+# Training variants intentionally share physics. All other IDs are disjoint.
+TRAINING = ("fit", "mount", "pad")
 PARTITIONS = {
-    "fit": Partition("train", 12000, 1536, (20, 34, 50, 60)),
-    "mount": Partition("train", 12000, 1536, (20, 34, 50, 60)),
+    **{key: Partition("train", 12000, 1536, (20, 34, 50, 60)) for key in TRAINING},
     "dev": Partition("shift", 12000, 384, (22, 36, 50, 62)),
     "stress": Partition("shift", 36000, 1200, (18, 38, 50, 64)),
     "regular": Partition("train", 36000, 600, (50,)),
     "shifted": Partition("shift", 48000, 600, (50,)),
+    "compound": Partition("shift", 60000, 600, (24, 42, 56, 66)),
 }
 PALETTE = {
     "blue": (0.12, 0.38, 0.95),
@@ -50,8 +60,10 @@ def case_at(split, i):
     wi = i // len(GROUPS) % len(p.widths)
     width = p.widths[wi]
     # Paint rotation balances hues across fault types and widths (within one sample).
-    if split in ("fit", "mount"):
-        if split == "mount":
+    if split in (*TRAINING, "compound"):
+        if split == "compound":
+            case = MissedClose(**vars(case))
+        if split in ("mount", "pad"):
             view = np.random.default_rng([case.seed, 903])
             case = replace(case, yaw=view.uniform(-18, 18), pitch=view.uniform(-12, 12))
         rng = np.random.default_rng([case.seed, 902])
@@ -127,6 +139,11 @@ def collect(split, folder):
                     continue
                 cell.reset(case)
                 cp = cell.probe()
+                if split in ("pad", "compound"):
+                    rng = np.random.default_rng([case.seed, 904])
+                    cell.model.site("target0").rgba[:3] = colorsys.hsv_to_rgb(
+                        rng.random(), 0.88, 0.90
+                    )
                 obs = dict(
                     row=i,
                     seed=case.seed,
@@ -137,7 +154,7 @@ def collect(split, folder):
                     warm=cam.observe(cell),
                     mask=label_mask(cell, cam),
                 )
-                if split in ("fit", "mount", "dev", "stress"):
+                if split in (*TRAINING, "dev", "stress", "compound"):
                     obs["repaint"] = photograph(cell, cam, tint)
                 if not np.array_equal(cell.obs, cp.observation):
                     raise ValueError("Observation changed during capture")
