@@ -30,5 +30,13 @@
     "bytes": 549590565,
     "sha256": "20374bf498850ee0b48fc3e9466e985ffb8fa047c1f6034d53e5aba00ce5ca63",
     "license_tag": "cc-by-sa-4.0"
+  },
+  "hb": {
+    "repo": "bop-benchmark/hb",
+    "revision": "985ebaef7b1bd4bffb2039f18dd81faa647fd060",
+    "file": "hb_val_primesense.zip",
+    "bytes": 2354714266,
+    "sha256": "8dd87de6eed1067063081bd4aed3d32a9f0bb6e00887bde78b941eaefc6fec0f",
+    "license_tag": "cc0-1.0"
   }
 }

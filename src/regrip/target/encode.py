@@ -14,7 +14,7 @@ from ..data import digest, save_npz, write_json
 from ..field.sources import DINO, SOURCES, ensure
 
 SOURCES_BOP = json.loads(files("regrip.target").joinpath("bop.json").read_text(encoding="utf8"))
-SETS = ("lmo", "ycbv", "hope_val")
+SETS = ("lmo", "ycbv", "hope_val", "hb")
 SIDE = 224
 VERSION = "bop-visible-100-224-v1"
 
@@ -81,7 +81,7 @@ def crop(rgb, mask):
     return images, np.stack(hist), focus.reshape(16, 14, 16, 14).mean((1, 3)).ravel()
 
 
-def regions(path):
+def regions(path, dataset):
     import cv2
 
     def read(path, mode):
@@ -96,7 +96,11 @@ def regions(path):
             seq = int(home.split("/")[-2])
             gt = json.loads(z.read(name))
             infos = json.loads(z.read(home + "scene_gt_info.json"))
-            for fid in sorted(gt, key=int):
+            frames = sorted(gt, key=int)
+            if dataset == "hb":
+                idxs = np.linspace(0, len(frames) - 1, min(len(frames), 100), dtype=int)
+                frames = [frames[i] for i in idxs]
+            for fid in frames:
                 frame = int(fid)
                 rgb = read(f"{home}rgb/{frame:06d}.png", cv2.IMREAD_COLOR)[:, :, ::-1].copy()
                 for idx, (pose, info) in enumerate(zip(gt[fid], infos[fid], strict=True)):
@@ -149,7 +153,7 @@ def encode(root, dataset, model_root, threads=4, fetch=False):
         patches.extend(normalize((weights[..., None] * normalize(y[::2, 1:])).sum(1)))
         queue.clear()
 
-    for record, vis, images, hist, focus in regions(path):
+    for record, vis, images, hist, focus in regions(path, dataset):
         records.append(record)
         visibility.append(vis)
         hsv.append(hist)

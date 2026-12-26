@@ -45,7 +45,7 @@ def folds(records, vis, dataset):
     for scene in np.unique(scenes):
         here = scenes == scene
         fids = np.unique(frames[here])
-        reserved = {"lmo": 25, "ycbv": 10, "hope_val": 0}[dataset]
+        reserved = {"lmo": 25, "ycbv": 10, "hope_val": 0, "hb": 10}[dataset]
         ref = ~here if reserved == 0 else here & np.isin(frames, fids[:reserved])
         refs = {}
         for r in np.flatnonzero(ref):

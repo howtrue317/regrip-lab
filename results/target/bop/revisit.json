@@ -1,0 +1,1867 @@
+{
+  "selected": {
+    "floor": 0.55,
+    "delta": 0.0,
+    "utility": 0.85970351,
+    "scores": {
+      "lmo": {
+        "n": 661,
+        "correct": 627,
+        "reads": 177,
+        "switches": 135,
+        "rescued": 35,
+        "regressed": 9,
+        "vs_pilot_wins": 10,
+        "vs_pilot_losses": 5
+      },
+      "ycbv": {
+        "n": 1760,
+        "correct": 1722,
+        "reads": 79,
+        "switches": 22,
+        "rescued": 10,
+        "regressed": 4,
+        "vs_pilot_wins": 7,
+        "vs_pilot_losses": 0
+      },
+      "hope_val": {
+        "n": 310,
+        "correct": 212,
+        "reads": 149,
+        "switches": 90,
+        "rescued": 22,
+        "regressed": 4,
+        "vs_pilot_wins": 4,
+        "vs_pilot_losses": 1
+      }
+    }
+  },
+  "grid": [
+    {
+      "floor": 0.0,
+      "delta": 0.0,
+      "utility": 0.8550709,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 622,
+          "reads": 92,
+          "switches": 69,
+          "rescued": 25,
+          "regressed": 4,
+          "vs_pilot_wins": 0,
+          "vs_pilot_losses": 0
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1715,
+          "reads": 57,
+          "switches": 15,
+          "rescued": 3,
+          "regressed": 4,
+          "vs_pilot_wins": 0,
+          "vs_pilot_losses": 0
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 209,
+          "reads": 136,
+          "switches": 81,
+          "rescued": 18,
+          "regressed": 3,
+          "vs_pilot_wins": 0,
+          "vs_pilot_losses": 0
+        }
+      }
+    },
+    {
+      "floor": 0.0,
+      "delta": 0.005,
+      "utility": 0.85418502,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 622,
+          "reads": 92,
+          "switches": 69,
+          "rescued": 25,
+          "regressed": 4,
+          "vs_pilot_wins": 0,
+          "vs_pilot_losses": 0
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1716,
+          "reads": 57,
+          "switches": 10,
+          "rescued": 2,
+          "regressed": 2,
+          "vs_pilot_wins": 2,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 208,
+          "reads": 136,
+          "switches": 72,
+          "rescued": 16,
+          "regressed": 2,
+          "vs_pilot_wins": 1,
+          "vs_pilot_losses": 2
+        }
+      }
+    },
+    {
+      "floor": 0.0,
+      "delta": 0.01,
+      "utility": 0.85310975,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 622,
+          "reads": 92,
+          "switches": 69,
+          "rescued": 25,
+          "regressed": 4,
+          "vs_pilot_wins": 0,
+          "vs_pilot_losses": 0
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1716,
+          "reads": 57,
+          "switches": 9,
+          "rescued": 2,
+          "regressed": 2,
+          "vs_pilot_wins": 2,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 207,
+          "reads": 136,
+          "switches": 66,
+          "rescued": 15,
+          "regressed": 2,
+          "vs_pilot_wins": 1,
+          "vs_pilot_losses": 3
+        }
+      }
+    },
+    {
+      "floor": 0.0,
+      "delta": 0.015,
+      "utility": 0.85399563,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 622,
+          "reads": 92,
+          "switches": 68,
+          "rescued": 25,
+          "regressed": 4,
+          "vs_pilot_wins": 0,
+          "vs_pilot_losses": 0
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1715,
+          "reads": 57,
+          "switches": 5,
+          "rescued": 0,
+          "regressed": 1,
+          "vs_pilot_wins": 3,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 208,
+          "reads": 136,
+          "switches": 62,
+          "rescued": 15,
+          "regressed": 1,
+          "vs_pilot_wins": 2,
+          "vs_pilot_losses": 3
+        }
+      }
+    },
+    {
+      "floor": 0.0,
+      "delta": 0.02,
+      "utility": 0.85260547,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 621,
+          "reads": 92,
+          "switches": 66,
+          "rescued": 24,
+          "regressed": 4,
+          "vs_pilot_wins": 0,
+          "vs_pilot_losses": 1
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1716,
+          "reads": 57,
+          "switches": 3,
+          "rescued": 0,
+          "regressed": 0,
+          "vs_pilot_wins": 4,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 207,
+          "reads": 136,
+          "switches": 57,
+          "rescued": 14,
+          "regressed": 1,
+          "vs_pilot_wins": 2,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.0,
+      "delta": 0.025,
+      "utility": 0.85260547,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 621,
+          "reads": 92,
+          "switches": 64,
+          "rescued": 24,
+          "regressed": 4,
+          "vs_pilot_wins": 0,
+          "vs_pilot_losses": 1
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1716,
+          "reads": 57,
+          "switches": 2,
+          "rescued": 0,
+          "regressed": 0,
+          "vs_pilot_wins": 4,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 207,
+          "reads": 136,
+          "switches": 47,
+          "rescued": 14,
+          "regressed": 1,
+          "vs_pilot_wins": 2,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.0,
+      "delta": 0.03,
+      "utility": 0.85260547,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 621,
+          "reads": 92,
+          "switches": 64,
+          "rescued": 24,
+          "regressed": 4,
+          "vs_pilot_wins": 0,
+          "vs_pilot_losses": 1
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1716,
+          "reads": 57,
+          "switches": 2,
+          "rescued": 0,
+          "regressed": 0,
+          "vs_pilot_wins": 4,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 207,
+          "reads": 136,
+          "switches": 41,
+          "rescued": 14,
+          "regressed": 1,
+          "vs_pilot_wins": 2,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.5,
+      "delta": 0.0,
+      "utility": 0.8560257,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 626,
+          "reads": 131,
+          "switches": 104,
+          "rescued": 30,
+          "regressed": 5,
+          "vs_pilot_wins": 5,
+          "vs_pilot_losses": 1
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1715,
+          "reads": 65,
+          "switches": 15,
+          "rescued": 3,
+          "regressed": 4,
+          "vs_pilot_wins": 0,
+          "vs_pilot_losses": 0
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 209,
+          "reads": 141,
+          "switches": 84,
+          "rescued": 19,
+          "regressed": 4,
+          "vs_pilot_wins": 1,
+          "vs_pilot_losses": 1
+        }
+      }
+    },
+    {
+      "floor": 0.5,
+      "delta": 0.005,
+      "utility": 0.85513982,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 626,
+          "reads": 131,
+          "switches": 104,
+          "rescued": 30,
+          "regressed": 5,
+          "vs_pilot_wins": 5,
+          "vs_pilot_losses": 1
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1716,
+          "reads": 65,
+          "switches": 10,
+          "rescued": 2,
+          "regressed": 2,
+          "vs_pilot_wins": 2,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 208,
+          "reads": 141,
+          "switches": 75,
+          "rescued": 17,
+          "regressed": 3,
+          "vs_pilot_wins": 2,
+          "vs_pilot_losses": 3
+        }
+      }
+    },
+    {
+      "floor": 0.5,
+      "delta": 0.01,
+      "utility": 0.85406455,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 626,
+          "reads": 131,
+          "switches": 103,
+          "rescued": 30,
+          "regressed": 5,
+          "vs_pilot_wins": 5,
+          "vs_pilot_losses": 1
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1716,
+          "reads": 65,
+          "switches": 9,
+          "rescued": 2,
+          "regressed": 2,
+          "vs_pilot_wins": 2,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 207,
+          "reads": 141,
+          "switches": 69,
+          "rescued": 16,
+          "regressed": 3,
+          "vs_pilot_wins": 2,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.5,
+      "delta": 0.015,
+      "utility": 0.85444614,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 131,
+          "switches": 101,
+          "rescued": 29,
+          "regressed": 5,
+          "vs_pilot_wins": 4,
+          "vs_pilot_losses": 1
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1715,
+          "reads": 65,
+          "switches": 5,
+          "rescued": 0,
+          "regressed": 1,
+          "vs_pilot_wins": 3,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 208,
+          "reads": 141,
+          "switches": 65,
+          "rescued": 16,
+          "regressed": 2,
+          "vs_pilot_wins": 3,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.5,
+      "delta": 0.02,
+      "utility": 0.85305598,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 624,
+          "reads": 131,
+          "switches": 99,
+          "rescued": 28,
+          "regressed": 5,
+          "vs_pilot_wins": 4,
+          "vs_pilot_losses": 2
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1716,
+          "reads": 65,
+          "switches": 3,
+          "rescued": 0,
+          "regressed": 0,
+          "vs_pilot_wins": 4,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 207,
+          "reads": 141,
+          "switches": 60,
+          "rescued": 15,
+          "regressed": 2,
+          "vs_pilot_wins": 3,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.5,
+      "delta": 0.025,
+      "utility": 0.85255169,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 623,
+          "reads": 131,
+          "switches": 96,
+          "rescued": 27,
+          "regressed": 5,
+          "vs_pilot_wins": 3,
+          "vs_pilot_losses": 2
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1716,
+          "reads": 65,
+          "switches": 2,
+          "rescued": 0,
+          "regressed": 0,
+          "vs_pilot_wins": 4,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 207,
+          "reads": 141,
+          "switches": 50,
+          "rescued": 15,
+          "regressed": 2,
+          "vs_pilot_wins": 3,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.5,
+      "delta": 0.03,
+      "utility": 0.85255169,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 623,
+          "reads": 131,
+          "switches": 96,
+          "rescued": 27,
+          "regressed": 5,
+          "vs_pilot_wins": 3,
+          "vs_pilot_losses": 2
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1716,
+          "reads": 65,
+          "switches": 2,
+          "rescued": 0,
+          "regressed": 0,
+          "vs_pilot_wins": 4,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 207,
+          "reads": 141,
+          "switches": 44,
+          "rescued": 15,
+          "regressed": 2,
+          "vs_pilot_wins": 3,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.55,
+      "delta": 0.0,
+      "utility": 0.85970351,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 627,
+          "reads": 177,
+          "switches": 135,
+          "rescued": 35,
+          "regressed": 9,
+          "vs_pilot_wins": 10,
+          "vs_pilot_losses": 5
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1722,
+          "reads": 79,
+          "switches": 22,
+          "rescued": 10,
+          "regressed": 4,
+          "vs_pilot_wins": 7,
+          "vs_pilot_losses": 0
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 212,
+          "reads": 149,
+          "switches": 90,
+          "rescued": 22,
+          "regressed": 4,
+          "vs_pilot_wins": 4,
+          "vs_pilot_losses": 1
+        }
+      }
+    },
+    {
+      "floor": 0.55,
+      "delta": 0.005,
+      "utility": 0.85881764,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 627,
+          "reads": 177,
+          "switches": 135,
+          "rescued": 35,
+          "regressed": 9,
+          "vs_pilot_wins": 10,
+          "vs_pilot_losses": 5
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1723,
+          "reads": 79,
+          "switches": 17,
+          "rescued": 9,
+          "regressed": 2,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 211,
+          "reads": 149,
+          "switches": 81,
+          "rescued": 20,
+          "regressed": 3,
+          "vs_pilot_wins": 5,
+          "vs_pilot_losses": 3
+        }
+      }
+    },
+    {
+      "floor": 0.55,
+      "delta": 0.01,
+      "utility": 0.85774237,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 627,
+          "reads": 177,
+          "switches": 134,
+          "rescued": 35,
+          "regressed": 9,
+          "vs_pilot_wins": 10,
+          "vs_pilot_losses": 5
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1723,
+          "reads": 79,
+          "switches": 16,
+          "rescued": 9,
+          "regressed": 2,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 149,
+          "switches": 75,
+          "rescued": 19,
+          "regressed": 3,
+          "vs_pilot_wins": 5,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.55,
+      "delta": 0.015,
+      "utility": 0.85812396,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 626,
+          "reads": 177,
+          "switches": 132,
+          "rescued": 34,
+          "regressed": 9,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 5
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1722,
+          "reads": 79,
+          "switches": 12,
+          "rescued": 7,
+          "regressed": 1,
+          "vs_pilot_wins": 10,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 211,
+          "reads": 149,
+          "switches": 71,
+          "rescued": 19,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.55,
+      "delta": 0.02,
+      "utility": 0.8567338,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 177,
+          "switches": 130,
+          "rescued": 33,
+          "regressed": 9,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1723,
+          "reads": 79,
+          "switches": 10,
+          "rescued": 7,
+          "regressed": 0,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 149,
+          "switches": 66,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.55,
+      "delta": 0.025,
+      "utility": 0.85622951,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 624,
+          "reads": 177,
+          "switches": 126,
+          "rescued": 32,
+          "regressed": 9,
+          "vs_pilot_wins": 8,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1723,
+          "reads": 79,
+          "switches": 9,
+          "rescued": 7,
+          "regressed": 0,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 149,
+          "switches": 56,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.55,
+      "delta": 0.03,
+      "utility": 0.85622951,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 624,
+          "reads": 177,
+          "switches": 126,
+          "rescued": 32,
+          "regressed": 9,
+          "vs_pilot_wins": 8,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1723,
+          "reads": 79,
+          "switches": 9,
+          "rescued": 7,
+          "regressed": 0,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 149,
+          "switches": 50,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.575,
+      "delta": 0.0,
+      "utility": 0.85877084,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 626,
+          "reads": 212,
+          "switches": 153,
+          "rescued": 35,
+          "regressed": 10,
+          "vs_pilot_wins": 10,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1724,
+          "reads": 81,
+          "switches": 24,
+          "rescued": 12,
+          "regressed": 4,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 0
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 212,
+          "reads": 151,
+          "switches": 91,
+          "rescued": 22,
+          "regressed": 4,
+          "vs_pilot_wins": 4,
+          "vs_pilot_losses": 1
+        }
+      }
+    },
+    {
+      "floor": 0.575,
+      "delta": 0.005,
+      "utility": 0.85788497,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 626,
+          "reads": 212,
+          "switches": 153,
+          "rescued": 35,
+          "regressed": 10,
+          "vs_pilot_wins": 10,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 81,
+          "switches": 19,
+          "rescued": 11,
+          "regressed": 2,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 211,
+          "reads": 151,
+          "switches": 82,
+          "rescued": 20,
+          "regressed": 3,
+          "vs_pilot_wins": 5,
+          "vs_pilot_losses": 3
+        }
+      }
+    },
+    {
+      "floor": 0.575,
+      "delta": 0.01,
+      "utility": 0.8568097,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 626,
+          "reads": 212,
+          "switches": 152,
+          "rescued": 35,
+          "regressed": 10,
+          "vs_pilot_wins": 10,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 81,
+          "switches": 18,
+          "rescued": 11,
+          "regressed": 2,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 151,
+          "switches": 76,
+          "rescued": 19,
+          "regressed": 3,
+          "vs_pilot_wins": 5,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.575,
+      "delta": 0.015,
+      "utility": 0.85719128,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 212,
+          "switches": 149,
+          "rescued": 34,
+          "regressed": 10,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1724,
+          "reads": 81,
+          "switches": 14,
+          "rescued": 9,
+          "regressed": 1,
+          "vs_pilot_wins": 12,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 211,
+          "reads": 151,
+          "switches": 71,
+          "rescued": 19,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.575,
+      "delta": 0.02,
+      "utility": 0.85580112,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 624,
+          "reads": 212,
+          "switches": 147,
+          "rescued": 33,
+          "regressed": 10,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 7
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 81,
+          "switches": 12,
+          "rescued": 9,
+          "regressed": 0,
+          "vs_pilot_wins": 13,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 151,
+          "switches": 66,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.575,
+      "delta": 0.025,
+      "utility": 0.85580112,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 624,
+          "reads": 212,
+          "switches": 142,
+          "rescued": 32,
+          "regressed": 9,
+          "vs_pilot_wins": 8,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 81,
+          "switches": 11,
+          "rescued": 9,
+          "regressed": 0,
+          "vs_pilot_wins": 13,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 151,
+          "switches": 56,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.575,
+      "delta": 0.03,
+      "utility": 0.85580112,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 624,
+          "reads": 212,
+          "switches": 142,
+          "rescued": 32,
+          "regressed": 9,
+          "vs_pilot_wins": 8,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 81,
+          "switches": 11,
+          "rescued": 9,
+          "regressed": 0,
+          "vs_pilot_wins": 13,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 151,
+          "switches": 50,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.6,
+      "delta": 0.0,
+      "utility": 0.85708264,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 250,
+          "switches": 175,
+          "rescued": 36,
+          "regressed": 12,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 8
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1724,
+          "reads": 85,
+          "switches": 25,
+          "rescued": 12,
+          "regressed": 4,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 0
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 212,
+          "reads": 160,
+          "switches": 97,
+          "rescued": 22,
+          "regressed": 4,
+          "vs_pilot_wins": 4,
+          "vs_pilot_losses": 1
+        }
+      }
+    },
+    {
+      "floor": 0.6,
+      "delta": 0.005,
+      "utility": 0.85619676,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 250,
+          "switches": 173,
+          "rescued": 36,
+          "regressed": 12,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 8
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 85,
+          "switches": 20,
+          "rescued": 11,
+          "regressed": 2,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 211,
+          "reads": 160,
+          "switches": 88,
+          "rescued": 20,
+          "regressed": 3,
+          "vs_pilot_wins": 5,
+          "vs_pilot_losses": 3
+        }
+      }
+    },
+    {
+      "floor": 0.6,
+      "delta": 0.01,
+      "utility": 0.85562578,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 626,
+          "reads": 250,
+          "switches": 170,
+          "rescued": 36,
+          "regressed": 11,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 7
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 85,
+          "switches": 19,
+          "rescued": 11,
+          "regressed": 2,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 160,
+          "switches": 82,
+          "rescued": 19,
+          "regressed": 3,
+          "vs_pilot_wins": 5,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.6,
+      "delta": 0.015,
+      "utility": 0.85651166,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 626,
+          "reads": 250,
+          "switches": 165,
+          "rescued": 35,
+          "regressed": 10,
+          "vs_pilot_wins": 10,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1724,
+          "reads": 85,
+          "switches": 15,
+          "rescued": 9,
+          "regressed": 1,
+          "vs_pilot_wins": 12,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 211,
+          "reads": 160,
+          "switches": 77,
+          "rescued": 19,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.6,
+      "delta": 0.02,
+      "utility": 0.85512149,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 250,
+          "switches": 163,
+          "rescued": 34,
+          "regressed": 10,
+          "vs_pilot_wins": 10,
+          "vs_pilot_losses": 7
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 85,
+          "switches": 13,
+          "rescued": 9,
+          "regressed": 0,
+          "vs_pilot_wins": 13,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 160,
+          "switches": 71,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.6,
+      "delta": 0.025,
+      "utility": 0.85512149,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 250,
+          "switches": 157,
+          "rescued": 33,
+          "regressed": 9,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 85,
+          "switches": 11,
+          "rescued": 9,
+          "regressed": 0,
+          "vs_pilot_wins": 13,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 160,
+          "switches": 61,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.6,
+      "delta": 0.03,
+      "utility": 0.85512149,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 250,
+          "switches": 157,
+          "rescued": 33,
+          "regressed": 9,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 85,
+          "switches": 11,
+          "rescued": 9,
+          "regressed": 0,
+          "vs_pilot_wins": 13,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 160,
+          "switches": 54,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.625,
+      "delta": 0.0,
+      "utility": 0.85542339,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 290,
+          "switches": 198,
+          "rescued": 36,
+          "regressed": 12,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 8
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1724,
+          "reads": 101,
+          "switches": 29,
+          "rescued": 12,
+          "regressed": 4,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 0
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 212,
+          "reads": 177,
+          "switches": 105,
+          "rescued": 22,
+          "regressed": 4,
+          "vs_pilot_wins": 4,
+          "vs_pilot_losses": 1
+        }
+      }
+    },
+    {
+      "floor": 0.625,
+      "delta": 0.005,
+      "utility": 0.85453751,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 290,
+          "switches": 195,
+          "rescued": 36,
+          "regressed": 12,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 8
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 101,
+          "switches": 23,
+          "rescued": 11,
+          "regressed": 2,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 211,
+          "reads": 177,
+          "switches": 95,
+          "rescued": 20,
+          "regressed": 3,
+          "vs_pilot_wins": 5,
+          "vs_pilot_losses": 3
+        }
+      }
+    },
+    {
+      "floor": 0.625,
+      "delta": 0.01,
+      "utility": 0.85396653,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 626,
+          "reads": 290,
+          "switches": 191,
+          "rescued": 36,
+          "regressed": 11,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 7
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 101,
+          "switches": 21,
+          "rescued": 11,
+          "regressed": 2,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 177,
+          "switches": 88,
+          "rescued": 19,
+          "regressed": 3,
+          "vs_pilot_wins": 5,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.625,
+      "delta": 0.015,
+      "utility": 0.8548524,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 626,
+          "reads": 290,
+          "switches": 186,
+          "rescued": 35,
+          "regressed": 10,
+          "vs_pilot_wins": 10,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1724,
+          "reads": 101,
+          "switches": 17,
+          "rescued": 9,
+          "regressed": 1,
+          "vs_pilot_wins": 12,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 211,
+          "reads": 177,
+          "switches": 83,
+          "rescued": 19,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.625,
+      "delta": 0.02,
+      "utility": 0.85346224,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 290,
+          "switches": 183,
+          "rescued": 34,
+          "regressed": 10,
+          "vs_pilot_wins": 10,
+          "vs_pilot_losses": 7
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 101,
+          "switches": 15,
+          "rescued": 9,
+          "regressed": 0,
+          "vs_pilot_wins": 13,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 177,
+          "switches": 76,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.625,
+      "delta": 0.025,
+      "utility": 0.85346224,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 290,
+          "switches": 177,
+          "rescued": 33,
+          "regressed": 9,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 101,
+          "switches": 13,
+          "rescued": 9,
+          "regressed": 0,
+          "vs_pilot_wins": 13,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 177,
+          "switches": 66,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.625,
+      "delta": 0.03,
+      "utility": 0.85346224,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 290,
+          "switches": 177,
+          "rescued": 33,
+          "regressed": 9,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 101,
+          "switches": 13,
+          "rescued": 9,
+          "regressed": 0,
+          "vs_pilot_wins": 13,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 177,
+          "switches": 58,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.65,
+      "delta": 0.0,
+      "utility": 0.85354225,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 341,
+          "switches": 218,
+          "rescued": 36,
+          "regressed": 12,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 8
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1724,
+          "reads": 117,
+          "switches": 30,
+          "rescued": 12,
+          "regressed": 4,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 0
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 212,
+          "reads": 194,
+          "switches": 114,
+          "rescued": 22,
+          "regressed": 4,
+          "vs_pilot_wins": 4,
+          "vs_pilot_losses": 1
+        }
+      }
+    },
+    {
+      "floor": 0.65,
+      "delta": 0.005,
+      "utility": 0.85265637,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 341,
+          "switches": 215,
+          "rescued": 36,
+          "regressed": 12,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 8
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 117,
+          "switches": 24,
+          "rescued": 11,
+          "regressed": 2,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 211,
+          "reads": 194,
+          "switches": 104,
+          "rescued": 20,
+          "regressed": 3,
+          "vs_pilot_wins": 5,
+          "vs_pilot_losses": 3
+        }
+      }
+    },
+    {
+      "floor": 0.65,
+      "delta": 0.01,
+      "utility": 0.85208539,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 626,
+          "reads": 341,
+          "switches": 211,
+          "rescued": 36,
+          "regressed": 11,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 7
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 117,
+          "switches": 22,
+          "rescued": 11,
+          "regressed": 2,
+          "vs_pilot_wins": 11,
+          "vs_pilot_losses": 1
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 194,
+          "switches": 97,
+          "rescued": 19,
+          "regressed": 3,
+          "vs_pilot_wins": 5,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.65,
+      "delta": 0.015,
+      "utility": 0.85297126,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 626,
+          "reads": 341,
+          "switches": 205,
+          "rescued": 35,
+          "regressed": 10,
+          "vs_pilot_wins": 10,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1724,
+          "reads": 117,
+          "switches": 18,
+          "rescued": 9,
+          "regressed": 1,
+          "vs_pilot_wins": 12,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 211,
+          "reads": 194,
+          "switches": 92,
+          "rescued": 19,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 4
+        }
+      }
+    },
+    {
+      "floor": 0.65,
+      "delta": 0.02,
+      "utility": 0.8515811,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 341,
+          "switches": 202,
+          "rescued": 34,
+          "regressed": 10,
+          "vs_pilot_wins": 10,
+          "vs_pilot_losses": 7
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 117,
+          "switches": 16,
+          "rescued": 9,
+          "regressed": 0,
+          "vs_pilot_wins": 13,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 194,
+          "switches": 85,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.65,
+      "delta": 0.025,
+      "utility": 0.8515811,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 341,
+          "switches": 196,
+          "rescued": 33,
+          "regressed": 9,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 117,
+          "switches": 14,
+          "rescued": 9,
+          "regressed": 0,
+          "vs_pilot_wins": 13,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 194,
+          "switches": 73,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    },
+    {
+      "floor": 0.65,
+      "delta": 0.03,
+      "utility": 0.8515811,
+      "scores": {
+        "lmo": {
+          "n": 661,
+          "correct": 625,
+          "reads": 341,
+          "switches": 195,
+          "rescued": 33,
+          "regressed": 9,
+          "vs_pilot_wins": 9,
+          "vs_pilot_losses": 6
+        },
+        "ycbv": {
+          "n": 1760,
+          "correct": 1725,
+          "reads": 117,
+          "switches": 14,
+          "rescued": 9,
+          "regressed": 0,
+          "vs_pilot_wins": 13,
+          "vs_pilot_losses": 3
+        },
+        "hope_val": {
+          "n": 310,
+          "correct": 210,
+          "reads": 194,
+          "switches": 65,
+          "rescued": 18,
+          "regressed": 2,
+          "vs_pilot_wins": 6,
+          "vs_pilot_losses": 5
+        }
+      }
+    }
+  ],
+  "first_gap": 0.05,
+  "cost": 0.04,
+  "source": {
+    "encode.py": "cee1c8b2234770f99dc2f4d5ffd28fca4a2b9f12b5b819d9f11130b9fa9e3c9e",
+    "retrieval.py": "7852caa4c744b76521b4023b4bfc71fbe0f3269331c7f858eca3c97b720355e4",
+    "bop.json": "abbfa132e601b49eb458a0041dcec51f416719130b59c1588b36b98b04a441bc",
+    "revisit.py": "045931c710cef72d3da11ed5072b51774a4b94ea7c417b3695afad9fb52dd96c"
+  },
+  "inputs": {
+    "lmo": "04070d89365e67a79f0a7c689c5613720753c23183b6b90dbb294ac34fea30c3",
+    "ycbv": "50808d3d3852916fbf2ebf89553109658ae7ead926320da1a6c9324ac428a6c2",
+    "hope_val": "eac389c07825085359e089cefac05bbf3ed6cb9dadae88f336f2849242cdec26"
+  }
+}
