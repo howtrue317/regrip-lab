@@ -8,6 +8,7 @@ import numpy as np
 
 from ..protocol import HOLD, MAX_STILL, RADIUS, RELEASE_GAP, Case
 from ..sim import Cell
+from .router import VIEWS as VIEWS
 
 PARTITIONS = {
     "smoke": (8_000_000, 24),
@@ -15,7 +16,6 @@ PARTITIONS = {
     "dev": (8_020_000, 320),
     "test": (8_030_000, 1200),
 }
-VIEWS = (0, 180, -90, 90)
 OBJECTS = ("object0", "object1", "object2")
 SHIFT_LIMIT = 0.020
 
