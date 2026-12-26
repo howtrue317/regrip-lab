@@ -24,6 +24,18 @@ PILOT = {
     "joint": Variant("cnn", "settled"),
 }
 
+DEVELOPMENT = {
+    "legacy": Variant("red", "legacy"),
+    "gate": Variant("red", "relaxed"),
+    "table": Variant("table", "relaxed"),
+    "cnn": Variant("cnn", "relaxed"),
+    "sharp": Variant("sharp", "relaxed"),
+    "strict": Variant("strict", "relaxed"),
+    "hybrid": Variant("hybrid", "relaxed"),
+    "hybrid80": Variant("hybrid80", "relaxed"),
+    "hybrid90": Variant("hybrid90", "relaxed"),
+}
+
 
 def hold(trace, gate):
     if gate == "legacy":
@@ -44,6 +56,14 @@ def segment(rgb, prob, colors, vision):
         return colors > 0.5
     if vision == "cnn":
         return prob >= 0.5
+    if vision == "sharp":
+        return prob >= 0.8
+    if vision == "strict":
+        return prob >= 0.9
+    thresholds = {"hybrid": 0.5, "hybrid80": 0.8, "hybrid90": 0.9}
+    if vision in thresholds:
+        warm = red_mask(rgb)
+        return warm if warm.sum() >= 7 else prob >= thresholds[vision]
     raise ValueError("Unknown vision method")
 
 

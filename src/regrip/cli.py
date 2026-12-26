@@ -9,6 +9,9 @@ from .protocol import COUNTS, SPLITS
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="regrip", description="Grasp recovery experiments in MuJoCo")
     sub = cli.add_subparsers(dest="cmd", required=True)
+    from .field.commands import register as field_commands
+
+    field_commands(sub)
     for name, description in [
         ("export-h5", "Export train-only, time-aligned HDF5 episodes"),
         ("futures", "Collect short-term simulator targets for each saved action"),
@@ -94,6 +97,8 @@ def main(argv=None):
             p.add_argument("--results", type=Path, default=Path("results"))
             p.add_argument("--out", type=Path, default=Path("runs/report.html"))
     a = cli.parse_args(argv)
+    if hasattr(a, "run"):
+        return a.run(a)
     if a.cmd == "collect":
         from .data import collect
 

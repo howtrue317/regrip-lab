@@ -53,7 +53,7 @@ def summarize(rows, methods):
     return summary
 
 
-def score_one(cell, cp, case, trace, view, rgb, prob, colors, truth, models, methods, cache, row):
+def score_one(cell, cp, case, trace, rgb, prob, colors, truth, models, methods, cache, row):
     # Two policies with byte-identical actions share one continuation. No tolerance rounding.
     masks = {}
     for name, variant in methods.items():
@@ -85,7 +85,7 @@ def score_one(cell, cp, case, trace, view, rgb, prob, colors, truth, models, met
 
 
 def evaluate(data, weights, residual, split, out, methods=PILOT):
-    if split == "fit":
+    if split in ("fit", "mount"):
         raise ValueError("Training partition cannot be scored")
     d = load(data, split)
     views = [k for k in ("warm", "repaint") if k in d]
@@ -121,7 +121,6 @@ def evaluate(data, weights, residual, split, out, methods=PILOT):
                         cp,
                         case,
                         trace,
-                        v,
                         d[v][i],
                         prob[i],
                         colors[i],

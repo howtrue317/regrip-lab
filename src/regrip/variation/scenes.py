@@ -2,7 +2,7 @@
 
 import colorsys
 from contextlib import ExitStack
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import mujoco as mj
@@ -22,9 +22,10 @@ class Partition:
     widths: tuple[int, ...]
 
 
-# Offsets within a split. Published scene IDs and each other are disjoint.
+# The two fit variants intentionally share physics. All other IDs are disjoint.
 PARTITIONS = {
     "fit": Partition("train", 12000, 1536, (20, 34, 50, 60)),
+    "mount": Partition("train", 12000, 1536, (20, 34, 50, 60)),
     "dev": Partition("shift", 12000, 384, (22, 36, 50, 62)),
     "stress": Partition("shift", 36000, 1200, (18, 38, 50, 64)),
     "regular": Partition("train", 36000, 600, (50,)),
@@ -49,7 +50,10 @@ def case_at(split, i):
     wi = i // len(GROUPS) % len(p.widths)
     width = p.widths[wi]
     # Paint rotation balances hues across fault types and widths (within one sample).
-    if split == "fit":
+    if split in ("fit", "mount"):
+        if split == "mount":
+            view = np.random.default_rng([case.seed, 903])
+            case = replace(case, yaw=view.uniform(-18, 18), pitch=view.uniform(-12, 12))
         rng = np.random.default_rng([case.seed, 902])
         tint = colorsys.hsv_to_rgb(rng.random(), rng.uniform(0.05, 1), rng.uniform(0.55, 1.0))
         return case, width, "random", tint
@@ -133,7 +137,7 @@ def collect(split, folder):
                     warm=cam.observe(cell),
                     mask=label_mask(cell, cam),
                 )
-                if split in ("fit", "dev", "stress"):
+                if split in ("fit", "mount", "dev", "stress"):
                     obs["repaint"] = photograph(cell, cam, tint)
                 if not np.array_equal(cell.obs, cp.observation):
                     raise ValueError("Observation changed during capture")

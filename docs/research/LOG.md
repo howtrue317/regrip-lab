@@ -52,3 +52,23 @@ The old pixel predicate found zero pixels in all 384 repainted renders. Converse
 [Summary](../../results/variation/pilot/dev.json) · [Rows](../../results/variation/pilot/dev.csv) · [Training curve](../../examples/variation/pilot/visible.json)
 
 Predicted masks picked up the white fingertip boundary in novel camera views. In warm seed 322009 the object is completely hidden, yet the CNN predicted 43 pixels. On repaint 322038 it covered 85 true pixels and included 82 false ones. The network lost 30 previous warm successes. The temporal check and the simple relaxed gap produced exactly the same scores. We will rerender the same training states under more varied camera angles, test a higher pixel threshold and keep the red expert when it has enough support. Prefer the simpler instantaneous gate on ties. No new evaluation outcome has been inspected.
+
+## 05 · Replace the camera distribution, then compare the rules
+
+We re-rendered the exact training cases at uniform yaw offsets ±18° and pitch offsets ±12°. All 1,536 traces, paints, and widths match the original training partition. Same initialization, optimizer, loss and epoch count. Both runs use exactly 3,072 views. No new labels or validation images were added to the training set.
+
+| Development policy, relaxed gate | Warm | Repaint |
+|---|---:|---:|
+| RGB table | 362 | 287 |
+| CNN at 0.50 | **382** | **372** |
+| CNN at 0.80 | 382 | 368 |
+| CNN at 0.90 | 382 | 360 |
+| Red if ≥7 pixels, otherwise CNN at 0.50 | 380 | 372 |
+| Same hybrid at 0.80 | 380 | 368 |
+| Same hybrid at 0.90 | 380 | 360 |
+
+[Summary](../../results/variation/matrix/dev.json) · [Rows](../../results/variation/matrix/dev.csv) · [Training curve](../../examples/variation/mount/visible.json)
+
+The CNN at 0.50 with wider camera training gained 30 warm and 24 repaint successes over the same recipe with regular cameras. Eleven of its twelve repaint misses involved teal, close to the goal indicator color. Seven had no effective close command. Every miss used the unsupported-mask fallback (0,+80) mm. There are also 26 successful uses of this fallback on Y offsets across the two views. We will compare a conditional in-place retry when the camera has <7 pixels and the measured fingers stayed open under an open command. The other fallback stays fixed. We also test whether varying the training goal paint helps separate the two similar colors without losing placement precision.
+
+**Reproduction check.** After adding atomic feature caches, both field studies reproduced the original development and holdout files byte for byte from the verified sources. No thresholds changed.

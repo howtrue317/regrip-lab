@@ -63,10 +63,11 @@ def loss(logits, target):
     )
 
 
-def fit(data, folder, threads=2):
+def fit(data, folder, threads=3, *, pilot=False):
     configure(SEED)
     torch.set_num_threads(threads)
-    d = load(data, "fit")
+    split = "fit" if pilot else "mount"
+    d = load(data, split)
     rgb = np.concatenate([d["warm"], d["repaint"]])
     mask = np.concatenate([d["mask"]] * 2)
     lut = codebook(rgb, mask)
@@ -100,7 +101,7 @@ def fit(data, folder, threads=2):
             scenes=len(d["warm"]),
             views=len(x),
             loss=curve,
-            training_sha256=digest(Path(data) / "fit.npz"),
+            training_sha256=digest(Path(data) / f"{split}.npz"),
             sha256=digest(path),
         ),
     )

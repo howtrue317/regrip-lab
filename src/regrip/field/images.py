@@ -5,10 +5,12 @@ import io
 import json
 import tarfile
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from PIL import Image
 
+from ..data import digest, write_json
 from .sources import DINO, SOURCES, ensure
 
 N = {"train": 400, "val": 30, "test": 140}
@@ -92,33 +94,50 @@ def prepare(root, split, *, batch_size=16, threads=4, fetch=False):
     std = torch.tensor(config["image_std"]).view(1, 3, 1, 1)
     home = Path(root) / "features"
     home.mkdir(parents=True, exist_ok=True)
-    n = len(keys)
-    cls = np.empty((n, DIM), dtype=np.float32)
-    patches = np.lib.format.open_memmap(
-        home / f"{split}-patch.npy", mode="w+", dtype=np.float16, shape=(n, 256, DIM)
-    )
-    print(f"UR5 {split}: {len(ids)} examples, {n} unique RGB inputs", flush=True)
-    with torch.inference_mode():
-        for i in range(0, n, batch_size):
-            region = slice(i, i + batch_size)
-            b = torch.from_numpy(rgb[region]).permute(0, 3, 1, 2).float()
-            hidden = model(pixel_values=(b / 255.0 - mean) / std).last_hidden_state
-            if not torch.isfinite(hidden).all():
-                raise FloatingPointError("Non-finite encoder output")
-            cls[region] = hidden[:, 0].numpy()
-            patches[region] = torch.nn.functional.normalize(hidden[:, 1:], dim=-1).numpy()
-            if i % (batch_size * 20) == 0:
-                print(f"  {min(i + batch_size, n)}/{n}", flush=True)
-    patches.flush()
-    low = rgb.reshape(n, 16, 14, 16, 14, 3).mean(axis=(2, 4)).astype(np.float32)
-    np.savez(
-        home / f"{split}.npz", cls=cls, rgb=low, keys=keys, ids=ids, version=fingerprint(split)
-    )
+    # A failed rebuild should not destroy the previous complete feature bank.
+    with TemporaryDirectory(dir=home) as scratch:
+        patch_path = Path(scratch) / f"{split}-patch.npy"
+        summary_path = Path(scratch) / f"{split}.npz"
+        manifest = Path(scratch) / f"{split}.json"
+        n = len(keys)
+        cls = np.empty((n, DIM), dtype=np.float32)
+        patches = np.lib.format.open_memmap(
+            patch_path, mode="w+", dtype=np.float16, shape=(n, 256, DIM)
+        )
+        print(f"UR5 {split}: {len(ids)} examples, {n} unique RGB inputs", flush=True)
+        with torch.inference_mode():
+            for i in range(0, n, batch_size):
+                region = slice(i, i + batch_size)
+                b = torch.from_numpy(rgb[region]).permute(0, 3, 1, 2).float()
+                hidden = model(pixel_values=(b / 255.0 - mean) / std).last_hidden_state
+                if not torch.isfinite(hidden).all():
+                    raise FloatingPointError("Non-finite encoder output")
+                cls[region] = hidden[:, 0].numpy()
+                patches[region] = torch.nn.functional.normalize(hidden[:, 1:], dim=-1).numpy()
+                if i % (batch_size * 20) == 0:
+                    print(f"  {min(i + batch_size, n)}/{n}", flush=True)
+        patches.flush()
+        del patches
+        low = rgb.reshape(n, 16, 14, 16, 14, 3).mean(axis=(2, 4)).astype(np.float32)
+        np.savez(summary_path, cls=cls, rgb=low, keys=keys, ids=ids, version=fingerprint(split))
+        entries = (patch_path, summary_path)
+        write_json(manifest, {p.name: digest(p) for p in entries})
+        for path in (*entries, manifest):
+            path.replace(home / path.name)
     print(f"UR5 {split}: features ready", flush=True)
 
 
 def cached(root, split):
     home = Path(root) / "features"
+    if split not in N:
+        raise ValueError("Invalid UR5 split")
+    manifest = home / f"{split}.json"
+    if not manifest.is_file():
+        raise ValueError("No feature manifest. Run field-prepare for this split.")
+    records = json.loads(manifest.read_text(encoding="utf8"))
+    for name in (f"{split}.npz", f"{split}-patch.npy"):
+        if not (home / name).is_file() or records.get(name) != digest(home / name):
+            raise ValueError("Damaged feature bank. Rebuild with field-prepare.")
     with np.load(home / f"{split}.npz", allow_pickle=False) as z:
         if str(z["version"]) != fingerprint(split):
             raise ValueError("Rebuild the UR5 cache with field-prepare")
